@@ -1,6 +1,33 @@
 {
   "posts": [
     {
+      "slug": "15-git-commands-every-developer-should-know",
+      "title": "15 Git Commands Every Developer Should Know (2026 Guide)",
+      "description": "15 essential Git commands and workflows every developer needs: status, switch, restore, rebase, cherry-pick, bisect, reflog, and safe force-pushing, with real terminal output and common traps.",
+      "excerpt": "Most Git cheat sheets list git init, add, commit, push and stop. This guide walks through the 15 commands you actually use on real projects — including undoing mistakes safely with restore, reflog, and --force-with-lease.",
+      "author": "Veeresh Bashetti",
+      "date": "2026-12-10",
+      "lastModified": "2026-12-10",
+      "category": "tech",
+      "tag": "git",
+      "emoji": "🌿",
+      "gradient": "from-[#0D1321] to-[#1D2D50]",
+      "readingTime": "13 min read",
+      "meta": "13 min read · 10 December 2026 · Tested on Git 2.47+, sources linked",
+      "featured": true,
+      "image": "https://cdn.jsdelivr.net/gh/Veeresh36/bog_images@main/15-git-commands-every-developer-should-know.webp",
+      "imageAlt": "15 Git commands every developer should know: branching, merging, terminal workflow, and version control commit graph",
+      "tags": [
+        "Git",
+        "Version Control",
+        "GitHub",
+        "Developer Tools",
+        "Web Development",
+        "Learn to Code",
+        "2026"
+      ]
+    },
+    {
       "slug": "best-chrome-extensions-for-developers-2026",
       "title": "15 Best Chrome Extensions for Developers in 2026",
       "description": "The 15 best Chrome extensions for developers in 2026, all verified for Manifest V3 and used daily for Django and React work. Abandoned tools cut.",

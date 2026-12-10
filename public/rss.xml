@@ -5,8 +5,16 @@
   <link>https://www.veereshbashetti.com</link>
   <description>Practical Python, Django, React and SQL guides for beginner developers.</description>
   <language>en-in</language>
-  <lastBuildDate>Sat, 24 Oct 2026 00:00:00 GMT</lastBuildDate>
+  <lastBuildDate>Thu, 10 Dec 2026 00:00:00 GMT</lastBuildDate>
   <atom:link href="https://www.veereshbashetti.com/rss.xml" rel="self" type="application/rss+xml"/>
+
+  <item>
+    <title>15 Git Commands Every Developer Should Know (2026 Guide)</title>
+    <link>https://www.veereshbashetti.com/blog/15-git-commands-every-developer-should-know</link>
+    <guid>https://www.veereshbashetti.com/blog/15-git-commands-every-developer-should-know</guid>
+    <pubDate>Thu, 10 Dec 2026 00:00:00 GMT</pubDate>
+    <description>15 essential Git commands and workflows every developer needs: status, switch, restore, rebase, cherry-pick, bisect, reflog, and safe force-pushing, with real terminal output and common traps.</description>
+  </item>
 
   <item>
     <title>15 Best Chrome Extensions for Developers in 2026</title>
