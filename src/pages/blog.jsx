@@ -579,7 +579,7 @@ const SEOHead = ({ posts = [] }) => {
             <meta name="robots" content="index, follow" />
             <meta name="author" content="Veeresh Bashetti" />
 
-            <link rel="canonical" href={SITE_URL} />
+            <link rel="canonical" href={`${SITE_URL}/`} />
 
             <meta property="og:title" content={TITLE} />
             <meta property="og:description" content={DESCRIPTION} />
