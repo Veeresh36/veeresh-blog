@@ -600,13 +600,21 @@ export default function AllBlogs() {
 
   // Load more on scroll
   useEffect(() => {
+    let rafId = null;
     const onScroll = () => {
-      if (window.innerHeight + window.scrollY >= document.body.offsetHeight - 400 && hasMore) {
-        setVisibleCount(v => v + 16);
-      }
+      if (rafId) return;
+      rafId = requestAnimationFrame(() => {
+        rafId = null;
+        if (window.innerHeight + window.scrollY >= document.body.offsetHeight - 400 && hasMore) {
+          setVisibleCount(v => v + 16);
+        }
+      });
     };
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (rafId) cancelAnimationFrame(rafId);
+    };
   }, [hasMore]);
 
   // Reset visible on filter change

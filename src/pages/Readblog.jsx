@@ -150,13 +150,22 @@ function isAffiliateLink(href = "") {
 function useReadingProgress() {
   const [progress, setProgress] = useState(0);
   useEffect(() => {
+    let rafId = null;
     const onScroll = () => {
-      const doc = document.documentElement;
-      const total = doc.scrollHeight - doc.clientHeight;
-      setProgress(total > 0 ? Math.round((doc.scrollTop / total) * 100) : 0);
+      if (rafId) return;
+      rafId = requestAnimationFrame(() => {
+        rafId = null;
+        const doc = document.documentElement;
+        const total = doc.scrollHeight - doc.clientHeight;
+        const next = total > 0 ? Math.round((doc.scrollTop / total) * 100) : 0;
+        setProgress(prev => (prev === next ? prev : next));
+      });
     };
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (rafId) cancelAnimationFrame(rafId);
+    };
   }, []);
   return progress;
 }
@@ -173,6 +182,7 @@ function useActiveTOC(tocItems) {
     );
     document.querySelectorAll("h2[id]").forEach(h => observer.observe(h));
 
+    let rafId = null;
     const calc = () => {
       const ids = tocItems.map(t => t.id);
 
@@ -191,15 +201,35 @@ function useActiveTOC(tocItems) {
         const bottom = next
           ? next.getBoundingClientRect().top + window.scrollY
           : articleBottom;
+        const span = bottom - top;
         const scrolled = window.scrollY + window.innerHeight * 0.2 - top;
-        result[id] = Math.min(100, Math.max(0, (scrolled / (bottom - top)) * 100));
+        result[id] = span > 0 ? Math.round(Math.min(100, Math.max(0, (scrolled / span) * 100))) : 0;
       });
-      setSectionProgress(result);
+      setSectionProgress(prev => {
+        const prevKeys = Object.keys(prev);
+        const nextKeys = Object.keys(result);
+        if (prevKeys.length === nextKeys.length && nextKeys.every(k => prev[k] === result[k])) {
+          return prev;
+        }
+        return result;
+      });
     };
 
-    window.addEventListener("scroll", calc, { passive: true });
+    const onScroll = () => {
+      if (rafId) return;
+      rafId = requestAnimationFrame(() => {
+        rafId = null;
+        calc();
+      });
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
     calc();
-    return () => { observer.disconnect(); window.removeEventListener("scroll", calc); };
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", onScroll);
+      if (rafId) cancelAnimationFrame(rafId);
+    };
   }, [tocItems]);
 
   return { activeId, sectionProgress };

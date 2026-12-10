@@ -644,21 +644,29 @@ const Navbar = ({ onSearchOpen }) => {
     const scrollTimer = useRef(null);
 
     useEffect(() => {
+        let rafId = null;
         const onScroll = () => {
-            setScrolled(window.scrollY > 10);
-            if (scrollingTo.current) return;
-            const scrollMid = window.scrollY + window.innerHeight / 2;
-            let best = "";
-            for (const id of NAV_SECTIONS) {
-                const el = document.getElementById(id);
-                if (!el) continue;
-                if (el.getBoundingClientRect().top + window.scrollY - 80 <= scrollMid) best = id;
-            }
-            setActiveSection(best);
+            if (rafId) return;
+            rafId = requestAnimationFrame(() => {
+                rafId = null;
+                setScrolled(window.scrollY > 10);
+                if (scrollingTo.current) return;
+                const scrollMid = window.scrollY + window.innerHeight / 2;
+                let best = "";
+                for (const id of NAV_SECTIONS) {
+                    const el = document.getElementById(id);
+                    if (!el) continue;
+                    if (el.getBoundingClientRect().top + window.scrollY - 80 <= scrollMid) best = id;
+                }
+                setActiveSection(best);
+            });
         };
 
         window.addEventListener("scroll", onScroll, { passive: true });
-        return () => window.removeEventListener("scroll", onScroll);
+        return () => {
+            window.removeEventListener("scroll", onScroll);
+            if (rafId) cancelAnimationFrame(rafId);
+        };
     }, []);
 
     const scrollTo = (id) => {
