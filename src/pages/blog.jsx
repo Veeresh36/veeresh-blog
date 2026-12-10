@@ -2040,7 +2040,7 @@ const NewPostsPopup = ({ posts }) => {
                                             opacity: i === activeIdx ? 1 : 0.55,
                                         }}
                                     >
-                                        {p.image && <img src={p.image} alt="" className="w-full h-full" style={{ objectFit: "cover" }} />}
+                                        {p.image && <img src={p.image} alt={p.title || "Post thumbnail"} className="w-full h-full" style={{ objectFit: "cover" }} />}
                                     </button>
                                 ))}
                             </div>

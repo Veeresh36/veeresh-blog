@@ -111,7 +111,7 @@ export default function SavedPins() {
                                 <Link to={`/blog/${post.slug}`} style={{ textDecoration: "none" }}>
                                     <div className="w-full rounded-2xl overflow-hidden relative bg-[#FAF9F5] border border-[#EAE3D2]/60 shadow-sm group-hover:shadow-md transition-all duration-300">
                                         {post.image ? (
-                                            <img src={post.image} alt="" className="w-full h-auto object-cover block max-h-[380px]" loading="lazy" />
+                                            <img src={post.image} alt={post.title || "Saved post"} className="w-full h-auto object-cover block max-h-[380px]" loading="lazy" />
                                         ) : (
                                             <div style={resolveInlineGradient(idx)} className="w-full h-[240px] flex items-center justify-center text-4xl">{post.emoji || "📝"}</div>
                                         )}
