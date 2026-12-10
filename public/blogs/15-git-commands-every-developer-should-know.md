@@ -147,7 +147,7 @@ Plain `git status` prints a wall of helpful hints you stop reading after week tw
 
 ```bash
 $ git status -sb
-## feat/user-auth...origin/feat/user-auth [ahead 1]
+On branch feat/user-auth (ahead 1 of origin/feat/user-auth)
  M src/pages/Login.jsx
 ?? src/utils/token.js
 ```
