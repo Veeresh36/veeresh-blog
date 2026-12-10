@@ -13,7 +13,7 @@ gradient: "from-[#0D1321] to-[#1D2D50]"
 readingTime: "13 min read"
 meta: "13 min read · 10 December 2026 · Tested on Git 2.47+, sources linked"
 featured: true
-image: "https://www.veereshbashetti.com/images/15-git-commands-every-developer-should-know.webp"
+image: "https://www.veereshbashetti.com/images/15-git-commands-every-developer-should-know.gif"
 imageAlt: "15 Git commands every developer should know: branching, merging, terminal workflow, and version control commit graph"
 authorUrl: "https://www.veereshbashetti.com/about"
 canonicalUrl: "https://www.veereshbashetti.com/blog/15-git-commands-every-developer-should-know"
