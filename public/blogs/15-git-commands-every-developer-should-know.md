@@ -13,7 +13,7 @@ gradient: "from-[#0D1321] to-[#1D2D50]"
 readingTime: "13 min read"
 meta: "13 min read · 10 December 2026 · Tested on Git 2.47+, sources linked"
 featured: true
-image: "https://cdn.jsdelivr.net/gh/Veeresh36/bog_images@main/15-git-commands-every-developer-should-know.webp"
+image: "https://www.veereshbashetti.com/images/15-git-commands-every-developer-should-know.webp"
 imageAlt: "15 Git commands every developer should know: branching, merging, terminal workflow, and version control commit graph"
 authorUrl: "https://www.veereshbashetti.com/about"
 canonicalUrl: "https://www.veereshbashetti.com/blog/15-git-commands-every-developer-should-know"
@@ -54,14 +54,14 @@ seo:
     siteName: "Veeresh Bashetti"
     title: "15 Git Commands Every Developer Should Know (2026 Guide)"
     description: "15 practical Git commands with real terminal output, common traps, and a clear learning order for beginner and working developers."
-    image: "https://cdn.jsdelivr.net/gh/Veeresh36/bog_images@main/15-git-commands-every-developer-should-know.webp"
+    image: "https://www.veereshbashetti.com/images/15-git-commands-every-developer-should-know.webp"
     imageAlt: "Git branching diagram and terminal workflow for developers"
     url: "https://www.veereshbashetti.com/blog/15-git-commands-every-developer-should-know"
   twitter:
     card: "summary_large_image"
     title: "15 Git Commands Every Developer Should Know (2026 Guide)"
     description: "Beyond add, commit, push: 15 Git commands you actually need on team projects, with traps and recovery steps."
-    image: "https://cdn.jsdelivr.net/gh/Veeresh36/bog_images@main/15-git-commands-every-developer-should-know.webp"
+    image: "https://www.veereshbashetti.com/images/15-git-commands-every-developer-should-know.webp"
     imageAlt: "Git branching diagram and terminal workflow for developers"
   schema:
     types:
