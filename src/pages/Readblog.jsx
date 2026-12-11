@@ -1806,8 +1806,8 @@ const Callout = ({ children, dark }) => {
 // Single place that builds react-markdown overrides (replaces the two duplicated copies).
 function buildMdComponents(dark) {
   return {
-    h2: ({ children, ...props }) => <h2 id={slugToId(String(children).replace(/\s+/g, " ").trim())} {...props}>{children}</h2>,
-    h3: ({ children, ...props }) => <h3 id={slugToId(String(children).replace(/\s+/g, " ").trim())} {...props}>{children}</h3>,
+    h2: ({ children, ...props }) => <h2 id={slugToId(flattenNode(children).replace(/\s+/g, " ").trim())} {...props}>{children}</h2>,
+    h3: ({ children, ...props }) => <h3 id={slugToId(flattenNode(children).replace(/\s+/g, " ").trim())} {...props}>{children}</h3>,
     a: ({ href, children }) => <SmartLink href={href}>{children}</SmartLink>,
     blockquote: ({ children }) => <Callout dark={dark}>{children}</Callout>,
     // wrap tables so wide ones scroll instead of breaking the page
