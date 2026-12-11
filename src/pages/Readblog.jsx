@@ -53,13 +53,24 @@ const AD_SLOTS = {
 // ═══════════════════════════════════════════════
 
 function buildTOC(md) {
-  return md.split("\n")
-    .filter(l => l.match(/^## /))
-    .map((l, i) => {
-      const label = l.replace(/^## /, "").trim();
-      const id = label.toLowerCase().replace(/[^\w\s-]/g, "").replace(/\s+/g, "-").replace(/-+/g, "-").trim();
-      return { id, label, emoji: TOC_EMOJIS[i % TOC_EMOJIS.length] };
-    });
+  const lines = md.split("\n");
+  const headings = [];
+  let inFence = false;
+  for (const l of lines) {
+    if (/^\s*```/.test(l)) {
+      inFence = !inFence;
+      continue;
+    }
+    if (!inFence && /^## /.test(l)) {
+      headings.push(l);
+    }
+  }
+  return headings.map((l, i) => {
+    const raw = l.replace(/^## /, "").trim();
+    const label = raw.replace(/`/g, "");
+    const id = raw.toLowerCase().replace(/[^\w\s-]/g, "").replace(/\s+/g, "-").replace(/-+/g, "-").trim();
+    return { id, label, emoji: TOC_EMOJIS[i % TOC_EMOJIS.length] };
+  });
 }
 
 function slugToId(text) {
@@ -176,11 +187,6 @@ function useActiveTOC(tocItems) {
 
   useEffect(() => {
     if (!tocItems.length) return;
-    const observer = new IntersectionObserver(
-      entries => entries.forEach(e => { if (e.isIntersecting) setActiveId(e.target.id); }),
-      { rootMargin: "-15% 0px -70% 0px" }
-    );
-    document.querySelectorAll("h2[id]").forEach(h => observer.observe(h));
 
     let rafId = null;
     const calc = () => {
@@ -192,7 +198,10 @@ function useActiveTOC(tocItems) {
         ? articleEl.getBoundingClientRect().bottom + window.scrollY
         : document.documentElement.scrollHeight;
 
+      const cursor = window.scrollY + window.innerHeight * 0.2;
       const result = {};
+      let currentActive = ids[0] || "";
+
       ids.forEach((id, i) => {
         const el = document.getElementById(id);
         if (!el) return;
@@ -202,9 +211,14 @@ function useActiveTOC(tocItems) {
           ? next.getBoundingClientRect().top + window.scrollY
           : articleBottom;
         const span = bottom - top;
-        const scrolled = window.scrollY + window.innerHeight * 0.2 - top;
+        const scrolled = cursor - top;
         result[id] = span > 0 ? Math.round(Math.min(100, Math.max(0, (scrolled / span) * 100))) : 0;
+        if (top <= cursor) {
+          currentActive = id;
+        }
       });
+
+      setActiveId(prev => (prev === currentActive ? prev : currentActive));
       setSectionProgress(prev => {
         const prevKeys = Object.keys(prev);
         const nextKeys = Object.keys(result);
@@ -226,7 +240,6 @@ function useActiveTOC(tocItems) {
     window.addEventListener("scroll", onScroll, { passive: true });
     calc();
     return () => {
-      observer.disconnect();
       window.removeEventListener("scroll", onScroll);
       if (rafId) cancelAnimationFrame(rafId);
     };
