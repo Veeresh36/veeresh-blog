@@ -5,8 +5,16 @@
   <link>https://www.veereshbashetti.com</link>
   <description>Practical Python, Django, React and SQL guides for beginner developers.</description>
   <language>en-in</language>
-  <lastBuildDate>Thu, 10 Dec 2026 00:00:00 GMT</lastBuildDate>
+  <lastBuildDate>Fri, 11 Dec 2026 00:00:00 GMT</lastBuildDate>
   <atom:link href="https://www.veereshbashetti.com/rss.xml" rel="self" type="application/rss+xml"/>
+
+  <item>
+    <title>Docker for Beginners: 10 Commands &amp; Concepts Every Developer Needs (2026)</title>
+    <link>https://www.veereshbashetti.com/blog/docker-for-beginners-10-commands-and-concepts</link>
+    <guid>https://www.veereshbashetti.com/blog/docker-for-beginners-10-commands-and-concepts</guid>
+    <pubDate>Fri, 11 Dec 2026 00:00:00 GMT</pubDate>
+    <description>Learn Docker from scratch in 10 practical steps: images vs containers, Dockerfile, volumes, port mapping, Docker Compose, and debugging commands with real terminal output.</description>
+  </item>
 
   <item>
     <title>15 Git Commands Every Developer Should Know (2026 Guide)</title>

@@ -1,6 +1,34 @@
 {
   "posts": [
     {
+      "slug": "docker-for-beginners-10-commands-and-concepts",
+      "title": "Docker for Beginners: 10 Commands & Concepts Every Developer Needs (2026)",
+      "description": "Learn Docker from scratch in 10 practical steps: images vs containers, Dockerfile, volumes, port mapping, Docker Compose, and debugging commands with real terminal output.",
+      "excerpt": "Stop saying 'it works on my machine.' This beginner-friendly guide walks through the 10 Docker concepts and commands you actually use when containerizing Django, Python, Node, and React apps.",
+      "author": "Veeresh Bashetti",
+      "date": "2026-12-11",
+      "lastModified": "2026-12-11",
+      "category": "tech",
+      "tag": "docker",
+      "emoji": "🐳",
+      "gradient": "from-[#071A2B] to-[#0F3460]",
+      "readingTime": "14 min read",
+      "meta": "14 min read · 11 December 2026 · Tested on Docker 27+, sources linked",
+      "featured": true,
+      "image": "https://www.veereshbashetti.com/images/docker-for-beginners-10-commands-and-concepts.webp",
+      "imageAlt": "Docker for Beginners: 10 commands and concepts covering images, containers, Dockerfile, volumes, and Docker Compose",
+      "tags": [
+        "Docker",
+        "DevOps",
+        "Containers",
+        "Backend",
+        "Python",
+        "Django",
+        "Web Development",
+        "2026"
+      ]
+    },
+    {
       "slug": "15-git-commands-every-developer-should-know",
       "title": "15 Git Commands Every Developer Should Know (2026 Guide)",
       "description": "15 essential Git commands and workflows every developer needs: status, switch, restore, rebase, cherry-pick, bisect, reflog, and safe force-pushing, with real terminal output and common traps.",

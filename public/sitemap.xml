@@ -170,6 +170,13 @@
     </url>
 
     <url>
+        <loc>https://www.veereshbashetti.com/blog/docker-for-beginners-10-commands-and-concepts</loc>
+        <lastmod>2026-12-11</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <url>
         <loc>https://www.veereshbashetti.com/blog/every-http-status-code-explained-with-real-examples</loc>
         <lastmod>2026-07-28</lastmod>
         <changefreq>monthly</changefreq>
