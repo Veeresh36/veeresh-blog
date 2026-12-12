@@ -226,7 +226,7 @@ export const AIWebSpotlight = ({ posts }) => {
                         <button type="button" aria-label="Scroll right" onClick={() => scrollBy(1)} className="h-11 w-11 rounded-full border border-white/20 bg-white/5 hover:bg-gradient-to-r hover:from-[#E60023] hover:to-[#FF7A45] hover:border-transparent transition-all">→</button>
                     </div>
                 </div>
-                <div ref={scrollRef} className="pv-scroll flex gap-6 overflow-x-auto snap-x snap-mandatory pb-6 pt-1 px-1">
+                <div ref={scrollRef} className="pv-scroll flex gap-6 overflow-x-auto snap-x snap-mandatory pt-8 pb-12 px-4 -mt-6 -mx-4 scroll-px-4">
                     {items.map((p, i) => (
                         <Link
                             key={p.slug}
