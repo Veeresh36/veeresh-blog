@@ -9,6 +9,10 @@
  */
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
+import {
+    BUTTONDOWN_ARCHIVE_URL,
+    BUTTONDOWN_SUBSCRIBE_ACTION,
+} from "../utils/newsletterConfig.js";
 
 // ─── Reading progress + back to top ──────────────────────────
 export const ReadingProgress = () => {
@@ -253,27 +257,27 @@ export const AIWebSpotlight = ({ posts }) => {
     );
 };
 
-// Email subscription is handled by Buttondown (free tier, double opt-in, unsubscribe links).
-// Set VITE_BUTTONDOWN_USERNAME in Vercel env vars, then turn on "RSS-to-email" in Buttondown
-// with https://www.veereshbashetti.com/rss.xml so every new post is emailed automatically.
-const BD_USER = import.meta.env.VITE_BUTTONDOWN_USERNAME || "veeresh";
-
+// Email subscription is handled by Buttondown (double opt-in, one-click unsubscribe).
+// On Buttondown's Free plan, new posts are emailed via .github/workflows/newsletter-on-new-post.yml
+// (using BUTTONDOWN_API_KEY) or manually from Buttondown, with redirect back to /newsletter.
 export const StayUpdated = () => {
     const [email, setEmail] = useState("");
-    const [sent, setSent] = useState(false);
+    const [error, setError] = useState("");
+    const [submitting, setSubmitting] = useState(false);
 
     const onSubmit = (e) => {
-        if (!BD_USER) {
+        const trimmed = email.trim();
+        if (!trimmed || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmed)) {
             e.preventDefault();
-            alert("Email subscriptions are being set up. Please check back soon.");
+            setError("Please enter a valid email address.");
             return;
         }
-        window.open(`https://buttondown.com/${BD_USER}`, "popupwindow", "scrolling=yes,width=560,height=640");
-        setSent(true);
+        setError("");
+        setSubmitting(true);
     };
 
     return (
-        <section aria-labelledby="follow-heading" className="py-20 px-6">
+        <section id="newsletter" aria-labelledby="follow-heading" className="py-20 px-6">
             <HomeExtrasStyles />
             <div className="relative max-w-[1100px] mx-auto rounded-3xl p-10 md:p-14 text-center text-white overflow-hidden" style={{ background: "linear-gradient(135deg,#2A0A4A,#C2410C)" }}>
                 <div className="pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full bg-[#FFB020]/25 blur-3xl" />
@@ -283,31 +287,55 @@ export const StayUpdated = () => {
                 <p className="relative text-white/80 max-w-xl mx-auto mb-8">
                     A new AI and web development guide is published daily at 12:00 PM IST. Enter your email (Gmail, Outlook, anything) and each new post lands in your inbox. No spam, unsubscribe anytime.
                 </p>
-                {sent ? (
-                    <p className="relative font-semibold">Check your inbox to confirm your subscription ✓</p>
-                ) : (
-                    <form
-                        action={BD_USER ? `https://buttondown.com/api/emails/embed-subscribe/${BD_USER}` : undefined}
-                        method="post"
-                        target="popupwindow"
-                        onSubmit={onSubmit}
-                        className="relative mx-auto flex max-w-lg flex-col sm:flex-row gap-3"
-                    >
+                <form
+                    action={BUTTONDOWN_SUBSCRIBE_ACTION}
+                    method="post"
+                    onSubmit={onSubmit}
+                    noValidate
+                    className="relative mx-auto max-w-lg"
+                >
+                    <div className="flex flex-col sm:flex-row gap-3">
                         <label htmlFor="sub-email" className="sr-only">Email address</label>
                         <input
                             id="sub-email"
                             type="email"
                             name="email"
                             required
+                            autoComplete="email"
                             value={email}
-                            onChange={(e) => setEmail(e.target.value)}
+                            onChange={(e) => {
+                                setEmail(e.target.value);
+                                if (error) setError("");
+                            }}
                             placeholder="you@gmail.com"
                             className="flex-1 rounded-full bg-white/95 text-[#1A1612] placeholder-[#8C7E74] px-6 py-3.5 outline-none focus:ring-4 focus:ring-[#FFB020]/50"
                         />
-                        <input type="hidden" value="1" name="embed" />
-                        <button type="submit" className="rounded-full bg-[#1A1612] text-white font-semibold px-7 py-3.5 hover:bg-black hover:-translate-y-0.5 transition-all">Subscribe</button>
-                    </form>
-                )}
+                        <button
+                            type="submit"
+                            disabled={submitting}
+                            className="rounded-full bg-[#1A1612] text-white font-semibold px-7 py-3.5 hover:bg-black hover:-translate-y-0.5 transition-all disabled:opacity-60 cursor-pointer"
+                        >
+                            {submitting ? "Subscribing..." : "Subscribe"}
+                        </button>
+                    </div>
+                    {error && (
+                        <p role="alert" className="mt-3 text-sm font-medium text-[#FFD0D8]">
+                            {error}
+                        </p>
+                    )}
+                    <div className="mt-4 flex flex-wrap items-center justify-center gap-3 text-xs text-white/75">
+                        <span>Double opt-in · <Link to="/privacy-policy" className="underline text-white hover:text-[#FFB020]">Privacy Policy</Link></span>
+                        <span aria-hidden="true">·</span>
+                        <a
+                            href={BUTTONDOWN_ARCHIVE_URL}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="underline text-white hover:text-[#FFB020]"
+                        >
+                            Browse past issues ↗
+                        </a>
+                    </div>
+                </form>
             </div>
         </section>
     );

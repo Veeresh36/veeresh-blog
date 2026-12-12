@@ -543,9 +543,14 @@ export default function CategoriesPage() {
               </p>
             </div>
             <div className="flex items-center gap-3 flex-shrink-0 flex-wrap">
-              <a href={SITE.pinterestUrl} target="_blank" rel="noopener noreferrer"
+              <Link to="/newsletter"
                 className="inline-flex items-center gap-2 font-bold text-[0.82rem] px-6 py-3 rounded-full hover:opacity-90 hover:-translate-y-px transition-all"
                 style={{ background: "#E60023", color: "#fff" }}>
+                Join Newsletter
+              </Link>
+              <a href={SITE.pinterestUrl} target="_blank" rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 font-bold text-[0.82rem] px-6 py-3 rounded-full hover:opacity-90 hover:-translate-y-px transition-all"
+                style={{ background: dark ? "rgba(255,255,255,0.08)" : "#1A1612", color: "#fff" }}>
                 <PinterestIcon /> Follow on Pinterest
               </a>
               <a href={`mailto:${SITE.email}`}

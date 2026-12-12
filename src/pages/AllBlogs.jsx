@@ -21,6 +21,7 @@
 
 import { useState, useEffect, useRef, useCallback, useMemo, useDeferredValue } from "react";
 import { Link, useSearchParams, useLoaderData } from "react-router-dom";
+import NewsletterSubscribe from "../components/NewsletterSubscribe.jsx";
 
 // ─── Re-export SavedContext (or import from Blog.jsx if co-located) ──────────
 import { SavedContext, useSaved } from "../App";
@@ -321,6 +322,12 @@ const Navbar = () => {
             className="hidden sm:inline-flex items-center gap-1.5 text-[0.82rem] font-semibold text-[#3D3530] hover:text-[#E60023] transition-colors no-underline"
             style={{ textDecoration: "none" }}>
             <ChevronLeft size={16} /> Home
+          </Link>
+
+          <Link to="/newsletter"
+            className="hidden sm:inline-flex items-center gap-1.5 text-[0.82rem] font-semibold text-[#3D3530] hover:text-[#E60023] transition-colors no-underline"
+            style={{ textDecoration: "none" }}>
+            Newsletter
           </Link>
 
           <Link to="/saved" aria-label={`Saved (${saved.length})`}
@@ -647,6 +654,10 @@ export default function AllBlogs() {
               </div>
             </>
           )}
+
+          <div className="mt-14">
+            <NewsletterSubscribe variant="compact" />
+          </div>
         </main>
 
         <footer style={{ background: "#1A1612", padding: "28px 24px", textAlign: "center" }}>

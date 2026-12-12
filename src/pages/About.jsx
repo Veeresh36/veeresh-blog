@@ -870,6 +870,7 @@ export default function About() {
                             <nav className="p-2" aria-label="Site pages">
                                 {[
                                     { label: "Blog", path: "/blog", icon: "M12 20h9M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" },
+                                    { label: "Newsletter", path: "/newsletter", icon: "M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2zM22 6l-10 7L2 6" },
                                     { label: "Contact", path: "/contact", icon: "M3 8l7.89 5.26a2 2 0 0 0 2.22 0L21 8M5 19h14a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2z" },
                                     { label: "Privacy Policy", path: "/privacy-policy", icon: "M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" },
                                     { label: "Terms of Use", path: "/terms", icon: "M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 0 0 1.946-.806 3.42 3.42 0 0 1 4.438 0 3.42 3.42 0 0 0 1.946.806 3.42 3.42 0 0 1 3.138 3.138 3.42 3.42 0 0 0 .806 1.946 3.42 3.42 0 0 1 0 4.438 3.42 3.42 0 0 0-.806 1.946 3.42 3.42 0 0 1-3.138 3.138 3.42 3.42 0 0 0-1.946.806 3.42 3.42 0 0 1-4.438 0 3.42 3.42 0 0 0-1.946-.806 3.42 3.42 0 0 1-3.138-3.138 3.42 3.42 0 0 0-.806-1.946 3.42 3.42 0 0 1 0-4.438 3.42 3.42 0 0 0 .806-1.946 3.42 3.42 0 0 1 3.138-3.138z" },
@@ -907,9 +908,14 @@ export default function About() {
                                 style={{ background: "#1A1612", color: "#FAF8F4" }}>
                                 Browse all posts
                             </Link>
-                            <a href={SITE.pinterestUrl} target="_blank" rel="noopener noreferrer me"
+                            <Link to="/newsletter"
                                 className="inline-flex items-center gap-2 font-bold text-[0.85rem] px-6 py-3 rounded-full transition-all duration-300 hover:-translate-y-px hover:opacity-90"
                                 style={{ background: "#E60023", color: "#fff" }}>
+                                Join Newsletter
+                            </Link>
+                            <a href={SITE.pinterestUrl} target="_blank" rel="noopener noreferrer me"
+                                className="inline-flex items-center gap-2 font-bold text-[0.85rem] px-6 py-3 rounded-full border transition-all duration-300 hover:-translate-y-px hover:opacity-90"
+                                style={{ borderColor: border, color: dark ? "#FAF8F4" : "#1A1612" }}>
                                 Follow on GitHub
                             </a>
                         </div>
@@ -933,6 +939,8 @@ export default function About() {
                         <div className="flex items-center gap-4 text-[0.78rem]"
                             style={{ color: "rgba(250,248,244,0.65)" }}>
                             <Link to="/blog" className="hover:text-white transition-colors">Blog</Link>
+                            <span style={{ color: "rgba(250,248,244,0.15)" }}>·</span>
+                            <Link to="/newsletter" className="hover:text-white transition-colors">Newsletter</Link>
                             <span style={{ color: "rgba(250,248,244,0.15)" }}>·</span>
                             <Link to="/contact" className="hover:text-white transition-colors">Contact</Link>
                             <span style={{ color: "rgba(250,248,244,0.15)" }}>·</span>

@@ -707,6 +707,11 @@ const Navbar = ({ onSearchOpen }) => {
                         </Link>
                     </li>
                     <li>
+                        <Link to="/newsletter" className="font-body text-sm font-medium tracking-wide text-[#3D3530] hover:text-[#E60023] transition-colors duration-300">
+                            Newsletter
+                        </Link>
+                    </li>
+                    <li>
                         <Link to="/contact" className="font-body text-sm font-medium tracking-wide text-[#3D3530] hover:text-[#E60023] transition-colors duration-300">
                             Contact
                         </Link>
@@ -788,6 +793,13 @@ const Navbar = ({ onSearchOpen }) => {
                                 className="font-body text-base font-medium text-[#3D3530]"
                                 style={{ textDecoration: "none" }}>
                                 About Me
+                            </Link>
+                        </li>
+                        <li>
+                            <Link to="/newsletter" onClick={() => setMobileOpen(false)}
+                                className="font-body text-base font-medium text-[#3D3530]"
+                                style={{ textDecoration: "none" }}>
+                                Newsletter
                             </Link>
                         </li>
                         <li>
@@ -1775,7 +1787,12 @@ const Footer = () => (
                         style={{ color: "rgba(255,255,255,0.5)" }}>
                         Practical Python, Django, React and SQL guides for beginner developers.
                     </p>
-                    <div className="mt-6">
+                    <div className="mt-6 flex flex-wrap gap-2.5">
+                        <Link to="/newsletter"
+                            className="inline-flex items-center gap-2 bg-[#E60023] text-white font-bold text-xs px-5 py-2.5 rounded-full transition-all duration-300 hover:-translate-y-0.5 hover:opacity-90"
+                            style={{ textDecoration: "none" }}>
+                            Join Newsletter
+                        </Link>
                         <a href="https://github.com/Veeresh36" target="_blank" rel="noopener noreferrer"
                             className="btn-shimmer inline-flex items-center gap-2 text-white font-bold text-xs px-5 py-2.5 rounded-full transition-all duration-300 hover:-translate-y-0.5">
                             Follow on GitHub
@@ -1817,6 +1834,7 @@ const Footer = () => (
                         {[
                             { label: "All Posts", to: "/blog" },
                             { label: "Categories", to: "/categories" },
+                            { label: "Newsletter", to: "/newsletter" },
                             { label: "Saved Pins", to: "/saved" },
                             { label: "About Me", to: "/about" },
                         ].map(item => (

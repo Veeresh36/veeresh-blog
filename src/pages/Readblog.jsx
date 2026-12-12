@@ -7,6 +7,7 @@ import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import rehypeHighlight from "rehype-highlight";
 import NotFound from "./NotFound";
+import NewsletterSubscribe from "../components/NewsletterSubscribe.jsx";
 
 // ═══════════════════════════════════════════════
 // CONFIG
@@ -1946,6 +1947,12 @@ const PinterestPostLayout = ({ fm, content, dark, fontSize, border, layoutRef, t
         <EndCTA fm={fm} />
         <ArticleTags tags={fm.tags} dark={dark} />
         <AuthorBioBlock author={fm.author} dark={dark} border={border} />
+        <NewsletterSubscribe
+          variant="compact"
+          dark={dark}
+          className="mt-10"
+          title="Enjoyed this guide? Get the next one by email"
+        />
       </article>
     </main>
     <aside className="w-full lg:w-[380px] lg:shrink-0 z-20 self-start lg:sticky lg:top-[96px] flex flex-col gap-4" aria-label="Article actions panel">
@@ -2613,6 +2620,13 @@ export default function ReadBlog() {
                 <FAQSection faqs={fm.faqs} dark={dark} border={border} />
 
                 <AuthorBioBlock author={fm.author} dark={dark} border={border} />
+
+                <NewsletterSubscribe
+                  variant="compact"
+                  dark={dark}
+                  className="mt-10"
+                  title="Enjoyed this guide? Get the next one by email"
+                />
               </article>
             </main>
 
@@ -2728,6 +2742,7 @@ export default function ReadBlog() {
                     {[
                       { label: "All Posts", to: "/blog" },
                       { label: "Categories", to: "/categories" },
+                      { label: "Newsletter", to: "/newsletter" },
                       { label: "Saved Pins", to: "/saved" },
                       { label: "Pinterest Boards", href: SITE.pinterestUrl, external: true },
                     ].map(link => (

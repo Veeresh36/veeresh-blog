@@ -57,7 +57,7 @@ export default defineConfig({
             const categorySlugs = [...new Set([...staticCategorySlugs, ...postCategorySlugs])];
             const categoryPaths = categorySlugs.map((slug) => `/category/${slug}`);
 
-            return [...new Set([...paths, "/contact", ...blogPaths, ...categoryPaths])];
+            return [...new Set([...paths, "/contact", "/newsletter", ...blogPaths, ...categoryPaths])];
         },
     },
 });

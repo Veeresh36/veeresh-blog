@@ -112,7 +112,7 @@ const sections = [
                 items: [
                     "Comments — your name and message when you leave a comment on a post.",
                     "Email — if you reach out to me directly via the contact email.",
-                    "Nothing else. I don't run a newsletter or ask you to create an account.",
+                    "Newsletter — your email address if you subscribe to the newsletter (managed via Buttondown, double opt-in).",
                 ],
             },
             {
@@ -193,6 +193,11 @@ const sections = [
                         link: "https://supabase.com/privacy",
                     },
                     {
+                        name: "Buttondown",
+                        description: "Delivers the email newsletter and manages subscriber opt-in and one-click unsubscription.",
+                        link: "https://buttondown.com/legal/privacy",
+                    },
+                    {
                         name: "Pinterest",
                         description: "The Follow button links to my Pinterest profile. Pinterest may set their own cookies.",
                         link: "https://policy.pinterest.com/en/privacy-policy",
@@ -218,6 +223,7 @@ const sections = [
                     "To show comments — names and messages posted publicly are visible to all readers.",
                     "To display ads — Google AdSense uses browsing data to show relevant advertisements.",
                     "To respond to enquiries — if you email me, I'll use your address only to reply.",
+                    "To send the newsletter — if you subscribe, Buttondown uses your email solely to confirm your subscription and deliver updates you requested. You can unsubscribe anytime.",
                     "Nothing is sold — I do not sell, rent, or trade your personal information to any third party.",
                 ],
             },

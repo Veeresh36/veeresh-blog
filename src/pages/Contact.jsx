@@ -54,6 +54,7 @@ export default function Contact() {
                     <nav aria-label="Primary" style={{ display: "flex", gap: 20, fontSize: 14 }}>
                         <Link to="/blog" style={{ color: "#5D534E", textDecoration: "none" }}>Blog</Link>
                         <Link to="/about" style={{ color: "#5D534E", textDecoration: "none" }}>About</Link>
+                        <Link to="/newsletter" style={{ color: "#5D534E", textDecoration: "none" }}>Newsletter</Link>
                         <Link to="/contact" style={{ color: "#1A1612", textDecoration: "none", fontWeight: 600 }}>Contact</Link>
                     </nav>
                 </div>
@@ -95,6 +96,7 @@ export default function Contact() {
 
             <footer style={{ borderTop: "1px solid #E8E0D5", padding: "24px", textAlign: "center", fontSize: 13, color: "#8C7E74" }}>
                 © 2026 Veeresh Bashetti ·{" "}
+                <Link to="/newsletter" style={{ color: "#8C7E74" }}>Newsletter</Link> ·{" "}
                 <Link to="/privacy-policy" style={{ color: "#8C7E74" }}>Privacy</Link> ·{" "}
                 <Link to="/terms" style={{ color: "#8C7E74" }}>Terms</Link> ·{" "}
                 <Link to="/sitemap" style={{ color: "#8C7E74" }}>Sitemap</Link>

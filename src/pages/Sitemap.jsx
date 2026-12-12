@@ -22,6 +22,7 @@ const STATIC_SECTIONS = [
         pages: [
             { label: "Home", path: "/", description: "The homepage — latest posts and about section" },
             { label: "Blog", path: "/blog", description: "All articles, sorted by date" },
+            { label: "Newsletter", path: "/newsletter", description: "Subscribe for developer guides via Buttondown" },
         ],
     },
     {

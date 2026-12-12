@@ -14,6 +14,7 @@ const TermsOfUse = lazy(() => import("../pages/TermsOfUse"))
 const Sitemap = lazy(() => import("../pages/Sitemap"))
 const About = lazy(() => import("../pages/About"))
 const Contact = lazy(() => import("../pages/Contact"))
+const Newsletter = lazy(() => import("../pages/Newsletter"))
 const CategoriesPage = lazy(() => import("../pages/Categoriespage"))
 
 const withSuspense = (Component, seo) => (
@@ -90,6 +91,7 @@ export const routes = [
             { path: "sitemap", element: withSuspense(Sitemap, { title: "Sitemap | Veeresh Bashetti", description: "A complete list of pages and guides on veereshbashetti.com.", path: "/sitemap" }) },
             { path: "about", element: withSuspense(About, { title: "About Veeresh Bashetti | Python Full Stack Developer", description: "About Veeresh Bashetti, a Python full-stack developer from Hubballi, India who writes practical Python, Django and React guides for beginners.", path: "/about" }) },
             { path: "contact", element: withSuspense(Contact) },
+            { path: "newsletter", element: withSuspense(Newsletter) },
             { path: "404", element: withSuspense(NotFound) },
             { path: "*", element: withSuspense(NotFound) },
         ],

@@ -1,0 +1,47 @@
+name: Send Buttondown Newsletter on New Post
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "public/blogs/*.md"
+  workflow_dispatch:
+    inputs:
+      slug:
+        description: "Optional blog post slug to email (without .md)"
+        required: false
+        default: ""
+      mode:
+        description: "Send immediately or save as draft in Buttondown"
+        type: choice
+        options:
+          - send
+          - draft
+        default: send
+
+jobs:
+  send-newsletter:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Publish new blog post(s) to Buttondown
+        env:
+          BUTTONDOWN_API_KEY: ${{ secrets.BUTTONDOWN_API_KEY }}
+          GIT_BEFORE_SHA: ${{ github.event.before }}
+          GIT_AFTER_SHA: ${{ github.sha }}
+        run: |
+          if [ -n "${{ github.event.inputs.slug }}" ]; then
+            node scripts/send-newsletter-for-new-posts.mjs --slug "${{ github.event.inputs.slug }}" --mode "${{ github.event.inputs.mode || 'send' }}"
+          else
+            node scripts/send-newsletter-for-new-posts.mjs --mode send
+          fi

@@ -50,6 +50,12 @@ const staticRoutes = [
         changefreq: "yearly",
     },
     {
+        url: "/newsletter",
+        lastmod: "2026-12-12",
+        priority: "0.7",
+        changefreq: "monthly",
+    },
+    {
         url: "/privacy-policy",
         lastmod: "2026-10-19",
         priority: "0.3",
