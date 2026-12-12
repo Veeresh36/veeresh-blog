@@ -19,7 +19,7 @@
  * ============================================================
  */
 
-import { useState, useEffect, useRef, useCallback, useMemo } from "react";
+import { useState, useEffect, useRef, useCallback, useMemo, useDeferredValue } from "react";
 import { Link, useSearchParams, useLoaderData } from "react-router-dom";
 
 // ─── Re-export SavedContext (or import from Blog.jsx if co-located) ──────────
@@ -345,217 +345,156 @@ const Navbar = () => {
   );
 };
 
-// ─── SKELETON CARDS ─────────────────────────────────────────
-const SkeletonGrid = () => (
-  <div className="masonry-grid">
-    {Array.from({ length: 12 }).map((_, i) => (
-      <div key={i} className="masonry-item">
-        <div className="skeleton" style={{ height: CARD_HEIGHTS[i % CARD_HEIGHTS.length] }} />
-        <div style={{ padding: "12px 4px", display: "flex", flexDirection: "column", gap: 8 }}>
-          <div className="skeleton" style={{ height: 10, width: "40%", borderRadius: 8 }} />
-          <div className="skeleton" style={{ height: 14, width: "85%", borderRadius: 8 }} />
-          <div className="skeleton" style={{ height: 10, width: "60%", borderRadius: 8 }} />
-        </div>
-      </div>
-    ))}
+// ─── PAGE STYLES (smooth, no layout jumps) ───────────────────
+const PageStyles = () => (
+  <style>{`
+    .ab-fade{animation:abFade .45s ease both}
+    @keyframes abFade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+    .ab-grid{display:grid;gap:24px;grid-template-columns:repeat(auto-fill,minmax(290px,1fr))}
+    .ab-grid.list{grid-template-columns:1fr;gap:14px}
+    .ab-card{position:relative;display:flex;flex-direction:column;background:#fff;border:1px solid #E8E0D5;border-radius:20px;overflow:hidden;text-decoration:none;color:inherit;
+      transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease;content-visibility:auto;contain-intrinsic-size:auto 400px}
+    .ab-card:hover{transform:translateY(-4px);box-shadow:0 18px 40px -16px rgba(26,22,18,.25);border-color:#D9CDBE}
+    .ab-grid.list .ab-card{flex-direction:row;align-items:center;gap:18px;padding:12px;border-radius:16px;contain-intrinsic-size:auto 120px}
+    .ab-thumb{position:relative;aspect-ratio:16/9;overflow:hidden;background:#F2EDE4}
+    .ab-grid.list .ab-thumb{width:200px;flex-shrink:0;border-radius:12px}
+    .ab-thumb img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+    .ab-card:hover .ab-thumb img{transform:scale(1.04)}
+    .ab-body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1;min-width:0}
+    .ab-grid.list .ab-body{padding:0}
+    .ab-cat{font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#E60023}
+    .ab-title{font-family:'DM Serif Display',serif;font-size:1.08rem;line-height:1.35;color:#1A1612;margin:0;transition:color .2s}
+    .ab-card:hover .ab-title{color:#E60023}
+    .ab-excerpt{font-size:.82rem;line-height:1.6;color:#8C7E74;margin:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+    .ab-meta{margin-top:auto;font-size:.74rem;color:#A09388;font-weight:500}
+    .ab-save{position:absolute;top:10px;right:10px;z-index:2;width:34px;height:34px;border-radius:50%;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;
+      background:rgba(255,255,255,.92);color:#E60023;box-shadow:0 2px 10px rgba(0,0,0,.12);transition:transform .2s,background .2s}
+    .ab-save:hover{transform:scale(1.1)}
+    .ab-save.on{background:#E60023;color:#fff}
+    .ab-grid.list .ab-save{top:50%;right:14px;transform:translateY(-50%)}
+    .ab-grid.list .ab-save:hover{transform:translateY(-50%) scale(1.1)}
+    .ab-chip{white-space:nowrap;border:1px solid #E8E0D5;background:#fff;color:#3D3530;border-radius:999px;padding:8px 16px;font-size:.82rem;font-weight:600;cursor:pointer;transition:all .2s;font-family:inherit}
+    .ab-chip:hover{border-color:#1A1612}.ab-chips .ab-chip{text-transform:capitalize}
+    .ab-chip.on{background:#1A1612;color:#fff;border-color:#1A1612}
+    .ab-chip small{opacity:.6;margin-left:6px;font-weight:600}
+    .ab-bar{position:sticky;top:64px;z-index:40;background:rgba(250,248,244,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid #E8E0D5}
+    .ab-chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity;padding:2px 0}
+    .ab-chips::-webkit-scrollbar{display:none}
+    .ab-chips>button{scroll-snap-align:start}
+    .ab-feature{display:grid;grid-template-columns:1.25fr 1fr;gap:0;border-radius:28px;overflow:hidden;background:#1A1612;color:#FAF8F4;text-decoration:none;
+      transition:transform .3s ease,box-shadow .3s ease}
+    .ab-feature:hover{transform:translateY(-4px);box-shadow:0 30px 70px -24px rgba(26,22,18,.5)}
+    .ab-feature .ab-thumb{aspect-ratio:auto;min-height:300px;height:100%}
+    @media (max-width:820px){.ab-feature{grid-template-columns:1fr}.ab-feature .ab-thumb{aspect-ratio:16/9;min-height:0}
+      .ab-grid.list .ab-card{flex-direction:column;align-items:stretch}.ab-grid.list .ab-thumb{width:100%}.ab-grid.list .ab-save{top:22px;right:22px;transform:none}}
+    .ab-search{display:flex;align-items:center;gap:10px;background:#fff;border:1.5px solid #E8E0D5;border-radius:999px;padding:0 18px;height:48px;transition:border-color .2s,box-shadow .2s}
+    .ab-search:focus-within{border-color:#1A1612;box-shadow:0 0 0 4px rgba(26,22,18,.06)}
+    .ab-search input{border:none;outline:none;background:transparent;flex:1;font-size:.92rem;font-family:inherit;color:#1A1612;min-width:0}
+    .ab-search kbd{font-size:.7rem;border:1px solid #E8E0D5;border-radius:6px;padding:2px 7px;color:#8C7E74;background:#FAF8F4}
+    .ab-select{border:1px solid #E8E0D5;background:#fff;border-radius:999px;padding:8px 14px;font-size:.82rem;font-weight:600;color:#3D3530;font-family:inherit;cursor:pointer}
+    .ab-seg{display:flex;background:#fff;border:1px solid #E8E0D5;border-radius:999px;padding:3px}
+    .ab-seg button{border:none;background:transparent;width:34px;height:30px;border-radius:999px;cursor:pointer;color:#8C7E74;display:flex;align-items:center;justify-content:center;transition:all .2s}
+    .ab-seg button.on{background:#1A1612;color:#fff}
+    @media (prefers-reduced-motion:reduce){.ab-fade,.ab-card,.ab-thumb img,.ab-feature{animation:none!important;transition:none!important}}
+  `}</style>
+);
+
+const fmtDate = (d) => (d ? new Date(d).toLocaleDateString("en-IN", { month: "short", day: "numeric", year: "numeric" }) : "");
+
+const SaveButton = ({ slug }) => {
+  const { saved, toggleSave } = useSaved();
+  const on = saved.includes(slug);
+  return (
+    <button
+      type="button"
+      className={`ab-save ${on ? "on" : ""}`}
+      aria-label={on ? "Remove from saved" : "Save post"}
+      aria-pressed={on}
+      onClick={(e) => { e.preventDefault(); e.stopPropagation(); toggleSave(slug); }}
+    >
+      <BookmarkIcon size={16} filled={on} />
+    </button>
+  );
+};
+
+const Thumb = ({ post, priority = false }) => (
+  <div className="ab-thumb">
+    {post.image ? (
+      <img
+        src={post.image}
+        alt={post.title}
+        width="640"
+        height="360"
+        loading={priority ? "eager" : "lazy"}
+        decoding="async"
+        fetchPriority={priority ? "high" : "auto"}
+      />
+    ) : (
+      <div style={{ ...post.gradientStyle, width: "100%", height: "100%", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "3rem" }}>{post.emoji}</div>
+    )}
   </div>
 );
 
-// ─── PIN CARD (masonry) ──────────────────────────────────────
-const PinCard = ({ post, index }) => {
-  const [ref, isVisible] = useScrollReveal(0.04);
-  const [imgError, setImgError] = useState(false);
-  const { saved, toggleSave } = useSaved();
-  const isSaved = saved.includes(post.slug);
-  const cardRef = useRef(null);
-
-  const delayClass = `d-${Math.min((index % 8 + 1) * 100, 800)}`;
-
-  const handleMouseMove = (e) => {
-    if (!cardRef.current) return;
-    const rect = cardRef.current.getBoundingClientRect();
-    const x = (e.clientX - rect.left) / rect.width - 0.5;
-    const y = (e.clientY - rect.top) / rect.height - 0.5;
-    cardRef.current.style.transform = `perspective(900px) rotateX(${-y * 5}deg) rotateY(${x * 5}deg) translateY(-6px)`;
-  };
-  const handleMouseLeave = () => {
-    if (!cardRef.current) return;
-    cardRef.current.style.transform = "";
-  };
-
-  const formattedDate = post.date
-    ? new Date(post.date).toLocaleDateString("en-IN", { month: "short", day: "numeric", year: "numeric" })
-    : "";
-
-  return (
-    <div className={`masonry-item ${isVisible ? `reveal-visible ${delayClass}` : "reveal-hidden"}`} ref={ref}>
-      <div ref={cardRef} className="pin-card" onMouseMove={handleMouseMove} onMouseLeave={handleMouseLeave}
-        style={{ transformStyle: "preserve-3d" }}>
-
-        {/* Featured badge */}
-        {post.featured && (
-          <div className="featured-badge">
-            <SparkleIcon size={10} /> Featured
-          </div>
-        )}
-
-        {/* Save button */}
-        <button
-          type="button"
-          onClick={(e) => { e.preventDefault(); e.stopPropagation(); toggleSave(post.slug); }}
-          className={`save-btn ${isSaved ? "saved" : ""}`}
-          aria-label={isSaved ? "Remove from saved" : "Save post"}
-          style={{ color: isSaved ? "#fff" : "#E60023" }}>
-          <BookmarkIcon size={16} filled={isSaved} />
-        </button>
-
-        {/* Image / Emoji thumbnail */}
-        <Link to={`/blog/${post.slug}`} style={{ textDecoration: "none" }} aria-label={`Read: ${post.title}`}>
-          <div className="card-img-wrap" style={{ height: post.heightPx }}>
-            {post.image && !imgError ? (
-              <img src={post.image} alt={post.title} className="card-img" loading="lazy" decoding="async" onError={() => setImgError(true)} />
-            ) : (
-              <div className="card-img" style={{ ...post.gradientStyle, display: "flex", alignItems: "center", justifyContent: "center", fontSize: "3.2rem" }}>
-                {post.emoji}
-              </div>
-            )}
-            <div className="card-overlay" />
-            {/* Category badge on image */}
-            <span className="cat-badge">{post.category}</span>
-          </div>
-
-          {/* Card body */}
-          <div style={{ padding: "14px 16px 16px" }}>
-            <h3 style={{ fontFamily: "'DM Serif Display',serif", fontSize: "1rem", color: "#1A1612", margin: "0 0 6px", lineHeight: 1.35 }}>
-              {post.title}
-            </h3>
-            {post.excerpt && (
-              <p style={{
-                fontSize: "0.8rem", color: "#8C7E74", lineHeight: 1.6, margin: "0 0 10px",
-                display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical", overflow: "hidden"
-              }}>
-                {post.excerpt}
-              </p>
-            )}
-            {post.tags?.length > 0 && (
-              <div style={{ display: "flex", flexWrap: "wrap", gap: 5, marginBottom: 10 }}>
-                {post.tags.slice(0, 2).map(t => <span key={t} className="tag-chip">{t}</span>)}
-              </div>
-            )}
-            <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", borderTop: "1px solid #F0EBE3", paddingTop: 10, marginTop: 4 }}>
-              <div style={{ display: "flex", alignItems: "center", gap: 7 }}>
-                <div style={{
-                  width: 26, height: 26, borderRadius: "50%", background: "#1A1612", color: "#FAF8F4",
-                  display: "flex", alignItems: "center", justifyContent: "center", fontSize: "0.6rem", fontWeight: 700, flexShrink: 0
-                }}>VB</div>
-                <span style={{ fontSize: "0.72rem", color: "#8C7E74", fontWeight: 500 }}>{formattedDate}</span>
-              </div>
-              <span style={{ fontSize: "0.72rem", color: "#8C7E74", fontWeight: 500 }}>{post.readingTime}</span>
-            </div>
-          </div>
-        </Link>
+const PostCard = ({ post, index }) => (
+  <div style={{ position: "relative" }} className="ab-fade" >
+    <Link to={`/blog/${post.slug}`} className="ab-card" aria-label={`Read: ${post.title}`} style={{ height: "100%" }}>
+      <Thumb post={post} priority={index < 3} />
+      <div className="ab-body">
+        <span className="ab-cat">{post.category}</span>
+        <h3 className="ab-title">{post.title}</h3>
+        {post.excerpt && <p className="ab-excerpt">{post.excerpt}</p>}
+        <span className="ab-meta">{fmtDate(post.date)}{post.readingTime ? ` · ${post.readingTime}` : ""}</span>
       </div>
+    </Link>
+    <SaveButton slug={post.slug} />
+  </div>
+);
+
+const FeaturedPost = ({ post }) => (
+  <Link to={`/blog/${post.slug}`} className="ab-feature ab-fade" aria-label={`Read: ${post.title}`}>
+    <Thumb post={post} priority />
+    <div style={{ padding: "clamp(24px,4vw,44px)", display: "flex", flexDirection: "column", justifyContent: "center", gap: 14 }}>
+      <span style={{ alignSelf: "flex-start", background: "rgba(255,255,255,.12)", border: "1px solid rgba(255,255,255,.2)", borderRadius: 999, padding: "5px 14px", fontSize: ".68rem", fontWeight: 700, letterSpacing: ".14em", textTransform: "uppercase", color: "#FFB020" }}>
+        Latest guide
+      </span>
+      <h2 style={{ fontFamily: "'DM Serif Display',serif", fontSize: "clamp(1.5rem,2.6vw,2.1rem)", lineHeight: 1.2, margin: 0 }}>{post.title}</h2>
+      {post.excerpt && <p style={{ margin: 0, color: "rgba(250,248,244,.7)", lineHeight: 1.7, fontSize: ".95rem", display: "-webkit-box", WebkitLineClamp: 3, WebkitBoxOrient: "vertical", overflow: "hidden" }}>{post.excerpt}</p>}
+      <span style={{ color: "rgba(250,248,244,.55)", fontSize: ".8rem" }}>{fmtDate(post.date)} · {post.readingTime}</span>
+      <span style={{ marginTop: 6, alignSelf: "flex-start", background: "#FAF8F4", color: "#1A1612", borderRadius: 999, padding: "11px 24px", fontWeight: 700, fontSize: ".85rem" }}>Read guide →</span>
     </div>
-  );
-};
+  </Link>
+);
 
-// ─── LIST CARD ───────────────────────────────────────────────
-const ListCard = ({ post, index }) => {
-  const [ref, isVisible] = useScrollReveal(0.04);
-  const [imgError, setImgError] = useState(false);
-  const { saved, toggleSave } = useSaved();
-  const isSaved = saved.includes(post.slug);
-  const delayClass = `d-${Math.min((index % 8 + 1) * 100, 800)}`;
-
-  const formattedDate = post.date
-    ? new Date(post.date).toLocaleDateString("en-IN", { month: "long", day: "numeric", year: "numeric" })
-    : "";
-
-  return (
-    <div ref={ref} className={`masonry-item ${isVisible ? `reveal-visible ${delayClass}` : "reveal-hidden"}`}>
-      <Link to={`/blog/${post.slug}`} className="list-card" style={{ textDecoration: "none" }} aria-label={`Read: ${post.title}`}>
-        {/* Thumb */}
-        <div style={{ width: 120, height: 90, borderRadius: 12, overflow: "hidden", flexShrink: 0 }}>
-          {post.image && !imgError ? (
-            <img src={post.image} alt={post.title} style={{ width: "100%", height: "100%", objectFit: "cover" }} loading="lazy" decoding="async" onError={() => setImgError(true)} />
-          ) : (
-            <div style={{ ...post.gradientStyle, width: "100%", height: "100%", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "2rem" }}>
-              {post.emoji}
-            </div>
-          )}
-        </div>
-        {/* Text */}
-        <div style={{ minWidth: 0 }}>
-          <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 6 }}>
-            <span style={{ fontSize: "0.65rem", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.08em", color: "#E60023" }}>{post.category}</span>
-            {post.featured && <span style={{ fontSize: "0.58rem", fontWeight: 700, textTransform: "uppercase", background: "#FFF0F2", color: "#E60023", padding: "2px 7px", borderRadius: 50 }}>Featured</span>}
-          </div>
-          <h3 style={{
-            fontFamily: "'DM Serif Display',serif", fontSize: "1rem", color: "#1A1612", margin: "0 0 5px", lineHeight: 1.3,
-            overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap"
-          }}>
-            {post.title}
-          </h3>
-          {post.excerpt && (
-            <p style={{
-              fontSize: "0.78rem", color: "#8C7E74", lineHeight: 1.5, margin: "0 0 8px",
-              display: "-webkit-box", WebkitLineClamp: 1, WebkitBoxOrient: "vertical", overflow: "hidden"
-            }}>
-              {post.excerpt}
-            </p>
-          )}
-          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-            <span style={{ fontSize: "0.7rem", color: "#B0A49A" }}>{formattedDate} · {post.readingTime}</span>
-            <button type="button"
-              onClick={(e) => { e.preventDefault(); e.stopPropagation(); toggleSave(post.slug); }}
-              style={{ background: "none", border: "none", cursor: "pointer", color: isSaved ? "#E60023" : "#C8BDB4", padding: 4 }}
-              aria-label={isSaved ? "Remove from saved" : "Save"}>
-              <BookmarkIcon size={15} filled={isSaved} />
-            </button>
-          </div>
-        </div>
-      </Link>
-    </div>
-  );
-};
-
-// ─── EMPTY STATE ─────────────────────────────────────────────
 const EmptyState = ({ query, onClear }) => (
   <div style={{ textAlign: "center", padding: "80px 24px" }}>
-    <div className="float-anim" style={{ fontSize: "4rem", marginBottom: 20 }}>🔍</div>
-    <p style={{ fontFamily: "'DM Serif Display',serif", fontSize: "1.5rem", color: "#1A1612", marginBottom: 8 }}>
-      No posts found
-    </p>
-    <p style={{ fontSize: "0.9rem", color: "#8C7E74", marginBottom: 24 }}>
+    <div style={{ fontSize: "3.4rem", marginBottom: 16 }}>🔍</div>
+    <p style={{ fontFamily: "'DM Serif Display',serif", fontSize: "1.5rem", color: "#1A1612", marginBottom: 8 }}>No posts found</p>
+    <p style={{ fontSize: ".9rem", color: "#8C7E74", marginBottom: 24 }}>
       {query ? `No results for "${query}". Try a different search.` : "No posts in this category yet."}
     </p>
-    <button type="button" onClick={onClear}
-      style={{
-        background: "#1A1612", color: "#FAF8F4", border: "none", borderRadius: 50, padding: "0.7rem 1.8rem",
-        fontFamily: "'Outfit',sans-serif", fontWeight: 600, fontSize: "0.85rem", cursor: "pointer"
-      }}>
-      Clear filters
-    </button>
+    <button type="button" onClick={onClear} className="ab-chip on">Clear filters</button>
   </div>
 );
+
+const PAGE_SIZE = 12;
 
 // ─── MAIN PAGE ───────────────────────────────────────────────
 export default function AllBlogs() {
   const manifest = useLoaderData();
-  const { posts, loading, error } = useBlogPosts(manifest);
+  const { posts } = useBlogPosts(manifest);
   const [searchParams, setSearchParams] = useSearchParams();
 
   const [query, setQuery] = useState(searchParams.get("q") || "");
   const [activeCategory, setActiveCategory] = useState(searchParams.get("cat") || "All");
   const [sort, setSort] = useState("latest");
-  const [viewMode, setViewMode] = useState("grid"); // grid | list
-  const [visibleCount, setVisibleCount] = useState(24);
+  const [viewMode, setViewMode] = useState("grid");
+  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
+  const searchRef = useRef(null);
+  const deferredQuery = useDeferredValue(query);
 
-  useEffect(() => {
-    window.scrollTo({ top: 0, behavior: "instant" });
-  }, []);
+  useEffect(() => { window.scrollTo({ top: 0, behavior: "instant" }); }, []);
 
-  // Sync URL params
+  // Keep URL in sync (replace, so Back button isn't polluted)
   useEffect(() => {
     const p = {};
     if (query) p.q = query;
@@ -563,237 +502,158 @@ export default function AllBlogs() {
     setSearchParams(p, { replace: true });
   }, [query, activeCategory, setSearchParams]);
 
-  // All unique categories
+  // "/" focuses search
+  useEffect(() => {
+    const onKey = (e) => {
+      if (e.key === "/" && !/input|textarea|select/i.test(document.activeElement?.tagName || "")) {
+        e.preventDefault();
+        searchRef.current?.focus();
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
   const categories = useMemo(() => {
-    const cats = new Set(posts.map(p => p.category || "General"));
-    return ["All", ...Array.from(cats).sort()];
+    const counts = new Map();
+    posts.forEach((p) => counts.set(p.category || "General", (counts.get(p.category || "General") || 0) + 1));
+    return [["All", posts.length], ...[...counts.entries()].sort((a, b) => b[1] - a[1])];
   }, [posts]);
 
-  // Filter + sort
   const filtered = useMemo(() => {
     let result = [...posts];
-    if (activeCategory !== "All") result = result.filter(p => p.category === activeCategory);
-    if (query.trim()) {
-      const q = query.toLowerCase();
-      result = result.filter(p =>
+    if (activeCategory !== "All") result = result.filter((p) => p.category === activeCategory);
+    const q = deferredQuery.trim().toLowerCase();
+    if (q) {
+      result = result.filter((p) =>
         p.title.toLowerCase().includes(q) ||
         p.excerpt.toLowerCase().includes(q) ||
         p.category.toLowerCase().includes(q) ||
-        p.tags.some(t => t.toLowerCase().includes(q))
+        p.tags.some((t) => t.toLowerCase().includes(q))
       );
     }
     if (sort === "latest") result.sort((a, b) => new Date(b.date) - new Date(a.date));
-    else if (sort === "featured") result.sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0));
     else if (sort === "az") result.sort((a, b) => a.title.localeCompare(b.title));
     return result;
-  }, [posts, query, activeCategory, sort]);
+  }, [posts, deferredQuery, activeCategory, sort]);
 
-  const visible = filtered.slice(0, visibleCount);
-  const hasMore = visibleCount < filtered.length;
+  const isDefaultView = !deferredQuery.trim() && activeCategory === "All" && sort === "latest" && viewMode === "grid";
+  const featured = isDefaultView ? filtered[0] : null;
+  const rest = featured ? filtered.slice(1) : filtered;
+  const visible = rest.slice(0, visibleCount);
+  const hasMore = visibleCount < rest.length;
 
   const clearFilters = useCallback(() => {
     setQuery("");
     setActiveCategory("All");
     setSort("latest");
-    setVisibleCount(24);
   }, []);
 
-  // Load more on scroll
-  useEffect(() => {
-    let rafId = null;
-    const onScroll = () => {
-      if (rafId) return;
-      rafId = requestAnimationFrame(() => {
-        rafId = null;
-        if (window.innerHeight + window.scrollY >= document.body.offsetHeight - 400 && hasMore) {
-          setVisibleCount(v => v + 16);
-        }
-      });
-    };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      if (rafId) cancelAnimationFrame(rafId);
-    };
-  }, [hasMore]);
+  useEffect(() => { setVisibleCount(PAGE_SIZE); }, [deferredQuery, activeCategory, sort]);
 
-  // Reset visible on filter change
-  useEffect(() => { setVisibleCount(24); }, [query, activeCategory, sort]);
+  const filtersActive = query || activeCategory !== "All";
 
   return (
     <>
       <GlobalStyles />
+      <PageStyles />
       <div style={{ background: "#FAF8F4", minHeight: "100vh" }}>
         <Navbar />
 
-        {/* ── Page Header ── */}
-        <div style={{ paddingTop: 100, paddingBottom: 56, paddingLeft: 24, paddingRight: 24, maxWidth: 1400, margin: "0 auto" }}>
-          <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", flexWrap: "wrap", gap: 24, marginBottom: 40 }}>
+        {/* Header */}
+        <header style={{ paddingTop: 100, paddingBottom: 28, paddingLeft: 24, paddingRight: 24, maxWidth: 1320, margin: "0 auto" }}>
+          <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", flexWrap: "wrap", gap: 24 }}>
             <div>
-              <div className="fade-up d-100" style={{
-                display: "inline-flex", alignItems: "center", gap: 8, background: "#F2EDE4",
-                border: "1px solid #E8E0D5", borderRadius: 50, padding: "6px 16px", marginBottom: 16
-              }}>
-                <span className="pulse-dot" style={{ width: 8, height: 8, borderRadius: "50%", background: "#E60023", display: "inline-block" }} />
-                <span style={{ fontSize: "0.72rem", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: "#8C7E74" }}>
-                  All Posts
-                </span>
-              </div>
-              <h1 className="fade-up d-200" style={{
-                fontFamily: "'DM Serif Display',serif", fontSize: "clamp(2rem,4vw,3.2rem)",
-                color: "#1A1612", margin: "0 0 10px", lineHeight: 1.08
-              }}>
-                Every story,<br /><em style={{ color: "#8C7E74" }}>in one place.</em>
-              </h1>
-              <p className="fade-up d-300" style={{ fontSize: "1rem", color: "#8C7E74", margin: 0 }}>
-                {loading ? "Loading posts…" : `${posts.length} post${posts.length !== 1 ? "s" : ""} published`}
+              <p style={{ fontSize: ".72rem", fontWeight: 700, letterSpacing: ".14em", textTransform: "uppercase", color: "#E60023", margin: "0 0 10px" }}>
+                {posts.length} guides · new every day
               </p>
+              <h1 style={{ fontFamily: "'DM Serif Display',serif", fontSize: "clamp(2rem,4vw,3rem)", color: "#1A1612", margin: 0, lineHeight: 1.1 }}>
+                All guides, <em style={{ color: "#8C7E74" }}>easy to find.</em>
+              </h1>
             </div>
-
-            {/* Search */}
-            <div className="fade-up d-400" style={{ width: "100%", maxWidth: 380 }}>
-              <div className="search-wrap">
+            <div style={{ width: "100%", maxWidth: 420 }}>
+              <label htmlFor="blog-search" className="sr-only">Search blog posts</label>
+              <div className="ab-search">
                 <SearchIcon size={17} />
-                <label htmlFor="blog-search" className="sr-only">
-                  Search Blog Posts
-                </label>
-
                 <input
                   id="blog-search"
+                  ref={searchRef}
                   type="search"
-                  placeholder="Search posts, topics, tags…"
+                  placeholder="Search guides, topics, tags…"
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
-                  aria-label="Search blog posts"
+                  autoComplete="off"
                 />
+                {!query && <kbd aria-hidden="true">/</kbd>}
               </div>
             </div>
           </div>
-        </div>
+        </header>
 
-        {/* ── Filter Bar ── */}
-        <div className="filter-bar fade-up d-300">
-          <div style={{ maxWidth: 1400, margin: "0 auto", padding: "10px 24px", display: "flex", alignItems: "center", gap: 12, overflowX: "auto" }}>
-            {/* Category pills */}
-            <div style={{ display: "flex", gap: 8, flexShrink: 0 }}>
-              {categories.map(cat => (
-                <button key={cat} type="button"
-                  className={`filter-pill ${cat === "All" && activeCategory === "All" ? "all-active" : activeCategory === cat && cat !== "All" ? "active" : ""}`}
-                  onClick={() => setActiveCategory(cat)}>
-                  {cat}
-                  {cat !== "All" && (
-                    <span style={{ marginLeft: 4, opacity: 0.6 }}>
-                      {posts.filter(p => p.category === cat).length}
-                    </span>
-                  )}
+        {/* Sticky filter bar */}
+        <div className="ab-bar">
+          <div style={{ maxWidth: 1320, margin: "0 auto", padding: "10px 24px", display: "flex", alignItems: "center", gap: 14 }}>
+            <div className="ab-chips" style={{ flex: 1 }} role="tablist" aria-label="Filter by category">
+              {categories.map(([cat, n]) => (
+                <button key={cat} type="button" role="tab" aria-selected={activeCategory === cat} className={`ab-chip ${activeCategory === cat ? "on" : ""}`} onClick={() => setActiveCategory(cat)}>
+                  {cat}<small>{n}</small>
                 </button>
               ))}
             </div>
-
-            <div style={{ marginLeft: "auto", display: "flex", alignItems: "center", gap: 10, flexShrink: 0 }}>
-              {/* Active filter indicator */}
-              {(query || activeCategory !== "All") && (
-                <button type="button" onClick={clearFilters}
-                  style={{
-                    display: "flex", alignItems: "center", gap: 5, background: "#FFF0F2", color: "#E60023",
-                    border: "1.5px solid #FFD0D8", borderRadius: 50, padding: "4px 12px",
-                    fontSize: "0.72rem", fontWeight: 700, cursor: "pointer", whiteSpace: "nowrap"
-                  }}>
+            <div style={{ display: "flex", alignItems: "center", gap: 10, flexShrink: 0 }}>
+              {filtersActive && (
+                <button type="button" onClick={clearFilters} className="ab-chip" style={{ color: "#E60023", borderColor: "#FFD0D8", background: "#FFF0F2" }}>
                   <CloseIcon size={11} /> Clear
                 </button>
               )}
-
-              {/* Sort */}
-              <select className="sort-select" value={sort} onChange={e => setSort(e.target.value)} aria-label="Sort posts">
+              <select className="ab-select" value={sort} onChange={(e) => setSort(e.target.value)} aria-label="Sort posts">
                 <option value="latest">Latest</option>
-                <option value="featured">Featured</option>
                 <option value="az">A – Z</option>
               </select>
-
-              {/* View toggle */}
-              <div style={{ display: "flex", gap: 4 }}>
-                <button type="button" className={`view-btn ${viewMode === "grid" ? "active" : ""}`}
-                  onClick={() => setViewMode("grid")} aria-label="Grid view" title="Grid view">
-                  <GridIcon size={16} />
-                </button>
-                <button type="button" className={`view-btn ${viewMode === "list" ? "active" : ""}`}
-                  onClick={() => setViewMode("list")} aria-label="List view" title="List view">
-                  <ListIcon size={16} />
-                </button>
+              <div className="ab-seg" role="group" aria-label="View mode">
+                <button type="button" className={viewMode === "grid" ? "on" : ""} onClick={() => setViewMode("grid")} aria-label="Grid view" title="Grid view"><GridIcon size={16} /></button>
+                <button type="button" className={viewMode === "list" ? "on" : ""} onClick={() => setViewMode("list")} aria-label="List view" title="List view"><ListIcon size={16} /></button>
               </div>
             </div>
           </div>
         </div>
 
-        {/* ── Results count bar ── */}
-        <div style={{ maxWidth: 1400, margin: "0 auto", padding: "16px 24px 0" }}>
-          {!loading && !error && (
-            <p style={{ fontSize: "0.8rem", color: "#B0A49A", marginBottom: 0 }}>
-              Showing {Math.min(visibleCount, filtered.length)} of {filtered.length} result{filtered.length !== 1 ? "s" : ""}
-              {activeCategory !== "All" && ` in "${activeCategory}"`}
-              {query && ` for "${query}"`}
-            </p>
-          )}
-        </div>
-
-        {/* ── Grid / List ── */}
-        <main id="main-content" style={{ maxWidth: 1400, margin: "0 auto", padding: "20px 24px 80px" }}
-          className={viewMode === "list" ? "list-view" : ""}>
-
-          {loading && <SkeletonGrid />}
-
-          {!loading && error && (
-            <div style={{ textAlign: "center", padding: "80px 0" }}>
-              <p style={{ fontSize: "3rem", marginBottom: 12 }}>⚠️</p>
-              <p style={{ fontFamily: "'DM Serif Display',serif", fontSize: "1.4rem", color: "#1A1612", marginBottom: 8 }}>Couldn't load posts</p>
-              <p style={{ fontSize: "0.88rem", color: "#8C7E74" }}>{error}</p>
-            </div>
-          )}
-
-          {!loading && !error && filtered.length === 0 && (
+        {/* Content */}
+        <main id="main-content" style={{ maxWidth: 1320, margin: "0 auto", padding: "28px 24px 80px", minHeight: "60vh" }}>
+          {filtered.length === 0 ? (
             <EmptyState query={query} onClear={clearFilters} />
-          )}
-
-          {!loading && !error && filtered.length > 0 && (
+          ) : (
             <>
-              <div className="masonry-grid">
-                {visible.map((post, i) =>
-                  viewMode === "list"
-                    ? <ListCard key={post.slug} post={post} index={i} />
-                    : <PinCard key={post.slug} post={post} index={i} />
-                )}
+              <p aria-live="polite" style={{ fontSize: ".8rem", color: "#A09388", margin: "0 0 18px" }}>
+                {filtered.length} result{filtered.length !== 1 ? "s" : ""}
+                {activeCategory !== "All" && ` in ${activeCategory}`}
+                {deferredQuery && ` for "${deferredQuery}"`}
+              </p>
+
+              {featured && <div style={{ marginBottom: 28 }}><FeaturedPost post={featured} /></div>}
+
+              <div className={`ab-grid ${viewMode === "list" ? "list" : ""}`}>
+                {visible.map((post, i) => <PostCard key={post.slug} post={post} index={i} />)}
               </div>
 
-              {/* Load more / End */}
-              <div style={{ textAlign: "center", paddingTop: 40 }}>
+              <div style={{ textAlign: "center", paddingTop: 44 }}>
                 {hasMore ? (
-                  <button type="button"
-                    onClick={() => setVisibleCount(v => v + 16)}
-                    style={{
-                      background: "#1A1612", color: "#FAF8F4", border: "none", borderRadius: 50,
-                      padding: "0.8rem 2.2rem", fontFamily: "'Outfit',sans-serif", fontWeight: 600,
-                      fontSize: "0.88rem", cursor: "pointer", transition: "background 0.2s"
-                    }}
-                    onMouseEnter={e => e.target.style.background = "#E60023"}
-                    onMouseLeave={e => e.target.style.background = "#1A1612"}>
-                    Load more posts
+                  <button type="button" onClick={() => setVisibleCount((v) => v + PAGE_SIZE)} className="ab-chip on" style={{ padding: "13px 34px", fontSize: ".9rem" }}>
+                    Show more guides ({rest.length - visibleCount} left)
                   </button>
                 ) : (
-                  <p style={{ fontSize: "0.82rem", color: "#C8BDB4", fontWeight: 600, letterSpacing: "0.06em" }}>
-                    ✦ You've seen everything ✦
-                  </p>
+                  <p style={{ fontSize: ".82rem", color: "#C8BDB4", fontWeight: 600, letterSpacing: ".06em" }}>✦ You've seen everything ✦</p>
                 )}
               </div>
             </>
           )}
         </main>
 
-        {/* ── Footer strip ── */}
         <footer style={{ background: "#1A1612", padding: "28px 24px", textAlign: "center" }}>
           <p style={{ fontFamily: "'DM Serif Display',serif", fontSize: "1.2rem", color: "#FAF8F4", margin: "0 0 4px" }}>
             Veeresh<span style={{ color: "#E60023" }}>.</span>
           </p>
-          <p style={{ fontSize: "0.78rem", color: "rgba(255,255,255,0.35)", margin: 0 }}>
+          <p style={{ fontSize: ".78rem", color: "rgba(255,255,255,.35)", margin: 0 }}>
             © {new Date().getFullYear()} Veeresh Bashetti. All rights reserved.
           </p>
         </footer>
