@@ -1630,12 +1630,12 @@ const AboutSection = () => {
                             style={{ boxShadow: "0 24px 80px rgba(26,22,18,0.10)", background: "linear-gradient(160deg,#F7EBDD 0%,#EAD7C3 100%)" }}
                         >
                             <img
-                                src="/images/veeresh-about-real.webp"
+                                src="/images/veeresh-about-pro-2.webp"
                                 alt="Veeresh Bashetti, web developer and author of this blog"
                                 className="w-full"
-                                width="768"
-                                height="1024"
-                                style={{ height: "560px", objectFit: "cover", objectPosition: "center 12%", mixBlendMode: "multiply" }}
+                                width="900"
+                                height="1200"
+                                style={{ height: "560px", objectFit: "cover", objectPosition: "center 22%" }}
                                 loading="lazy"
                                 decoding="async"
                                 fetchPriority="low"
