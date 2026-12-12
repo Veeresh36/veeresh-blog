@@ -5,8 +5,16 @@
   <link>https://www.veereshbashetti.com</link>
   <description>Practical Python, Django, React and SQL guides for beginner developers.</description>
   <language>en-in</language>
-  <lastBuildDate>Fri, 11 Dec 2026 00:00:00 GMT</lastBuildDate>
+  <lastBuildDate>Sat, 12 Dec 2026 00:00:00 GMT</lastBuildDate>
   <atom:link href="https://www.veereshbashetti.com/rss.xml" rel="self" type="application/rss+xml"/>
+
+  <item>
+    <title>20 Linux Commands Every Developer Should Know (2026 Guide)</title>
+    <link>https://www.veereshbashetti.com/blog/20-linux-commands-every-developer-should-know</link>
+    <guid>https://www.veereshbashetti.com/blog/20-linux-commands-every-developer-should-know</guid>
+    <pubDate>Sat, 12 Dec 2026 00:00:00 GMT</pubDate>
+    <description>Master the 20 essential Linux terminal commands for developers in 2026: navigation, files, grep, find, permissions, processes, networking, ssh, and pipes, with real examples.</description>
+  </item>
 
   <item>
     <title>Docker for Beginners: 10 Commands &amp; Concepts Every Developer Needs (2026)</title>

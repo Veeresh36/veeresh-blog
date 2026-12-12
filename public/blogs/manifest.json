@@ -1,6 +1,33 @@
 {
   "posts": [
     {
+      "slug": "20-linux-commands-every-developer-should-know",
+      "title": "20 Linux Commands Every Developer Should Know (2026 Guide)",
+      "description": "Master the 20 essential Linux terminal commands for developers in 2026: navigation, files, grep, find, permissions, processes, networking, ssh, and pipes, with real examples.",
+      "excerpt": "Servers, Docker containers and CI pipelines all run Linux. This practical guide covers the 20 terminal commands you will use every week, with pipes, permissions and common mistakes.",
+      "author": "Veeresh Bashetti",
+      "date": "2026-12-12",
+      "lastModified": "2026-12-12",
+      "category": "tech",
+      "tag": "linux",
+      "emoji": "🐧",
+      "gradient": "from-[#2A0A4A] to-[#C2410C]",
+      "readingTime": "15 min read",
+      "meta": "15 min read · 12 December 2026 · Tested on Ubuntu 24.04, sources linked",
+      "featured": true,
+      "image": "https://www.veereshbashetti.com/images/20-linux-commands-every-developer-should-know.webp",
+      "imageAlt": "20 Linux commands every developer should know, thumbnail with Linux penguin and terminal windows",
+      "tags": [
+        "Linux",
+        "Terminal",
+        "Bash",
+        "Command Line",
+        "DevOps",
+        "Ubuntu",
+        "2026"
+      ]
+    },
+    {
       "slug": "docker-for-beginners-10-commands-and-concepts",
       "title": "Docker for Beginners: 10 Commands & Concepts Every Developer Needs (2026)",
       "description": "Learn Docker from scratch in 10 practical steps: images vs containers, Dockerfile, volumes, port mapping, Docker Compose, and debugging commands with real terminal output.",
