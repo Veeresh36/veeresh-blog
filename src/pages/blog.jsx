@@ -30,7 +30,7 @@
 
 import { useState, useEffect, useRef, useCallback, useMemo } from "react";
 import { Link } from "react-router-dom";
-import { ReadingProgress, LearningPaths, AIWebSpotlight, StayUpdated } from "../components/HomeExtras.jsx";
+import { ReadingProgress, LearningPaths, AIWebSpotlight, StayUpdated, MoreToRead } from "../components/HomeExtras.jsx";
 import manifestData from "../../public/blogs/manifest.json"; // adjust path to your folder
 
 // ─── ICONS ──────────────────────────────────────────────────
@@ -1630,10 +1630,12 @@ const AboutSection = () => {
                             style={{ boxShadow: "0 24px 80px rgba(26,22,18,0.10)" }}
                         >
                             <img
-                                src="https://cdn.jsdelivr.net/gh/Veeresh36/bog_images@main/veeresh_abt.webp"
+                                src="/images/veeresh-about-pro.webp"
                                 alt="Veeresh Bashetti, web developer and author of this blog"
                                 className="w-full"
-                                style={{ height: "460px", objectFit: "cover" }}
+                                width="900"
+                                height="1200"
+                                style={{ height: "560px", objectFit: "cover", objectPosition: "center 18%" }}
                                 loading="lazy"
                                 decoding="async"
                                 fetchPriority="low"
@@ -2350,7 +2352,7 @@ export default function Blog() {
 
                     <Divider />
 
-                    <LatestPosts posts={posts} />
+                    <MoreToRead posts={posts} onReadAll={() => document.getElementById("blog")?.scrollIntoView({ behavior: "smooth" })} />
 
                     <StayUpdated />
 
