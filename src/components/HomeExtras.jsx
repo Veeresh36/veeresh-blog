@@ -256,7 +256,7 @@ export const AIWebSpotlight = ({ posts }) => {
 // Email subscription is handled by Buttondown (free tier, double opt-in, unsubscribe links).
 // Set VITE_BUTTONDOWN_USERNAME in Vercel env vars, then turn on "RSS-to-email" in Buttondown
 // with https://www.veereshbashetti.com/rss.xml so every new post is emailed automatically.
-const BD_USER = import.meta.env.VITE_BUTTONDOWN_USERNAME || "";
+const BD_USER = import.meta.env.VITE_BUTTONDOWN_USERNAME || "veeresh";
 
 export const StayUpdated = () => {
     const [email, setEmail] = useState("");
