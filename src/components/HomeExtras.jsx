@@ -299,8 +299,8 @@ const RssModal = ({ onClose }) => {
                 <div className="h-12 w-12 rounded-2xl flex items-center justify-center text-white mb-4" style={{ background: "linear-gradient(135deg,#E60023,#FF7A45)" }}>
                     <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="19" r="2" /><path d="M4 4a16 16 0 0 1 16 16h-3A13 13 0 0 0 4 7V4zm0 6a10 10 0 0 1 10 10h-3a7 7 0 0 0-7-7v-3z" /></svg>
                 </div>
-                <h3 id="rss-title" className="font-display text-2xl mb-1">Subscribe to new guides</h3>
-                <p className="text-sm text-[#6B5E54] mb-5">Paste this feed URL into any reader, or open it directly in one below.</p>
+                <h3 id="rss-title" className="font-display text-2xl mb-1">What is RSS?</h3>
+                <p className="text-sm text-[#6B5E54] mb-5">RSS is a feed that feed readers (Feedly, Inoreader) use to show you new posts automatically, without email. Paste this URL into a reader, or open it in one below.</p>
                 <div className="flex items-center gap-2 rounded-xl border border-[#E8E0D5] bg-[#FAF8F4] p-2 pl-3 mb-4">
                     <code className="flex-1 text-xs break-all">{FEED}</code>
                     <button type="button" onClick={copy} className="shrink-0 rounded-lg bg-[#1A1612] text-white text-xs font-semibold px-4 py-2 hover:bg-[#E60023] transition-colors">{copied ? "Copied ✓" : "Copy"}</button>
@@ -316,22 +316,66 @@ const RssModal = ({ onClose }) => {
     );
 };
 
+// Email subscription is handled by Buttondown (free tier, double opt-in, unsubscribe links).
+// Set VITE_BUTTONDOWN_USERNAME in Vercel env vars, then turn on "RSS to email" in Buttondown
+// with https://www.veereshbashetti.com/rss.xml so every new post is emailed automatically.
+const BD_USER = import.meta.env.VITE_BUTTONDOWN_USERNAME || "";
+
 export const StayUpdated = () => {
     const [open, setOpen] = useState(false);
+    const [email, setEmail] = useState("");
+    const [sent, setSent] = useState(false);
+
+    const onSubmit = (e) => {
+        if (!BD_USER) {
+            e.preventDefault();
+            alert("Email subscriptions are being set up. Please check back soon, or use the RSS option for now.");
+            return;
+        }
+        window.open(`https://buttondown.com/${BD_USER}`, "popupwindow", "scrolling=yes,width=560,height=640");
+        setSent(true);
+    };
+
     return (
         <section aria-labelledby="follow-heading" className="py-20 px-6">
             <HomeExtrasStyles />
             <div className="relative max-w-[1100px] mx-auto rounded-3xl p-10 md:p-14 text-center text-white overflow-hidden" style={{ background: "linear-gradient(135deg,#2A0A4A,#C2410C)" }}>
                 <div className="pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full bg-[#FFB020]/25 blur-3xl" />
                 <div className="pointer-events-none absolute -bottom-24 -left-16 h-64 w-64 rounded-full bg-[#8B5CF6]/30 blur-3xl" />
-                <h2 id="follow-heading" className="relative font-display text-[clamp(1.75rem,3.2vw,2.5rem)] mb-3">A new guide lands every day at 12:00 PM IST</h2>
+                <p className="relative text-xs font-bold tracking-[0.16em] uppercase text-[#FFB020] mb-3">Newsletter</p>
+                <h2 id="follow-heading" className="relative font-display text-[clamp(1.75rem,3.2vw,2.5rem)] mb-3">Get every new guide in your inbox</h2>
                 <p className="relative text-white/80 max-w-xl mx-auto mb-8">
-                    Fresh posts on AI, web development and developer careers. Never miss one: add the RSS feed to your reader.
+                    A new AI and web development guide is published daily at 12:00 PM IST. Enter your email (Gmail, Outlook, anything) and each new post lands in your inbox. No spam, unsubscribe anytime.
                 </p>
-                <div className="relative flex flex-wrap items-center justify-center gap-3">
-                    <button type="button" onClick={() => setOpen(true)} className="rounded-full bg-white text-[#1A1612] font-semibold px-7 py-3 hover:-translate-y-0.5 transition-transform">Subscribe via RSS</button>
-                    <Link to="/blog" className="rounded-full border border-white/40 font-semibold px-7 py-3 hover:bg-white/10 transition-colors">Browse all guides</Link>
-                </div>
+                {sent ? (
+                    <p className="relative font-semibold">Check your inbox to confirm your subscription ✓</p>
+                ) : (
+                    <form
+                        action={BD_USER ? `https://buttondown.com/api/emails/embed-subscribe/${BD_USER}` : undefined}
+                        method="post"
+                        target="popupwindow"
+                        onSubmit={onSubmit}
+                        className="relative mx-auto flex max-w-lg flex-col sm:flex-row gap-3"
+                    >
+                        <label htmlFor="sub-email" className="sr-only">Email address</label>
+                        <input
+                            id="sub-email"
+                            type="email"
+                            name="email"
+                            required
+                            value={email}
+                            onChange={(e) => setEmail(e.target.value)}
+                            placeholder="you@gmail.com"
+                            className="flex-1 rounded-full bg-white/95 text-[#1A1612] placeholder-[#8C7E74] px-6 py-3.5 outline-none focus:ring-4 focus:ring-[#FFB020]/50"
+                        />
+                        <input type="hidden" value="1" name="embed" />
+                        <button type="submit" className="rounded-full bg-[#1A1612] text-white font-semibold px-7 py-3.5 hover:bg-black hover:-translate-y-0.5 transition-all">Subscribe</button>
+                    </form>
+                )}
+                <p className="relative mt-5 text-xs text-white/60">
+                    Prefer a feed reader?{" "}
+                    <button type="button" onClick={() => setOpen(true)} className="underline underline-offset-4 hover:text-white">What is RSS? Use the RSS feed</button>
+                </p>
             </div>
             {open && <RssModal onClose={() => setOpen(false)} />}
         </section>
