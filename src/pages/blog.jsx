@@ -1630,12 +1630,12 @@ const AboutSection = () => {
                             style={{ boxShadow: "0 24px 80px rgba(26,22,18,0.10)" }}
                         >
                             <img
-                                src="/images/veeresh-about-pro.webp"
+                                src="/images/veeresh-about-pro-2.webp"
                                 alt="Veeresh Bashetti, web developer and author of this blog"
                                 className="w-full"
                                 width="900"
                                 height="1200"
-                                style={{ height: "560px", objectFit: "cover", objectPosition: "center 18%" }}
+                                style={{ height: "560px", objectFit: "cover", objectPosition: "center 22%" }}
                                 loading="lazy"
                                 decoding="async"
                                 fetchPriority="low"
