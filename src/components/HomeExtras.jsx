@@ -4,7 +4,7 @@
  * - BackToTop: floating button (appears after scrolling)
  * - LearningPaths: "Start here" guided reading tracks
  * - AIWebSpotlight: horizontal scroll strip of AI + web dev posts
- * - StayUpdated: RSS / follow call to action
+ * - StayUpdated: email newsletter signup
  * All client-only effects run inside useEffect, so SSG output stays safe.
  */
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -253,83 +253,19 @@ export const AIWebSpotlight = ({ posts }) => {
     );
 };
 
-// ─── Stay updated (RSS popup instead of raw XML page) ────────
-const FEED = "https://www.veereshbashetti.com/rss.xml";
-
-const RssModal = ({ onClose }) => {
-    const [copied, setCopied] = useState(false);
-    useEffect(() => {
-        const onKey = (e) => e.key === "Escape" && onClose();
-        document.addEventListener("keydown", onKey);
-        const prev = document.body.style.overflow;
-        document.body.style.overflow = "hidden";
-        return () => {
-            document.removeEventListener("keydown", onKey);
-            document.body.style.overflow = prev;
-        };
-    }, [onClose]);
-
-    const copy = async () => {
-        try {
-            await navigator.clipboard.writeText(FEED);
-        } catch {
-            const t = document.createElement("textarea");
-            t.value = FEED;
-            document.body.appendChild(t);
-            t.select();
-            document.execCommand("copy");
-            t.remove();
-        }
-        setCopied(true);
-        setTimeout(() => setCopied(false), 2000);
-    };
-
-    const enc = encodeURIComponent(FEED);
-    const readers = [
-        { name: "Feedly", href: `https://feedly.com/i/subscription/feed/${enc}` },
-        { name: "Inoreader", href: `https://www.inoreader.com/?add_feed=${enc}` },
-        { name: "NewsBlur", href: `https://www.newsblur.com/?url=${enc}` },
-    ];
-
-    return (
-        <div className="fixed inset-0 z-[200] flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="rss-title">
-            <button type="button" aria-label="Close" onClick={onClose} className="absolute inset-0 bg-black/60 backdrop-blur-sm cursor-default" />
-            <div className="pv-modal relative w-full max-w-[460px] rounded-3xl bg-white text-[#1A1612] p-7 shadow-2xl">
-                <button type="button" aria-label="Close" onClick={onClose} className="absolute top-4 right-4 h-9 w-9 rounded-full bg-[#F2EDE4] hover:bg-[#1A1612] hover:text-white transition-colors">✕</button>
-                <div className="h-12 w-12 rounded-2xl flex items-center justify-center text-white mb-4" style={{ background: "linear-gradient(135deg,#E60023,#FF7A45)" }}>
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="19" r="2" /><path d="M4 4a16 16 0 0 1 16 16h-3A13 13 0 0 0 4 7V4zm0 6a10 10 0 0 1 10 10h-3a7 7 0 0 0-7-7v-3z" /></svg>
-                </div>
-                <h3 id="rss-title" className="font-display text-2xl mb-1">What is RSS?</h3>
-                <p className="text-sm text-[#6B5E54] mb-5">RSS is a feed that feed readers (Feedly, Inoreader) use to show you new posts automatically, without email. Paste this URL into a reader, or open it in one below.</p>
-                <div className="flex items-center gap-2 rounded-xl border border-[#E8E0D5] bg-[#FAF8F4] p-2 pl-3 mb-4">
-                    <code className="flex-1 text-xs break-all">{FEED}</code>
-                    <button type="button" onClick={copy} className="shrink-0 rounded-lg bg-[#1A1612] text-white text-xs font-semibold px-4 py-2 hover:bg-[#E60023] transition-colors">{copied ? "Copied ✓" : "Copy"}</button>
-                </div>
-                <div className="grid grid-cols-3 gap-2 mb-4">
-                    {readers.map((r) => (
-                        <a key={r.name} href={r.href} target="_blank" rel="noopener noreferrer" className="rounded-xl border border-[#E8E0D5] py-2.5 text-center text-sm font-semibold hover:border-[#E60023] hover:text-[#E60023] transition-colors">{r.name}</a>
-                    ))}
-                </div>
-                <a href="/rss.xml" target="_blank" rel="noopener noreferrer" className="block text-center text-xs text-[#8C7E74] hover:text-[#E60023] underline underline-offset-4">Open the feed page</a>
-            </div>
-        </div>
-    );
-};
-
 // Email subscription is handled by Buttondown (free tier, double opt-in, unsubscribe links).
-// Set VITE_BUTTONDOWN_USERNAME in Vercel env vars, then turn on "RSS to email" in Buttondown
+// Set VITE_BUTTONDOWN_USERNAME in Vercel env vars, then turn on "RSS-to-email" in Buttondown
 // with https://www.veereshbashetti.com/rss.xml so every new post is emailed automatically.
 const BD_USER = import.meta.env.VITE_BUTTONDOWN_USERNAME || "";
 
 export const StayUpdated = () => {
-    const [open, setOpen] = useState(false);
     const [email, setEmail] = useState("");
     const [sent, setSent] = useState(false);
 
     const onSubmit = (e) => {
         if (!BD_USER) {
             e.preventDefault();
-            alert("Email subscriptions are being set up. Please check back soon, or use the RSS option for now.");
+            alert("Email subscriptions are being set up. Please check back soon.");
             return;
         }
         window.open(`https://buttondown.com/${BD_USER}`, "popupwindow", "scrolling=yes,width=560,height=640");
@@ -372,12 +308,7 @@ export const StayUpdated = () => {
                         <button type="submit" className="rounded-full bg-[#1A1612] text-white font-semibold px-7 py-3.5 hover:bg-black hover:-translate-y-0.5 transition-all">Subscribe</button>
                     </form>
                 )}
-                <p className="relative mt-5 text-xs text-white/60">
-                    Prefer a feed reader?{" "}
-                    <button type="button" onClick={() => setOpen(true)} className="underline underline-offset-4 hover:text-white">What is RSS? Use the RSS feed</button>
-                </p>
             </div>
-            {open && <RssModal onClose={() => setOpen(false)} />}
         </section>
     );
 };
