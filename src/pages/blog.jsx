@@ -30,6 +30,7 @@
 
 import { useState, useEffect, useRef, useCallback, useMemo } from "react";
 import { Link } from "react-router-dom";
+import { ReadingProgress, LearningPaths, AIWebSpotlight, StayUpdated } from "../components/HomeExtras.jsx";
 import manifestData from "../../public/blogs/manifest.json"; // adjust path to your folder
 
 // ─── ICONS ──────────────────────────────────────────────────
@@ -2318,6 +2319,7 @@ export default function Blog() {
             />
 
             <div className="bg-[#FAF8F4] text-[#1A1612]">
+                <ReadingProgress />
                 <Navbar onSearchOpen={() => setPaletteOpen(true)} />
 
                 <main id="main-content">
@@ -2333,6 +2335,10 @@ export default function Blog() {
                         error={error}
                     />
 
+                    <AIWebSpotlight posts={posts} />
+
+                    <LearningPaths posts={posts} />
+
                     <Divider />
                     <AdSlot />
 
@@ -2345,6 +2351,8 @@ export default function Blog() {
                     <Divider />
 
                     <LatestPosts posts={posts} />
+
+                    <StayUpdated />
 
                 </main>
 
