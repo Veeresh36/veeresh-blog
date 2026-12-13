@@ -30,7 +30,7 @@
 
 import { useState, useEffect, useRef, useCallback, useMemo } from "react";
 import { Link } from "react-router-dom";
-import { ReadingProgress, LearningPaths, AIWebSpotlight, StayUpdated, MoreToRead } from "../components/HomeExtras.jsx";
+import { ReadingProgress, LearningPaths, AIWebSpotlight, StayUpdated, MoreToRead, ScanYourToolSpotlight } from "../components/HomeExtras.jsx";
 import manifestData from "../../public/blogs/manifest.json"; // adjust path to your folder
 
 // ─── ICONS ──────────────────────────────────────────────────
@@ -712,12 +712,6 @@ const Navbar = ({ onSearchOpen }) => {
                         </Link>
                     </li>
                     <li>
-                        <a href="https://scanyourtool.com" target="_blank" rel="noopener noreferrer"
-                            className="font-body text-sm font-medium tracking-wide text-[#3D3530] hover:text-[#E60023] transition-colors duration-300">
-                            Free Tools ↗
-                        </a>
-                    </li>
-                    <li>
                         <Link to="/contact" className="font-body text-sm font-medium tracking-wide text-[#3D3530] hover:text-[#E60023] transition-colors duration-300">
                             Contact
                         </Link>
@@ -807,14 +801,6 @@ const Navbar = ({ onSearchOpen }) => {
                                 style={{ textDecoration: "none" }}>
                                 Newsletter
                             </Link>
-                        </li>
-                        <li>
-                            <a href="https://scanyourtool.com" target="_blank" rel="noopener noreferrer"
-                                onClick={() => setMobileOpen(false)}
-                                className="font-body text-base font-medium text-[#3D3530]"
-                                style={{ textDecoration: "none" }}>
-                                Free Tools (ScanYourTool) ↗
-                            </a>
                         </li>
                         <li>
                             <Link to="/contact" onClick={() => setMobileOpen(false)}
@@ -2379,6 +2365,8 @@ export default function Blog() {
                     <AIWebSpotlight posts={posts} />
 
                     <LearningPaths posts={posts} />
+
+                    <ScanYourToolSpotlight />
 
                     <Divider />
                     <AdSlot />

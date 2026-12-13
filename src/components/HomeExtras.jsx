@@ -404,3 +404,59 @@ export const MoreToRead = ({ posts, onReadAll }) => {
         </section>
     );
 };
+
+export const ScanYourToolSpotlight = () => {
+    const tools = [
+        "Merge & Edit PDF",
+        "Compress Image",
+        "JSON Formatter",
+        "JWT Decoder",
+        "Regex Tester",
+        "EMI & GST Calc",
+    ];
+
+    return (
+        <section aria-labelledby="scanyourtool-heading" className="py-10 px-6">
+            <div className="max-w-[1100px] mx-auto rounded-3xl bg-white border border-[#E8E0D5] shadow-sm hover:shadow-md hover:border-[#D4C8B8] transition-all duration-300 p-7 md:p-9">
+                <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
+                    <div className="max-w-2xl">
+                        <div className="inline-flex items-center gap-2 rounded-full bg-[#FFF0F0] border border-[#FFD6DC] px-3 py-1 mb-3">
+                            <span className="h-2 w-2 rounded-full bg-[#E60023]" />
+                            <span className="text-[11px] font-bold tracking-[0.14em] uppercase text-[#E60023]">
+                                Web App · Built by Veeresh
+                            </span>
+                        </div>
+                        <h2 id="scanyourtool-heading" className="font-display text-[clamp(1.45rem,2.6vw,2rem)] leading-tight text-[#1A1612] mb-2">
+                            ScanYourTool — 74+ Free Browser Tools
+                        </h2>
+                        <p className="text-[0.95rem] leading-relaxed text-[#6B5E54] mb-4">
+                            Need to merge a PDF, shrink an image, format JSON, or decode a JWT? Everything runs locally in your browser—no uploads, no sign-up, no watermarks.
+                        </p>
+                        <div className="flex flex-wrap gap-2">
+                            {tools.map((t) => (
+                                <span
+                                    key={t}
+                                    className="text-xs font-medium text-[#4A3F37] bg-[#FAF8F4] border border-[#E8E0D5] rounded-full px-3 py-1"
+                                >
+                                    {t}
+                                </span>
+                            ))}
+                        </div>
+                    </div>
+
+                    <div className="flex-shrink-0">
+                        <a
+                            href="https://scanyourtool.com"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center justify-center gap-2 rounded-full bg-[#1A1612] text-white text-sm font-semibold px-6 py-3.5 hover:bg-[#E60023] hover:-translate-y-0.5 transition-all duration-200 shadow-sm"
+                            style={{ textDecoration: "none" }}
+                        >
+                            Open ScanYourTool.com ↗
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    );
+};
