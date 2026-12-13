@@ -14,7 +14,7 @@ const SITE = {
     location: "Hubballi, Karnataka, India",
 };
 
-const AUTHOR_PHOTO_URL = "https://www.veereshbashetti.com/images/veeresh-about.webp";
+const AUTHOR_PHOTO_URL = "https://www.veereshbashetti.com/images/veeresh-about.webp?v=2";
 
 const TOPICS = [
     { emoji: "🐍", label: "Tech", desc: "Python, Django, React, SQL, APIs and the developer tools I actually use.", path: "/category/tech" },
@@ -939,6 +939,8 @@ export default function About() {
                         <div className="flex items-center gap-4 text-[0.78rem]"
                             style={{ color: "rgba(250,248,244,0.65)" }}>
                             <Link to="/blog" className="hover:text-white transition-colors">Blog</Link>
+                            <span style={{ color: "rgba(250,248,244,0.15)" }}>·</span>
+                            <a href="https://scanyourtool.com" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">ScanYourTool ↗</a>
                             <span style={{ color: "rgba(250,248,244,0.15)" }}>·</span>
                             <Link to="/newsletter" className="hover:text-white transition-colors">Newsletter</Link>
                             <span style={{ color: "rgba(250,248,244,0.15)" }}>·</span>

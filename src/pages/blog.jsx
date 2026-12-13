@@ -520,7 +520,7 @@ const SEOHead = ({ posts = [] }) => {
                 "name": "Veeresh Bashetti",
                 "alternateName": ["Veeresh B", "Veeresh36"],
                 "url": SITE_URL,
-                "image": "https://cdn.jsdelivr.net/gh/Veeresh36/bog_images@main/veeresh_abt.webp",
+                "image": "https://www.veereshbashetti.com/images/veeresh-about.webp?v=2",
                 "jobTitle": "Python Full Stack Developer",
                 "description": "Python full-stack developer from Hubballi, India who writes practical Python, Django, React and SQL guides for beginners.",
                 "address": {
@@ -712,6 +712,12 @@ const Navbar = ({ onSearchOpen }) => {
                         </Link>
                     </li>
                     <li>
+                        <a href="https://scanyourtool.com" target="_blank" rel="noopener noreferrer"
+                            className="font-body text-sm font-medium tracking-wide text-[#3D3530] hover:text-[#E60023] transition-colors duration-300">
+                            Free Tools ↗
+                        </a>
+                    </li>
+                    <li>
                         <Link to="/contact" className="font-body text-sm font-medium tracking-wide text-[#3D3530] hover:text-[#E60023] transition-colors duration-300">
                             Contact
                         </Link>
@@ -801,6 +807,14 @@ const Navbar = ({ onSearchOpen }) => {
                                 style={{ textDecoration: "none" }}>
                                 Newsletter
                             </Link>
+                        </li>
+                        <li>
+                            <a href="https://scanyourtool.com" target="_blank" rel="noopener noreferrer"
+                                onClick={() => setMobileOpen(false)}
+                                className="font-body text-base font-medium text-[#3D3530]"
+                                style={{ textDecoration: "none" }}>
+                                Free Tools (ScanYourTool) ↗
+                            </a>
                         </li>
                         <li>
                             <Link to="/contact" onClick={() => setMobileOpen(false)}
@@ -1856,6 +1870,13 @@ const Footer = () => (
                         Connect
                     </h4>
                     <ul className="space-y-2.5 list-none p-0 m-0">
+                        <li>
+                            <a href="https://scanyourtool.com" target="_blank" rel="noopener noreferrer"
+                                className="text-[0.88rem] hover:text-[#FF6B81] transition-colors duration-300"
+                                style={{ color: "rgba(255,255,255,0.65)", textDecoration: "none" }}>
+                                ScanYourTool (Free Tools) ↗
+                            </a>
+                        </li>
                         <li>
                             <a href="https://github.com/Veeresh36" target="_blank" rel="noopener noreferrer"
                                 className="text-[0.88rem] hover:text-[#FF6B81] transition-colors duration-300"

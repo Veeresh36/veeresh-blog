@@ -25,7 +25,7 @@ const SITE = {
 const BASE_URL = "https://www.veereshbashetti.com"; // match sitemap — use www consistently
 
 // TODO: update these to match your real GitHub repo path/branch and profile URLs
-const AUTHOR_PHOTO_URL = "https://cdn.jsdelivr.net/gh/Veeresh36/bog_images@main/veeresh_abt.webp";
+const AUTHOR_PHOTO_URL = "https://www.veereshbashetti.com/images/veeresh-about.webp?v=2";
 const AUTHOR_SOCIALS = {
   github: "https://github.com/Veeresh36",
   linkedin: "https://www.linkedin.com/in/veeresh-bashetti",
@@ -2744,6 +2744,7 @@ export default function ReadBlog() {
                       { label: "Categories", to: "/categories" },
                       { label: "Newsletter", to: "/newsletter" },
                       { label: "Saved Pins", to: "/saved" },
+                      { label: "ScanYourTool (Free Tools) ↗", href: "https://scanyourtool.com", external: true },
                       { label: "Pinterest Boards", href: SITE.pinterestUrl, external: true },
                     ].map(link => (
                       <li key={link.label}>
