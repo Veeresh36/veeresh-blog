@@ -5,8 +5,16 @@
   <link>https://www.veereshbashetti.com</link>
   <description>Practical Python, Django, React and SQL guides for beginner developers.</description>
   <language>en-in</language>
-  <lastBuildDate>Sat, 12 Dec 2026 00:00:00 GMT</lastBuildDate>
+  <lastBuildDate>Sun, 13 Dec 2026 00:00:00 GMT</lastBuildDate>
   <atom:link href="https://www.veereshbashetti.com/rss.xml" rel="self" type="application/rss+xml"/>
+
+  <item>
+    <title>Model Context Protocol (MCP) in 2026: Build Your First TypeScript Server (SDK v2)</title>
+    <link>https://www.veereshbashetti.com/blog/mcp-model-context-protocol-typescript-server-guide</link>
+    <guid>https://www.veereshbashetti.com/blog/mcp-model-context-protocol-typescript-server-guide</guid>
+    <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+    <description>Learn how to build an MCP server in TypeScript using SDK v2 (@modelcontextprotocol/server): tools, resources, prompts, stdio vs Streamable HTTP, MCP Inspector testing, and VS Code, Cursor &amp; Claude Code setup.</description>
+  </item>
 
   <item>
     <title>20 Linux Commands Every Developer Should Know (2026 Guide)</title>
