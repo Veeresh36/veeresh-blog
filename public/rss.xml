@@ -5,8 +5,16 @@
   <link>https://www.veereshbashetti.com</link>
   <description>Practical Python, Django, React and SQL guides for beginner developers.</description>
   <language>en-in</language>
-  <lastBuildDate>Sun, 13 Dec 2026 00:00:00 GMT</lastBuildDate>
+  <lastBuildDate>Mon, 14 Dec 2026 00:00:00 GMT</lastBuildDate>
   <atom:link href="https://www.veereshbashetti.com/rss.xml" rel="self" type="application/rss+xml"/>
+
+  <item>
+    <title>Modern CSS in 2026: 8 Features That Replace JavaScript (With Examples)</title>
+    <link>https://www.veereshbashetti.com/blog/modern-css-features-that-replace-javascript-2026</link>
+    <guid>https://www.veereshbashetti.com/blog/modern-css-features-that-replace-javascript-2026</guid>
+    <pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
+    <description>Discover 8 modern CSS features in 2026 that replace JavaScript boilerplate: :has(), Container Queries, Popover API, CSS Anchor Positioning, @starting-style, interpolate-size, CSS Nesting, and View Transitions.</description>
+  </item>
 
   <item>
     <title>Model Context Protocol (MCP) in 2026: Build Your First TypeScript Server (SDK v2)</title>

@@ -1,6 +1,34 @@
 {
   "posts": [
     {
+      "slug": "modern-css-features-that-replace-javascript-2026",
+      "title": "Modern CSS in 2026: 8 Features That Replace JavaScript (With Examples)",
+      "description": "Discover 8 modern CSS features in 2026 that replace JavaScript boilerplate: :has(), Container Queries, Popover API, CSS Anchor Positioning, @starting-style, interpolate-size, CSS Nesting, and View Transitions.",
+      "excerpt": "Half the JavaScript in typical frontend apps exists just to toggle classes, position tooltips, measure heights, or animate popups. Here are 8 modern CSS features in 2026 that let the browser handle all of it natively.",
+      "author": "Veeresh Bashetti",
+      "date": "2026-12-14",
+      "lastModified": "2026-12-14",
+      "category": "tech",
+      "tag": "css",
+      "emoji": "🎨",
+      "gradient": "from-[#09090B] to-[#1E132A]",
+      "readingTime": "15 min read",
+      "meta": "15 min read · 14 December 2026 · Checked against MDN & Baseline 2026, sources linked",
+      "featured": true,
+      "image": "https://www.veereshbashetti.com/images/modern-css-features-that-replace-javascript-2026.gif",
+      "imageAlt": "8 CSS Tricks No JS Needed: Modern CSS Guide 2026 thumbnail with CSS badge, responsive grid, and magic wand",
+      "tags": [
+        "CSS",
+        "Modern CSS",
+        "Web Development",
+        "Frontend",
+        "HTML",
+        "Responsive Design",
+        "Performance",
+        "2026"
+      ]
+    },
+    {
       "slug": "mcp-model-context-protocol-typescript-server-guide",
       "title": "Model Context Protocol (MCP) in 2026: Build Your First TypeScript Server (SDK v2)",
       "description": "Learn how to build an MCP server in TypeScript using SDK v2 (@modelcontextprotocol/server): tools, resources, prompts, stdio vs Streamable HTTP, MCP Inspector testing, and VS Code, Cursor & Claude Code setup.",
