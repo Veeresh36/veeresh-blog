@@ -1180,64 +1180,100 @@ const AuthorBioBlock = ({
   return (
     <div
       ref={ref}
-      className="author-bio-v4 relative mt-14 overflow-hidden rounded-3xl p-6 sm:p-8 transition-all duration-300"
+      className="author-bio-v4 relative mt-14 overflow-hidden rounded-3xl p-6 sm:p-8 transition-all duration-300 hover:-translate-y-1"
       style={{
-        border: `1px solid ${dark ? "rgba(255,255,255,0.09)" : "#EAE0D2"}`,
+        border: `1px solid ${dark ? "rgba(255,255,255,0.1)" : "#EAE0D2"}`,
         background: dark
-          ? "linear-gradient(145deg, #171413 0%, #110F0E 100%)"
+          ? "linear-gradient(145deg, #171413 0%, #0E0D0C 100%)"
           : "linear-gradient(145deg, #FFFFFF 0%, #FAF7F2 100%)",
         boxShadow: dark
-          ? "0 24px 54px -28px rgba(0,0,0,0.75)"
+          ? "0 24px 54px -28px rgba(0,0,0,0.8)"
           : "0 24px 48px -28px rgba(26,22,18,0.14)",
       }}
     >
-      {/* Subtle ambient accent */}
+      <style>{`
+        @keyframes authorBorderGlow {
+          0%, 100% { background-position: 0% 50%; }
+          50% { background-position: 100% 50%; }
+        }
+        @keyframes authorAuraPulse {
+          0%, 100% { opacity: 0.35; transform: scale(0.96); }
+          50% { opacity: 0.7; transform: scale(1.06); }
+        }
+        @keyframes authorBadgePulse {
+          0%, 100% { box-shadow: 0 0 0 0 rgba(230,0,35,0.45); }
+          50% { box-shadow: 0 0 0 5px rgba(230,0,35,0); }
+        }
+        .author-bio-v4 .author-frame-ring {
+          background: linear-gradient(135deg, #E60023, #FF6B6B, #7C3AED, #E60023);
+          background-size: 250% 250%;
+          animation: authorBorderGlow 5s ease infinite;
+        }
+        .author-bio-v4 .author-aura {
+          animation: authorAuraPulse 4s ease-in-out infinite;
+        }
+        .author-bio-v4 .author-badge-dot {
+          animation: authorBadgePulse 2.4s ease-in-out infinite;
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .author-bio-v4, .author-bio-v4 * { animation: none !important; transition: none !important; }
+        }
+      `}</style>
+
+      {/* Subtle animated ambient accent */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-20 -left-20 w-56 h-56 rounded-full blur-3xl opacity-30"
-        style={{ background: "radial-gradient(circle, rgba(230,0,35,0.35) 0%, transparent 70%)" }}
+        className="author-aura pointer-events-none absolute -top-20 -left-20 w-60 h-60 rounded-full blur-3xl"
+        style={{ background: "radial-gradient(circle, rgba(230,0,35,0.32) 0%, transparent 70%)" }}
       />
 
       <div className="relative flex flex-col sm:flex-row gap-6 sm:gap-7 items-start">
-        {/* Clean Portrait Frame */}
+        {/* Animated Portrait Frame (zero top margin gap) */}
         <div className="relative flex-shrink-0">
-          <div
-            className="overflow-hidden rounded-2xl shadow-md"
-            style={{
-              width: "120px",
-              height: "144px",
-              border: `1px solid ${dark ? "rgba(255,255,255,0.12)" : "#E5DDD1"}`,
-              background: dark ? "#1E1A18" : "#F3EFE8",
-            }}
-          >
-            {!imgFailed && AUTHOR_PHOTO_URL ? (
-              <img
-                src={AUTHOR_PHOTO_URL}
-                alt={name}
-                onError={() => setImgFailed(true)}
-                className="w-full h-full object-cover object-top block"
-                loading="lazy"
-              />
-            ) : (
-              <div
-                className="w-full h-full flex items-center justify-center text-3xl font-bold font-['DM_Serif_Display',serif]"
-                style={{ color: dark ? "#FAF8F4" : "#1A1612" }}
-              >
-                {initials}
-              </div>
-            )}
+          <div className="author-frame-ring p-[2px] rounded-2xl shadow-lg">
+            <div
+              className="overflow-hidden rounded-[14px]"
+              style={{
+                width: "126px",
+                height: "148px",
+                background: dark ? "#141211" : "#F3EFE8",
+              }}
+            >
+              {!imgFailed && AUTHOR_PHOTO_URL ? (
+                <img
+                  src={AUTHOR_PHOTO_URL}
+                  alt={name}
+                  onError={() => setImgFailed(true)}
+                  style={{
+                    margin: 0,
+                    padding: 0,
+                    width: "100%",
+                    height: "100%",
+                    objectFit: "cover",
+                    objectPosition: "center 18%",
+                    display: "block",
+                  }}
+                  loading="lazy"
+                />
+              ) : (
+                <div
+                  className="w-full h-full flex items-center justify-center text-3xl font-bold font-['DM_Serif_Display',serif]"
+                  style={{ color: dark ? "#FAF8F4" : "#1A1612" }}
+                >
+                  {initials}
+                </div>
+              )}
+            </div>
           </div>
           <span
-            className="absolute -bottom-2 left-1/2 -translate-x-1/2 inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[0.62rem] font-bold tracking-wider uppercase whitespace-nowrap shadow-sm"
+            className="absolute -bottom-2.5 left-1/2 -translate-x-1/2 inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[0.62rem] font-bold tracking-wider uppercase whitespace-nowrap shadow-md"
             style={{
-              background: dark ? "#1F1A18" : "#FFFFFF",
+              background: dark ? "#1B1716" : "#FFFFFF",
               color: "#E60023",
-              border: `1px solid ${dark ? "rgba(230,0,35,0.35)" : "#FFD6DC"}`,
+              border: `1px solid ${dark ? "rgba(230,0,35,0.4)" : "#FFD6DC"}`,
             }}
           >
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.8} strokeLinecap="round" strokeLinejoin="round" width={10} height={10}>
-              <path d="M20 6L9 17l-5-5" />
-            </svg>
+            <span className="author-badge-dot w-1.5 h-1.5 rounded-full bg-[#E60023]" />
             Author
           </span>
         </div>
