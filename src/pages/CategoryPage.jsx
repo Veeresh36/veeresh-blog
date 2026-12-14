@@ -1,6 +1,6 @@
 import { useState, useEffect, useMemo } from "react";
 import { Link, useParams, useLoaderData } from "react-router-dom";
-import { Head } from "vite-react-ssg";
+import SEO from "../components/SEO.jsx";
 
 /* ────────────────────────────────────────────────────────────
    DESIGN TOKENS (shared with the rest of the site)
@@ -241,37 +241,6 @@ export default function CategoryPage() {
         setSearchQuery("");
     }, [categorySlug]);
 
-    // ─── SEO: document title, meta description, canonical, per category ───
-    useEffect(() => {
-        const originalTitle = document.title;
-        document.title = `${meta.title} | Veeresh Bashetti`;
-
-        const setMetaTag = (attr, value, content) => {
-            let el = document.querySelector(`meta[${attr}="${value}"]`);
-            if (!el) {
-                el = document.createElement("meta");
-                el.setAttribute(attr, value);
-                document.head.appendChild(el);
-            }
-            el.setAttribute("content", content);
-        };
-
-        setMetaTag("name", "description", meta.subtitle);
-        setMetaTag("property", "og:title", `${meta.title} | Veeresh Bashetti`);
-        setMetaTag("property", "og:description", meta.subtitle);
-        setMetaTag("property", "og:url", `https://www.veereshbashetti.com/category/${categorySlug}`);
-
-        let canonical = document.querySelector('link[rel="canonical"]');
-        if (!canonical) {
-            canonical = document.createElement("link");
-            canonical.setAttribute("rel", "canonical");
-            document.head.appendChild(canonical);
-        }
-        canonical.setAttribute("href", `https://www.veereshbashetti.com/category/${categorySlug}`);
-
-        return () => { document.title = originalTitle; };
-    }, [categorySlug, meta]);
-
     // ─── Data: match on post.category (slugified), falling back to tags ───
     useEffect(() => {
         if (initialPosts !== null) {
@@ -317,12 +286,12 @@ export default function CategoryPage() {
 
     return (
         <div className="min-h-screen font-body antialiased" style={{ background: "#FAF9F5", color: "#1A1612" }}>
-            <Head>
-                <title>{`${meta.title} | Veeresh Bashetti`}</title>
-                <meta name="description" content={meta.subtitle} />
-                <meta name="robots" content={isCoreCategory ? "index, follow" : "noindex, follow"} />
-                <link rel="canonical" href={`https://www.veereshbashetti.com/category/${categorySlug}`} />
-            </Head>
+            <SEO
+                title={`${meta.title} | Veeresh Bashetti`}
+                description={meta.subtitle}
+                path={`/category/${categorySlug}`}
+                noindex={!isCoreCategory}
+            />
             <style>{`
                 .font-display { font-family: 'DM Serif Display', serif; }
                 .font-body { font-family: 'Outfit', sans-serif; }

@@ -43,6 +43,16 @@ export default function Contact() {
                 <meta name="description" content="Contact Veeresh Bashetti to report a correction, suggest a tutorial topic or discuss a web development project. Replies within 2 to 3 working days." />
                 <meta name="robots" content="index, follow" />
                 <link rel="canonical" href={`${SITE_URL}/contact`} />
+                <meta property="og:type" content="website" />
+                <meta property="og:site_name" content="Veeresh Bashetti" />
+                <meta property="og:title" content="Contact | Veeresh Bashetti" />
+                <meta property="og:description" content="Contact Veeresh Bashetti to report a correction, suggest a tutorial topic or discuss a web development project. Replies within 2 to 3 working days." />
+                <meta property="og:url" content={`${SITE_URL}/contact`} />
+                <meta property="og:image" content={`${SITE_URL}/images/veeresh-about.webp`} />
+                <meta name="twitter:card" content="summary_large_image" />
+                <meta name="twitter:title" content="Contact | Veeresh Bashetti" />
+                <meta name="twitter:description" content="Contact Veeresh Bashetti to report a correction, suggest a tutorial topic or discuss a web development project. Replies within 2 to 3 working days." />
+                <meta name="twitter:image" content={`${SITE_URL}/images/veeresh-about.webp`} />
                 <script type="application/ld+json">{JSON.stringify(graph)}</script>
             </Head>
 

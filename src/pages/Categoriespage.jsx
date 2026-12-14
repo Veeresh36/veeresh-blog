@@ -22,6 +22,14 @@ const REAL_POSTS = (manifestData.posts || [])
 
 // ─── CATEGORY STYLE MAP (exactly your 4 real tags) ───────────────────
 const CATEGORY_META = {
+  "Tech": {
+    emoji: "📱",
+    accent: "#E60023",
+    accentLight: "rgba(230,0,35,0.07)",
+    accentBorder: "rgba(230,0,35,0.22)",
+    description: "Python, Django, React, SQL and developer tool guides with tested code and real examples.",
+    tagLabel: "Code & Tools",
+  },
   "Career": {
     emoji: "💻",
     accent: "#1A56DB",
@@ -425,7 +433,6 @@ export default function CategoriesPage() {
   return (
     <>
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=DM+Serif+Display:ital@0;1&display=swap');
         @keyframes fadeUp { from { opacity:0; transform:translateY(18px); } to { opacity:1; transform:none; } }
         html { scroll-behavior:smooth; }
         body { font-family:'Outfit',sans-serif; background:${bg}; color:${dark?"#FAF8F4":"#1A1612"}; overflow-x:hidden; transition:background .3s,color .3s; }

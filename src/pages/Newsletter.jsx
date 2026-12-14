@@ -62,6 +62,22 @@ export default function Newsletter() {
                 />
                 <meta name="robots" content="index, follow" />
                 <link rel="canonical" href={`${SITE_URL}/newsletter`} />
+                <meta property="og:type" content="website" />
+                <meta property="og:site_name" content="Veeresh Bashetti" />
+                <meta property="og:title" content="Newsletter | Veeresh Bashetti" />
+                <meta
+                    property="og:description"
+                    content="Subscribe to Veeresh Bashetti's newsletter for practical tutorials on Python, Django, React, SQL, Git, Linux, Docker, and AI tools."
+                />
+                <meta property="og:url" content={`${SITE_URL}/newsletter`} />
+                <meta property="og:image" content={`${SITE_URL}/images/veeresh-about.webp`} />
+                <meta name="twitter:card" content="summary_large_image" />
+                <meta name="twitter:title" content="Newsletter | Veeresh Bashetti" />
+                <meta
+                    name="twitter:description"
+                    content="Subscribe to Veeresh Bashetti's newsletter for practical tutorials on Python, Django, React, SQL, Git, Linux, Docker, and AI tools."
+                />
+                <meta name="twitter:image" content={`${SITE_URL}/images/veeresh-about.webp`} />
                 <script type="application/ld+json">{JSON.stringify(graph)}</script>
             </Head>
 
