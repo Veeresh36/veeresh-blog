@@ -1,5 +1,5 @@
 import { useState, useEffect, useMemo } from "react";
-import { Link, useParams } from "react-router-dom";
+import { Link, useParams, useLoaderData } from "react-router-dom";
 import { Head } from "vite-react-ssg";
 
 /* ────────────────────────────────────────────────────────────
@@ -193,12 +193,28 @@ const CardSkeleton = () => (
     </div>
 );
 
+const filterManifestPosts = (data, categorySlug) => {
+    const manifestPosts = (Array.isArray(data) ? data : data?.posts || []).filter((post) => !post.noindex);
+    const target = (categorySlug || "").toLowerCase().trim();
+    return manifestPosts.filter((post) => {
+        if (slugify(post.category) === target) return true;
+        const tags = Array.isArray(post.tags) ? post.tags : [];
+        return tags.some((tag) => slugify(tag) === target);
+    });
+};
+
 /* ─── MAIN PAGE ────────────────────────────────────────────── */
 export default function CategoryPage() {
     const { categorySlug } = useParams();
-    const [posts, setPosts] = useState([]);
+    const loaderData = useLoaderData();
+    const initialPosts = useMemo(
+        () => (loaderData?.posts ? filterManifestPosts(loaderData, categorySlug) : null),
+        [loaderData, categorySlug]
+    );
+
+    const [posts, setPosts] = useState(() => initialPosts || []);
     const [searchQuery, setSearchQuery] = useState("");
-    const [loading, setLoading] = useState(true);
+    const [loading, setLoading] = useState(() => initialPosts === null);
     const [error, setError] = useState(null);
 
     const meta = useMemo(() => {
@@ -258,6 +274,13 @@ export default function CategoryPage() {
 
     // ─── Data: match on post.category (slugified), falling back to tags ───
     useEffect(() => {
+        if (initialPosts !== null) {
+            setPosts(initialPosts);
+            setLoading(false);
+            setError(null);
+            return;
+        }
+
         let active = true;
         setLoading(true);
         setError(null);
@@ -267,13 +290,7 @@ export default function CategoryPage() {
                 const res = await fetch("/blogs/manifest.json");
                 if (!res.ok) throw new Error("request-failed");
                 const data = await res.json();
-                const manifestPosts = (Array.isArray(data) ? data : data.posts || []).filter((post) => !post.noindex);
-
-                const filtered = manifestPosts.filter((post) => {
-                    if (slugify(post.category) === categorySlug.toLowerCase().trim()) return true;
-                    const tags = Array.isArray(post.tags) ? post.tags : [];
-                    return tags.some((tag) => slugify(tag) === categorySlug.toLowerCase().trim());
-                });
+                const filtered = filterManifestPosts(data, categorySlug);
 
                 if (active) setPosts(filtered);
             } catch {
@@ -284,7 +301,7 @@ export default function CategoryPage() {
         })();
 
         return () => { active = false; };
-    }, [categorySlug]);
+    }, [categorySlug, initialPosts]);
 
     const visiblePosts = useMemo(() => {
         const query = searchQuery.toLowerCase().trim();

@@ -18,28 +18,30 @@ const CATEGORY_SLUGS = ["tech", "career"];
 // categories are noindex and kept out of the sitemap.
 const INDEXABLE_CATEGORIES = new Set(CATEGORY_SLUGS);
 
+const TODAY = new Date().toISOString().split("T")[0];
+
 const staticRoutes = [
     {
         url: "/",
-        lastmod: "2026-10-19",
+        lastmod: TODAY,
         priority: "1.0",
         changefreq: "daily",
     },
     {
         url: "/blog",
-        lastmod: "2026-10-19",
+        lastmod: TODAY,
         priority: "0.9",
         changefreq: "daily",
     },
     {
         url: "/categories",
-        lastmod: "2026-10-19",
+        lastmod: TODAY,
         priority: "0.8",
         changefreq: "weekly",
     },
     {
         url: "/about",
-        lastmod: "2026-10-19",
+        lastmod: TODAY,
         priority: "0.6",
         changefreq: "monthly",
     },

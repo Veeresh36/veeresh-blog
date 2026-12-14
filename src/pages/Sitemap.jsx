@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLoaderData } from "react-router-dom";
 
 // ═══════════════════════════════════════════════
 // CONFIG
@@ -383,17 +383,23 @@ const SectionCard = ({ section, dark, border, children, count }) => (
 // MAIN EXPORT
 // ═══════════════════════════════════════════════
 export default function Sitemap() {
+    const loaderData = useLoaderData();
+    const initialPosts = (loaderData?.posts || [])
+        .filter((p) => !p.noindex)
+        .sort((a, b) => new Date(b.date || 0) - new Date(a.date || 0));
+
     const [dark, toggleDark] = useDarkMode();
-    const [posts, setPosts] = useState([]);
-    const [loading, setLoading] = useState(true);
+    const [posts, setPosts] = useState(initialPosts);
+    const [loading, setLoading] = useState(initialPosts.length === 0);
     const [searchQuery, setSearchQuery] = useState("");
     const [activeCategory, setActiveCategory] = useState("all");
 
     const bg = dark ? "#0F0E0D" : "#FAF8F4";
     const border = dark ? "rgba(255,255,255,0.07)" : "#EAE4DC";
 
-    // Fetch posts from manifest
+    // Fetch posts from manifest (fallback when loader data is empty)
     useEffect(() => {
+        if (initialPosts.length > 0) return;
         const load = async () => {
             try {
                 const res = await fetch("/blogs/manifest.json");
@@ -412,19 +418,7 @@ export default function Sitemap() {
             }
         };
         load();
-    }, []);
-
-    // SEO
-    useEffect(() => {
-        document.title = `Sitemap — ${SITE.name}`;
-        let canonical = document.querySelector('link[rel="canonical"]');
-        if (!canonical) {
-            canonical = document.createElement("link");
-            canonical.rel = "canonical";
-            document.head.appendChild(canonical);
-        }
-        canonical.href = `${SITE.baseUrl}/sitemap`;
-    }, []);
+    }, [initialPosts.length]);
 
     // Derived data
     const categories = ["all", ...Array.from(new Set(posts.map((p) => p.category).filter(Boolean)))];
