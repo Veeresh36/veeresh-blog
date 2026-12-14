@@ -25,7 +25,7 @@ const SITE = {
 const BASE_URL = "https://www.veereshbashetti.com"; // match sitemap — use www consistently
 
 // TODO: update these to match your real GitHub repo path/branch and profile URLs
-const AUTHOR_PHOTO_URL = "https://www.veereshbashetti.com/images/veeresh-about.webp?v=2";
+const AUTHOR_PHOTO_URL = "https://www.veereshbashetti.com/images/veeresh-about.webp?v=3";
 const AUTHOR_SOCIALS = {
   github: "https://github.com/Veeresh36",
   linkedin: "https://www.linkedin.com/in/veeresh-bashetti",

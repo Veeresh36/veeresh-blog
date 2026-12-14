@@ -14,7 +14,7 @@ const SITE = {
     location: "Hubballi, Karnataka, India",
 };
 
-const AUTHOR_PHOTO_URL = "https://www.veereshbashetti.com/images/veeresh-about.webp?v=2";
+const AUTHOR_PHOTO_URL = "https://www.veereshbashetti.com/images/veeresh-about.webp?v=3";
 
 const TOPICS = [
     { emoji: "🐍", label: "Tech", desc: "Python, Django, React, SQL, APIs and the developer tools I actually use.", path: "/category/tech" },

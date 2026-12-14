@@ -520,7 +520,7 @@ const SEOHead = ({ posts = [] }) => {
                 "name": "Veeresh Bashetti",
                 "alternateName": ["Veeresh B", "Veeresh36"],
                 "url": SITE_URL,
-                "image": "https://www.veereshbashetti.com/images/veeresh-about.webp?v=2",
+                "image": "https://www.veereshbashetti.com/images/veeresh-about.webp?v=3",
                 "jobTitle": "Python Full Stack Developer",
                 "description": "Python full-stack developer from Hubballi, India who writes practical Python, Django, React and SQL guides for beginners.",
                 "address": {
