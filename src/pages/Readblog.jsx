@@ -908,27 +908,146 @@ const GoogleAd = ({
 };
 
 const ScanYourToolBanner = ({ dark }) => (
-  <div className="my-5 flex justify-center">
+  <div className="my-5 flex flex-col items-center">
+    <style>{`
+      @keyframes sytOrbFloat {
+        0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.55; }
+        50% { transform: translate(8px, -10px) scale(1.12); opacity: 0.85; }
+      }
+      @keyframes sytShimmer {
+        0% { transform: translateX(-140%) skewX(-20deg); }
+        60%, 100% { transform: translateX(240%) skewX(-20deg); }
+      }
+      @keyframes sytPulseGlow {
+        0%, 100% { box-shadow: 0 0 14px rgba(230, 0, 35, 0.35); }
+        50% { box-shadow: 0 0 24px rgba(255, 59, 78, 0.65); }
+      }
+      @keyframes sytPillPop {
+        0%, 100% { border-color: rgba(255, 75, 92, 0.25); transform: translateY(0); }
+        50% { border-color: rgba(255, 75, 92, 0.6); transform: translateY(-2px); }
+      }
+      .syt-orb-1 { animation: sytOrbFloat 6s ease-in-out infinite; }
+      .syt-orb-2 { animation: sytOrbFloat 7.5s ease-in-out infinite reverse; }
+      .syt-cta { animation: sytPulseGlow 2.8s ease-in-out infinite; }
+      .syt-cta-shine { animation: sytShimmer 3.4s ease-in-out infinite; }
+      .syt-pill-0 { animation: sytPillPop 3.6s ease-in-out 0s infinite; }
+      .syt-pill-1 { animation: sytPillPop 3.6s ease-in-out 0.9s infinite; }
+      .syt-pill-2 { animation: sytPillPop 3.6s ease-in-out 1.8s infinite; }
+      .syt-pill-3 { animation: sytPillPop 3.6s ease-in-out 2.7s infinite; }
+      @media (prefers-reduced-motion: reduce) {
+        .syt-orb-1, .syt-orb-2, .syt-cta, .syt-cta-shine,
+        .syt-pill-0, .syt-pill-1, .syt-pill-2, .syt-pill-3 { animation: none !important; }
+      }
+    `}</style>
+
     <a
       href="https://scanyourtool.com"
       target="_blank"
-      rel="noopener noreferrer"
-      aria-label="ScanYourTool — 74+ Free PDF & File Tools"
-      className="block rounded-2xl overflow-hidden transition-transform duration-200 hover:-translate-y-0.5"
+      rel="noopener noreferrer sponsored"
+      aria-label="Ad: ScanYourTool — 74+ Free PDF & File Tools"
+      className="group relative flex flex-col items-center justify-between rounded-2xl overflow-hidden text-center select-none transition-transform duration-200 hover:-translate-y-0.5"
       style={{
         width: 300,
         maxWidth: "100%",
-        border: `1px solid ${dark ? "rgba(255,255,255,0.1)" : "#EAE4DC"}`,
+        height: 250,
+        padding: "16px 16px 18px",
+        backgroundColor: "#0E1015",
+        backgroundImage:
+          "linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px)",
+        backgroundSize: "18px 18px",
+        border: `1px solid ${dark ? "rgba(255,255,255,0.12)" : "rgba(26,22,18,0.16)"}`,
+        textDecoration: "none",
       }}
     >
-      <img
-        src="/images/scanyourtool_300x250_red.png"
-        alt="ScanYourTool.com — 74+ Free PDF & File Tools, 0 Uploads, Runs in Your Browser"
-        width={300}
-        height={250}
-        loading="lazy"
-        className="block w-full h-auto"
+      {/* Animated background glow orbs */}
+      <span
+        aria-hidden="true"
+        className="syt-orb-1 pointer-events-none absolute -top-10 -right-10 w-36 h-36 rounded-full"
+        style={{ background: "radial-gradient(circle, rgba(230,0,35,0.28) 0%, transparent 70%)" }}
       />
+      <span
+        aria-hidden="true"
+        className="syt-orb-2 pointer-events-none absolute -bottom-12 -left-10 w-40 h-40 rounded-full"
+        style={{ background: "radial-gradient(circle, rgba(230,0,35,0.22) 0%, transparent 70%)" }}
+      />
+
+      {/* Ad label */}
+      <span
+        className="absolute top-2.5 right-2.5 z-10 text-[0.58rem] font-bold uppercase tracking-[0.14em] px-1.5 py-0.5 rounded"
+        style={{
+          background: "rgba(255,255,255,0.08)",
+          color: "rgba(255,255,255,0.62)",
+          border: "1px solid rgba(255,255,255,0.1)",
+        }}
+      >
+        Ad
+      </span>
+
+      {/* Domain pill */}
+      <div
+        className="relative z-10 inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[0.68rem] font-semibold"
+        style={{
+          background: "rgba(255,255,255,0.05)",
+          border: "1px solid rgba(255, 75, 92, 0.3)",
+          color: "#F8FAFC",
+        }}
+      >
+        <span
+          aria-hidden="true"
+          className="w-2 h-2 rounded-full"
+          style={{ background: "#FF3B4E", boxShadow: "0 0 8px #FF3B4E" }}
+        />
+        scanyourtool.com
+      </div>
+
+      {/* Headline & subcopy */}
+      <div className="relative z-10 my-1">
+        <div
+          className="font-extrabold leading-[1.08] tracking-tight"
+          style={{ fontSize: "1.42rem", color: "#FFFFFF" }}
+        >
+          <span style={{ color: "#FF3B4E" }}>74+ FREE</span> PDF &amp;
+          <br />
+          FILE TOOLS
+        </div>
+        <div
+          className="mt-1.5 text-[0.68rem] font-medium"
+          style={{ color: "rgba(248, 250, 252, 0.72)" }}
+        >
+          <span style={{ color: "#FF6B78" }}>0 Uploads</span> • Runs in Your Browser
+        </div>
+      </div>
+
+      {/* Feature pills */}
+      <div className="relative z-10 flex items-center justify-center gap-1.5 flex-wrap">
+        {["PDF", "Image", "Dev", "Calc"].map((item, idx) => (
+          <span
+            key={item}
+            className={`syt-pill-${idx} text-[0.62rem] font-semibold px-2.5 py-1 rounded-full`}
+            style={{
+              background: "rgba(255,255,255,0.05)",
+              border: "1px solid rgba(255, 75, 92, 0.25)",
+              color: "#E2E8F0",
+            }}
+          >
+            {item}
+          </span>
+        ))}
+      </div>
+
+      {/* Animated CTA button */}
+      <div
+        className="syt-cta relative z-10 overflow-hidden inline-flex items-center gap-1.5 px-5 py-2 rounded-full text-[0.76rem] font-bold text-white"
+        style={{ background: "linear-gradient(135deg, #FF3B4E, #E60023)" }}
+      >
+        <span
+          aria-hidden="true"
+          className="syt-cta-shine pointer-events-none absolute inset-y-0 left-0 w-10"
+          style={{ background: "linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent)" }}
+        />
+        <span className="relative">Try Free Now</span>
+        <span className="relative transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true">→</span>
+      </div>
     </a>
   </div>
 );
