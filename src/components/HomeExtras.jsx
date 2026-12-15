@@ -407,53 +407,137 @@ export const MoreToRead = ({ posts, onReadAll }) => {
 
 export const ScanYourToolSpotlight = () => {
     const tools = [
-        "Merge & Edit PDF",
-        "Compress Image",
-        "JSON Formatter",
-        "JWT Decoder",
-        "Regex Tester",
-        "EMI & GST Calc",
+        { name: "Merge & Edit PDF", tag: "PDF", dot: "#FF3B4E" },
+        { name: "Compress Image", tag: "Media", dot: "#F59E0B" },
+        { name: "JSON Formatter", tag: "Dev", dot: "#38BDF8" },
+        { name: "JWT Decoder", tag: "Auth", dot: "#A78BFA" },
+        { name: "Regex Tester", tag: "Code", dot: "#34D399" },
+        { name: "EMI & GST Calc", tag: "Finance", dot: "#FB7185" },
+    ];
+
+    const stats = [
+        { value: "74+", label: "Browser tools" },
+        { value: "0", label: "File uploads" },
+        { value: "100%", label: "Free & instant" },
     ];
 
     return (
         <section aria-labelledby="scanyourtool-heading" className="py-10 px-6">
-            <div className="max-w-[1100px] mx-auto rounded-3xl bg-white border border-[#E8E0D5] shadow-sm hover:shadow-md hover:border-[#D4C8B8] transition-all duration-300 p-7 md:p-9">
-                <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
-                    <div className="max-w-2xl">
-                        <div className="inline-flex items-center gap-2 rounded-full bg-[#FFF0F0] border border-[#FFD6DC] px-3 py-1 mb-3">
-                            <span className="h-2 w-2 rounded-full bg-[#E60023]" />
-                            <span className="text-[11px] font-bold tracking-[0.14em] uppercase text-[#E60023]">
+            <div
+                className="group relative max-w-[1100px] mx-auto rounded-3xl overflow-hidden border border-[#2A2522] shadow-xl transition-all duration-300 hover:border-[#E60023]/40"
+                style={{
+                    backgroundColor: "#141211",
+                    backgroundImage:
+                        "radial-gradient(circle at 85% 20%, rgba(230,0,35,0.18), transparent 45%), radial-gradient(circle at 10% 90%, rgba(245,158,11,0.08), transparent 40%), linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px)",
+                    backgroundSize: "100% 100%, 100% 100%, 24px 24px, 24px 24px",
+                }}
+            >
+                <div className="grid grid-cols-1 lg:grid-cols-[1.15fr_0.85fr] gap-8 items-center p-7 md:p-10">
+                    {/* Left: Editorial Copy, Stats & Interactive Tool Grid */}
+                    <div>
+                        <div className="inline-flex items-center gap-2 rounded-full bg-[#E60023]/15 border border-[#E60023]/30 px-3 py-1 mb-4">
+                            <span className="h-2 w-2 rounded-full bg-[#FF3B4E] animate-pulse" />
+                            <span className="text-[11px] font-bold tracking-[0.14em] uppercase text-[#FF6B78]">
                                 Web App · Built by Veeresh
                             </span>
                         </div>
-                        <h2 id="scanyourtool-heading" className="font-display text-[clamp(1.45rem,2.6vw,2rem)] leading-tight text-[#1A1612] mb-2">
-                            ScanYourTool — 74+ Free Browser Tools
+
+                        <h2
+                            id="scanyourtool-heading"
+                            className="font-display text-[clamp(1.6rem,2.8vw,2.25rem)] leading-[1.12] text-[#FAF8F4] mb-3"
+                        >
+                            ScanYourTool — <span className="text-[#FF4D5E]">74+ Free</span> Browser Tools
                         </h2>
-                        <p className="text-[0.95rem] leading-relaxed text-[#6B5E54] mb-4">
-                            Need to merge a PDF, shrink an image, format JSON, or decode a JWT? Everything runs locally in your browser—no uploads, no sign-up, no watermarks.
+
+                        <p className="text-[0.95rem] leading-relaxed text-[#C2B8AE] mb-5 max-w-xl">
+                            Merge a PDF, shrink an image, format JSON, or decode a JWT right inside your browser. Zero uploads, zero sign-up, zero watermarks.
                         </p>
-                        <div className="flex flex-wrap gap-2">
-                            {tools.map((t) => (
-                                <span
-                                    key={t}
-                                    className="text-xs font-medium text-[#4A3F37] bg-[#FAF8F4] border border-[#E8E0D5] rounded-full px-3 py-1"
+
+                        {/* Quick Trust Stats */}
+                        <div className="grid grid-cols-3 gap-3 max-w-md mb-6">
+                            {stats.map((s) => (
+                                <div
+                                    key={s.label}
+                                    className="rounded-2xl px-3.5 py-2.5 border border-white/10 bg-white/[0.03]"
                                 >
-                                    {t}
-                                </span>
+                                    <div className="font-display text-xl text-[#FAF8F4] leading-none">{s.value}</div>
+                                    <div className="text-[0.7rem] text-[#9C9086] mt-1 font-medium">{s.label}</div>
+                                </div>
                             ))}
+                        </div>
+
+                        {/* Interactive Tool Launcher Pills */}
+                        <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 mb-6">
+                            {tools.map((t) => (
+                                <a
+                                    key={t.name}
+                                    href="https://scanyourtool.com"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="flex items-center justify-between gap-2 rounded-xl px-3 py-2 text-xs font-medium text-[#E7DFD7] bg-white/[0.04] border border-white/10 hover:border-[#FF4D5E]/50 hover:bg-white/[0.08] hover:-translate-y-0.5 transition-all duration-200"
+                                    style={{ textDecoration: "none" }}
+                                >
+                                    <span className="flex items-center gap-2 truncate">
+                                        <span
+                                            aria-hidden="true"
+                                            className="w-1.5 h-1.5 rounded-full flex-shrink-0"
+                                            style={{ backgroundColor: t.dot }}
+                                        />
+                                        <span className="truncate">{t.name}</span>
+                                    </span>
+                                    <span className="text-[0.62rem] uppercase tracking-wider text-[#9C9086] flex-shrink-0">
+                                        {t.tag}
+                                    </span>
+                                </a>
+                            ))}
+                        </div>
+
+                        <div className="flex flex-wrap items-center gap-4">
+                            <a
+                                href="https://scanyourtool.com"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center justify-center gap-2 rounded-full text-white text-sm font-semibold px-6 py-3.5 hover:-translate-y-0.5 transition-all duration-200 shadow-lg"
+                                style={{
+                                    background: "linear-gradient(135deg, #FF3B4E, #E60023)",
+                                    boxShadow: "0 10px 28px -8px rgba(230, 0, 35, 0.55)",
+                                    textDecoration: "none",
+                                }}
+                            >
+                                Open ScanYourTool.com ↗
+                            </a>
+                            <span className="text-xs text-[#9C9086]">
+                                Works offline · Instant results
+                            </span>
                         </div>
                     </div>
 
-                    <div className="flex-shrink-0">
-                        <a
-                            href="https://scanyourtool.com"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center justify-center gap-2 rounded-full bg-[#1A1612] text-white text-sm font-semibold px-6 py-3.5 hover:bg-[#E60023] hover:-translate-y-0.5 transition-all duration-200 shadow-sm"
-                            style={{ textDecoration: "none" }}
+                    {/* Right: Custom Showcase Visual */}
+                    <div className="relative">
+                        <div
+                            className="relative rounded-2xl overflow-hidden border border-white/10 shadow-2xl"
+                            style={{ background: "#0E0D0C" }}
                         >
-                            Open ScanYourTool.com ↗
-                        </a>
+                            <img
+                                src="/images/scanyourtool-showcase.webp"
+                                alt="ScanYourTool browser workspace showing PDF Merge, Image Compression, JSON Formatter, and Privacy Shield"
+                                width="800"
+                                height="600"
+                                loading="lazy"
+                                decoding="async"
+                                className="w-full h-auto block transition-transform duration-500 group-hover:scale-[1.03]"
+                            />
+                            <div
+                                className="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-2 rounded-xl px-3.5 py-2 backdrop-blur-md border border-white/10"
+                                style={{ background: "rgba(14, 13, 12, 0.78)" }}
+                            >
+                                <span className="flex items-center gap-2 text-[0.72rem] font-semibold text-[#FAF8F4]">
+                                    <span className="h-2 w-2 rounded-full bg-emerald-400" />
+                                    100% Client-Side Processing
+                                </span>
+                                <span className="text-[0.68rem] font-mono text-[#9C9086]">scanyourtool.com</span>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
