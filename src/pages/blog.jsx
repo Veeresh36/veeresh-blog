@@ -487,6 +487,34 @@ const GlobalStyles = () => (
     @keyframes sectionFadeIn {
       from { opacity: 0; } to { opacity: 1; }
     }
+
+    /* ── Hero ambient orbit & glow ── */
+    @keyframes orbitSlow {
+      0%, 100% { transform: translate(0px, 0px) scale(1); }
+      33% { transform: translate(18px, -14px) scale(1.06); }
+      66% { transform: translate(-12px, 12px) scale(0.96); }
+    }
+    @keyframes heroGlowPulse {
+      0%, 100% { opacity: 0.45; transform: scale(1); }
+      50% { opacity: 0.85; transform: scale(1.08); }
+    }
+    @keyframes badgeShine {
+      0% { transform: translateX(-140%) skewX(-20deg); }
+      55%, 100% { transform: translateX(260%) skewX(-20deg); }
+    }
+    .animate-orbitSlow { animation: orbitSlow 14s ease-in-out infinite; will-change: transform; }
+    .animate-heroGlow { animation: heroGlowPulse 6s ease-in-out infinite; will-change: transform, opacity; }
+    .animate-badgeShine { animation: badgeShine 3.8s ease-in-out infinite; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .animate-fadeUp, .animate-pulseDot, .animate-floatA, .animate-floatB,
+      .animate-mesh, .marquee-track, .animate-orbitSlow, .animate-heroGlow,
+      .animate-badgeShine, .reveal-visible {
+        animation: none !important;
+        transition: none !important;
+      }
+      .reveal-hidden { opacity: 1; transform: none; }
+    }
   `}</style>
 );
 
@@ -893,6 +921,8 @@ const Hero = ({
     totalPosts,
     categoriesCount,
     loading,
+    posts = [],
+    onSearchOpen,
 }) => {
     const [statsRef, statsVisible] = useScrollReveal(0.3);
     const magBtn1 = useMagneticHover(0.25);
@@ -900,45 +930,95 @@ const Hero = ({
 
     const TYPEWRITER_TEXTS = ["build.", "ship.", "get hired.", "learn faster."];
 
+    const deckPosts = useMemo(() => {
+        const featured = posts.filter((p) => p.featured);
+        const pool = featured.length >= 3 ? featured : posts;
+        return pool.slice(0, 3);
+    }, [posts]);
+
+    const [activeIdx, setActiveIdx] = useState(0);
+    const [paused, setPaused] = useState(false);
+
+    useEffect(() => {
+        if (paused || deckPosts.length <= 1) return;
+        const timer = setInterval(() => {
+            setActiveIdx((prev) => (prev + 1) % deckPosts.length);
+        }, 4200);
+        return () => clearInterval(timer);
+    }, [paused, deckPosts.length]);
+
     return (
         <header role="banner" className="animate-mesh relative overflow-hidden">
-            {/* Decorative blobs */}
-            <div aria-hidden="true" style={{ position: "absolute", top: "10%", right: "5%", width: 400, height: 400, borderRadius: "50%", background: "radial-gradient(circle, rgba(230,0,35,0.06) 0%, transparent 70%)", pointerEvents: "none" }} />
-            <div aria-hidden="true" style={{ position: "absolute", bottom: "15%", left: "2%", width: 300, height: 300, borderRadius: "50%", background: "radial-gradient(circle, rgba(201,168,76,0.07) 0%, transparent 70%)", pointerEvents: "none" }} />
+            {/* Subtle editorial grid + animated ambient orbs */}
+            <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0"
+                style={{
+                    backgroundImage:
+                        "linear-gradient(rgba(26,22,18,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(26,22,18,0.03) 1px, transparent 1px)",
+                    backgroundSize: "40px 40px",
+                }}
+            />
+            <div
+                aria-hidden="true"
+                className="animate-orbitSlow pointer-events-none absolute -top-12 right-[4%] w-[440px] h-[440px] rounded-full"
+                style={{ background: "radial-gradient(circle, rgba(230,0,35,0.09) 0%, transparent 68%)" }}
+            />
+            <div
+                aria-hidden="true"
+                className="animate-heroGlow pointer-events-none absolute bottom-[8%] left-[1%] w-[340px] h-[340px] rounded-full"
+                style={{ background: "radial-gradient(circle, rgba(201,168,76,0.11) 0%, transparent 68%)" }}
+            />
 
-            <div className="pt-[120px] pb-[100px] px-6 max-w-[1320px] mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-center relative z-10">
+            <div className="pt-[118px] pb-[92px] px-6 max-w-[1320px] mx-auto grid grid-cols-1 lg:grid-cols-[1.05fr_0.95fr] gap-12 lg:gap-14 items-center relative z-10">
                 <div>
-                    {/* Badge */}
-                    <div className="inline-flex items-center gap-2 bg-[#F2EDE4] border border-[#E8E0D5] rounded-full px-4 py-1.5 text-xs font-bold text-[#8C7E74] uppercase tracking-widest mb-6 animate-fadeUp delay-100 relative">
-                        <span className="w-2 h-2 rounded-full bg-[#E60023] animate-pulseDot" />
-                        Developer · Writer · Learner
+                    {/* Animated status pill */}
+                    <div className="relative overflow-hidden inline-flex items-center gap-2 bg-[#F2EDE4] border border-[#E8E0D5] rounded-full px-4 py-1.5 text-xs font-bold text-[#8C7E74] uppercase tracking-widest mb-6 animate-fadeUp delay-100">
+                        <span
+                            aria-hidden="true"
+                            className="animate-badgeShine pointer-events-none absolute inset-y-0 left-0 w-10"
+                            style={{ background: "linear-gradient(90deg, transparent, rgba(255,255,255,0.7), transparent)" }}
+                        />
+                        <span className="w-2 h-2 rounded-full bg-[#E60023] animate-pulseDot relative" />
+                        <span className="relative">Developer · Writer · Learner</span>
                     </div>
 
                     {/* Headline with typewriter */}
-                    <h1 className="font-display text-[clamp(2.2rem,4vw,3.4rem)] leading-[1.08] tracking-tight mb-6 text-[#1A1612] animate-fadeUp delay-200">
+                    <h1 className="font-display text-[clamp(2.25rem,4.2vw,3.55rem)] leading-[1.06] tracking-tight mb-6 text-[#1A1612] animate-fadeUp delay-200">
                         Practical dev guides<br />
                         for beginners who want to{" "}
                         <Typewriter texts={TYPEWRITER_TEXTS} />
                     </h1>
 
-                    <p className="text-[1.05rem] text-[#8C7E74] leading-[1.8] max-w-[460px] mb-10 font-light animate-fadeUp delay-300">
+                    <p className="text-[1.05rem] text-[#7A6E64] leading-[1.8] max-w-[490px] mb-8 font-light animate-fadeUp delay-300">
                         Step-by-step Python, Django, React and SQL tutorials with tested code, real examples and free resources, written by a working web developer from India.
                     </p>
 
                     {/* CTA buttons with magnetic effect */}
-                    <div className="flex gap-4 flex-wrap items-center animate-fadeUp delay-400">
+                    <div className="flex gap-3.5 flex-wrap items-center animate-fadeUp delay-400">
                         <button type="button" {...magBtn1}
                             onClick={() => { const s = document.getElementById("blog"); if (s) s.scrollIntoView({ behavior: "smooth" }); }}
                             style={{ transition: "transform 0.2s ease, background 0.3s ease" }}
-                            className="inline-flex items-center gap-2 bg-[#1A1612] text-[#FAF8F4] font-semibold text-sm px-7 py-[0.85rem] rounded-full hover:bg-[#E60023] shadow-sm">
-                            <ArrowDown size={16} /> Read the Blog
+                            className="btn-shimmer inline-flex items-center gap-2 text-white font-semibold text-sm px-7 py-[0.88rem] rounded-full shadow-md">
+                            <ArrowDown size={16} /> Explore Guides
                         </button>
                         <Link to="/about"
                             {...magBtn2}
                             style={{ transition: "transform 0.2s ease, border-color 0.3s ease" }}
-                            className="inline-flex items-center gap-2 text-[#1A1612] font-semibold text-sm px-7 py-[0.85rem] rounded-full border-[1.5px] border-[#E8E0D5] hover:border-[#1A1612]">
+                            className="inline-flex items-center gap-2 bg-white/70 backdrop-blur-sm text-[#1A1612] font-semibold text-sm px-6 py-[0.88rem] rounded-full border-[1.5px] border-[#E8E0D5] hover:border-[#1A1612]">
                             About Me
                         </Link>
+                        {onSearchOpen && (
+                            <button
+                                type="button"
+                                onClick={onSearchOpen}
+                                className="inline-flex items-center gap-2.5 text-xs font-medium text-[#7A6E64] bg-white/80 hover:bg-white border border-[#E8E0D5] hover:border-[#1A1612] rounded-full px-4 py-2.5 transition-all duration-200 shadow-xs"
+                                aria-label="Search all guides"
+                            >
+                                <span>Search guides…</span>
+                                <kbd className="text-[0.65rem] font-mono bg-[#F2EDE4] text-[#5A5046] px-1.5 py-0.5 rounded">Ctrl K</kbd>
+                            </button>
+                        )}
                     </div>
 
                     {/* Animated stats — hidden (space kept) until the manifest has loaded */}
@@ -957,27 +1037,129 @@ const Hero = ({
                             label="Categories"
                             started={statsVisible}
                         />
+                        <AnimatedStat
+                            num="100%"
+                            label="Free & Tested"
+                            started={statsVisible}
+                        />
                     </div>
                 </div>
 
-                {/* Floating preview cards */}
-                <div className="hidden lg:grid grid-cols-2 gap-4 relative" aria-hidden="true">
-                    <div className="bg-white rounded-2xl overflow-hidden shadow-lg animate-floatA">
-                        <div className="w-full flex flex-col items-center justify-center text-5xl" style={{ aspectRatio: "3/4", background: "linear-gradient(135deg,#F2EDE4,#E8DDD0)" }}>🐍</div>
-                        <div className="p-4">
-                            <p className="text-[0.78rem] font-bold text-[#8C7E74] uppercase tracking-wider">Python</p>
-                            <p className="font-display text-base text-[#1A1612] leading-snug mt-1">Django mistakes beginners make</p>
+                {/* Interactive Animated Featured Post Deck */}
+                <div
+                    className="hidden lg:block relative"
+                    onMouseEnter={() => setPaused(true)}
+                    onMouseLeave={() => setPaused(false)}
+                >
+                    {/* Floating micro badge top-left */}
+                    <div
+                        aria-hidden="true"
+                        className="animate-floatA absolute -top-5 -left-4 z-30 bg-white/95 backdrop-blur-md border border-[#E8E0D5] rounded-2xl px-4 py-2.5 shadow-lg flex items-center gap-2.5"
+                    >
+                        <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
+                        <div>
+                            <div className="text-[0.7rem] font-bold text-[#1A1612] leading-none">Tested Code</div>
+                            <div className="text-[0.62rem] text-[#8C7E74] mt-0.5">Python · Django · React</div>
                         </div>
                     </div>
-                    <div className="bg-white rounded-2xl overflow-hidden shadow-lg mt-8 relative animate-floatB">
-                        <span className="absolute -top-3 -right-3 z-10 bg-[#E60023] text-white rounded-full w-12 h-12 flex items-center justify-center text-[0.58rem] font-bold uppercase tracking-wide text-center leading-tight shadow-lg">
-                            New<br />Guide
-                        </span>
-                        <div className="w-full flex flex-col items-center justify-center text-5xl" style={{ aspectRatio: "3/4", background: "linear-gradient(135deg,#EDE8F2,#D9D0E8)" }}>⚛️</div>
-                        <div className="p-4">
-                            <p className="text-[0.78rem] font-bold text-[#8C7E74] uppercase tracking-wider">React</p>
-                            <p className="font-display text-base text-[#1A1612] leading-snug mt-1">12 state rules every developer should know</p>
-                        </div>
+
+                    {/* Stacked interactive cards */}
+                    <div className="relative h-[430px] w-full max-w-[460px] mx-auto">
+                        {deckPosts.map((post, idx) => {
+                            const offset = (idx - activeIdx + deckPosts.length) % deckPosts.length;
+                            const isFront = offset === 0;
+                            const isSecond = offset === 1;
+
+                            const transformStyle = isFront
+                                ? "translate3d(0, 0, 0) rotate(0deg) scale(1)"
+                                : isSecond
+                                    ? "translate3d(24px, 18px, 0) rotate(2.5deg) scale(0.95)"
+                                    : "translate3d(44px, 34px, 0) rotate(5deg) scale(0.9)";
+
+                            return (
+                                <div
+                                    key={post.slug || idx}
+                                    onClick={() => !isFront && setActiveIdx(idx)}
+                                    className="absolute inset-0 rounded-3xl bg-white border border-[#E8E0D5] overflow-hidden shadow-2xl"
+                                    style={{
+                                        zIndex: isFront ? 20 : isSecond ? 10 : 5,
+                                        transform: transformStyle,
+                                        opacity: isFront ? 1 : isSecond ? 0.85 : 0.65,
+                                        transition: "transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease",
+                                        cursor: isFront ? "default" : "pointer",
+                                    }}
+                                >
+                                    <div className="relative h-[220px] w-full overflow-hidden bg-[#F2EDE4]">
+                                        {post.image ? (
+                                            <img
+                                                src={post.image}
+                                                alt={post.title}
+                                                className="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
+                                                loading="eager"
+                                            />
+                                        ) : (
+                                            <div className="w-full h-full flex items-center justify-center text-6xl" style={post.gradientStyle}>
+                                                {post.emoji || "💻"}
+                                            </div>
+                                        )}
+                                        <span className="absolute top-3.5 left-3.5 bg-[#1A1612]/85 backdrop-blur-sm text-white text-[0.65rem] font-bold uppercase tracking-wider px-3 py-1 rounded-full">
+                                            {post.category || "Guide"}
+                                        </span>
+                                        {isFront && (
+                                            <span className="absolute top-3.5 right-3.5 bg-[#E60023] text-white text-[0.62rem] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full shadow">
+                                                Featured
+                                            </span>
+                                        )}
+                                    </div>
+
+                                    <div className="p-6 flex flex-col justify-between h-[210px]">
+                                        <div>
+                                            <div className="flex items-center gap-2 text-[0.72rem] text-[#8C7E74] font-medium mb-2">
+                                                <span>{post.readTime || "5 min read"}</span>
+                                                <span>·</span>
+                                                <span>Veeresh Bashetti</span>
+                                            </div>
+                                            <h2 className="font-display text-[1.28rem] leading-snug text-[#1A1612] line-clamp-2 mb-2">
+                                                {post.title}
+                                            </h2>
+                                            <p className="text-[0.83rem] text-[#7A6E64] line-clamp-2 leading-relaxed">
+                                                {post.excerpt}
+                                            </p>
+                                        </div>
+
+                                        <div className="flex items-center justify-between pt-3 border-t border-[#F2EDE4]">
+                                            <Link
+                                                to={`/blog/${post.slug}`}
+                                                className="inline-flex items-center gap-1.5 text-xs font-bold text-[#E60023] hover:text-[#1A1612] transition-colors"
+                                                style={{ textDecoration: "none" }}
+                                            >
+                                                Read full guide <span aria-hidden="true">→</span>
+                                            </Link>
+
+                                            <div className="flex items-center gap-1.5" role="tablist" aria-label="Featured guides">
+                                                {deckPosts.map((dp, dIdx) => (
+                                                    <button
+                                                        key={dp.slug || dIdx}
+                                                        type="button"
+                                                        onClick={(e) => {
+                                                            e.stopPropagation();
+                                                            setActiveIdx(dIdx);
+                                                        }}
+                                                        aria-label={`Show featured guide ${dIdx + 1}`}
+                                                        aria-selected={dIdx === activeIdx}
+                                                        className="h-2 rounded-full transition-all duration-300"
+                                                        style={{
+                                                            width: dIdx === activeIdx ? "20px" : "8px",
+                                                            backgroundColor: dIdx === activeIdx ? "#E60023" : "#DDD3C5",
+                                                        }}
+                                                    />
+                                                ))}
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            );
+                        })}
                     </div>
                 </div>
             </div>
@@ -2354,6 +2536,8 @@ export default function Blog() {
                         totalPosts={posts.length}
                         categoriesCount={categoriesCount}
                         loading={loading}
+                        posts={posts}
+                        onSearchOpen={() => setPaletteOpen(true)}
                     />
 
                     <BlogSection
