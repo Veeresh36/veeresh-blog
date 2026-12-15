@@ -907,6 +907,32 @@ const GoogleAd = ({
   );
 };
 
+const ScanYourToolBanner = ({ dark }) => (
+  <div className="my-5 flex justify-center">
+    <a
+      href="https://scanyourtool.com"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="ScanYourTool — 74+ Free PDF & File Tools"
+      className="block rounded-2xl overflow-hidden transition-transform duration-200 hover:-translate-y-0.5"
+      style={{
+        width: 300,
+        maxWidth: "100%",
+        border: `1px solid ${dark ? "rgba(255,255,255,0.1)" : "#EAE4DC"}`,
+      }}
+    >
+      <img
+        src="/images/scanyourtool_300x250_red.png"
+        alt="ScanYourTool.com — 74+ Free PDF & File Tools, 0 Uploads, Runs in Your Browser"
+        width={300}
+        height={250}
+        loading="lazy"
+        className="block w-full h-auto"
+      />
+    </a>
+  </div>
+);
+
 const SelectionToolbar = ({ tooltip, onClose, dark, onHighlight }) => {
   const [copied, setCopied] = useState(false);
   const [highlighted, setHighlighted] = useState(false);
@@ -2014,6 +2040,8 @@ const PinterestPostLayout = ({ fm, content, dark, fontSize, border, layoutRef, t
 
       <GoogleAd dark={dark} slot={AD_SLOTS.sidebar} format="auto" height={250} label="Ad Space — 300×250" />
 
+                <ScanYourToolBanner dark={dark} />
+
       <AffiliateLinksSidebar content={content} dark={dark} border={border} fallbackIcon={fm.emoji} />
 
       {Array.isArray(fm.products) && fm.products.length > 0 && (
@@ -2683,6 +2711,8 @@ export default function ReadBlog() {
                 </SidebarCard>
 
                 <GoogleAd dark={dark} slot={AD_SLOTS.sidebar} format="auto" height={250} label="Ad Space — 300×250" />
+
+                <ScanYourToolBanner dark={dark} />
 
                 <AISummaryCard content={content} dark={dark} border={border} />
 
