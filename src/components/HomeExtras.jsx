@@ -422,9 +422,9 @@ export const ScanYourToolSpotlight = () => {
     ];
 
     return (
-        <section aria-labelledby="scanyourtool-heading" className="py-10 px-6">
+        <section aria-labelledby="scanyourtool-heading" className="w-full py-6">
             <div
-                className="group relative max-w-[1100px] mx-auto rounded-3xl overflow-hidden border border-[#2A2522] shadow-xl transition-all duration-300 hover:border-[#E60023]/40"
+                className="group relative w-full overflow-hidden border-y border-[#2A2522] shadow-xl transition-all duration-300 hover:border-[#E60023]/40"
                 style={{
                     backgroundColor: "#141211",
                     backgroundImage:
@@ -432,7 +432,7 @@ export const ScanYourToolSpotlight = () => {
                     backgroundSize: "100% 100%, 100% 100%, 24px 24px, 24px 24px",
                 }}
             >
-                <div className="grid grid-cols-1 lg:grid-cols-[1.15fr_0.85fr] gap-8 items-center p-7 md:p-10">
+                <div className="max-w-[1280px] mx-auto px-6 md:px-10 py-10 md:py-14 grid grid-cols-1 lg:grid-cols-[1.15fr_0.85fr] gap-8 lg:gap-12 items-center">
                     {/* Left: Editorial Copy, Stats & Interactive Tool Grid */}
                     <div>
                         <div className="inline-flex items-center gap-2 rounded-full bg-[#E60023]/15 border border-[#E60023]/30 px-3 py-1 mb-4">
