@@ -1349,6 +1349,22 @@ const AuthorBioBlock = ({
           0%, 100% { box-shadow: 0 0 0 0 rgba(230,0,35,0.45); }
           50% { box-shadow: 0 0 0 5px rgba(230,0,35,0); }
         }
+        @keyframes authorEyeBlink {
+          0%, 84%, 100% {
+            transform: scaleY(0) translateZ(0);
+            opacity: 0;
+          }
+          87% {
+            opacity: 0.95;
+          }
+          91%, 94% {
+            transform: scaleY(1) translateZ(0);
+            opacity: 1;
+          }
+          97% {
+            opacity: 0.95;
+          }
+        }
         .author-bio-v4 .author-frame-ring {
           background: linear-gradient(135deg, #E60023, #FF6B6B, #7C3AED, #E60023);
           background-size: 250% 250%;
@@ -1359,6 +1375,17 @@ const AuthorBioBlock = ({
         }
         .author-bio-v4 .author-badge-dot {
           animation: authorBadgePulse 2.4s ease-in-out infinite;
+        }
+        .author-bio-v4 .author-eyelid {
+          position: absolute;
+          pointer-events: none;
+          transform-origin: top center;
+          will-change: transform, opacity;
+          border-radius: 45% 45% 50% 50%;
+          background: linear-gradient(180deg, rgba(66, 42, 29, 0.92) 0%, rgba(102, 66, 46, 0.96) 72%, rgba(28, 17, 12, 0.98) 100%);
+          box-shadow: 0 1px 2px rgba(15, 10, 8, 0.45);
+          filter: blur(0.35px);
+          animation: authorEyeBlink 5.2s cubic-bezier(0.45, 0, 0.55, 1) infinite;
         }
         @media (prefers-reduced-motion: reduce) {
           .author-bio-v4, .author-bio-v4 * { animation: none !important; transition: none !important; }
@@ -1377,7 +1404,7 @@ const AuthorBioBlock = ({
         <div className="relative flex-shrink-0">
           <div className="author-frame-ring p-[2px] rounded-2xl shadow-lg">
             <div
-              className="overflow-hidden rounded-[14px]"
+              className="relative overflow-hidden rounded-[14px]"
               style={{
                 width: "126px",
                 height: "148px",
@@ -1385,21 +1412,34 @@ const AuthorBioBlock = ({
               }}
             >
               {!imgFailed && AUTHOR_PHOTO_URL ? (
-                <img
-                  src={AUTHOR_PHOTO_URL}
-                  alt={name}
-                  onError={() => setImgFailed(true)}
-                  style={{
-                    margin: 0,
-                    padding: 0,
-                    width: "100%",
-                    height: "100%",
-                    objectFit: "cover",
-                    objectPosition: "center 18%",
-                    display: "block",
-                  }}
-                  loading="lazy"
-                />
+                <>
+                  <img
+                    src={AUTHOR_PHOTO_URL}
+                    alt={name}
+                    onError={() => setImgFailed(true)}
+                    style={{
+                      margin: 0,
+                      padding: 0,
+                      width: "100%",
+                      height: "100%",
+                      objectFit: "cover",
+                      objectPosition: "center 18%",
+                      display: "block",
+                    }}
+                    loading="lazy"
+                  />
+                  {/* Calm infinite eye-blink overlays */}
+                  <span
+                    aria-hidden="true"
+                    className="author-eyelid"
+                    style={{ top: "36.5%", left: "36%", width: "14px", height: "8px" }}
+                  />
+                  <span
+                    aria-hidden="true"
+                    className="author-eyelid"
+                    style={{ top: "36.8%", left: "51.5%", width: "14px", height: "8px" }}
+                  />
+                </>
               ) : (
                 <div
                   className="w-full h-full flex items-center justify-center text-3xl font-bold font-['DM_Serif_Display',serif]"
