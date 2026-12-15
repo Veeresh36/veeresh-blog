@@ -123,51 +123,140 @@ export const LearningPaths = ({ posts }) => {
     const path = PATHS.find((p) => p.id === active) || PATHS[0];
     const steps = path.slugs.map((s) => bySlug[s]).filter(Boolean);
 
-    return (
-        <section aria-labelledby="paths-heading" className="py-24 px-6">
-            <div className="max-w-[1320px] mx-auto">
-                <p className="text-xs font-bold tracking-[0.12em] uppercase text-[#E60023] mb-2">Start Here</p>
-                <h2 id="paths-heading" className="font-display text-[clamp(2rem,3.5vw,2.75rem)] text-[#1A1612] mb-3">
-                    Pick a path, <em className="text-[#8C7E74]">follow the order</em>
-                </h2>
-                <p className="text-[#6B5E54] max-w-2xl mb-8">
-                    New here? Each track is a hand-picked reading order so you learn step by step instead of jumping between random posts.
-                </p>
+    const totalMinutes = useMemo(() => {
+        return steps.reduce((acc, p) => {
+            const m = parseInt(String(p.readingTime || "5").match(/\d+/)?.[0] || "5", 10);
+            return acc + m;
+        }, 0);
+    }, [steps]);
 
-                <div role="tablist" aria-label="Learning paths" className="flex flex-wrap gap-3 mb-8">
-                    {PATHS.map((p) => (
-                        <button
-                            key={p.id}
-                            role="tab"
-                            aria-selected={active === p.id}
-                            type="button"
-                            onClick={() => setActive(p.id)}
-                            className={`px-5 py-2.5 rounded-full text-sm font-semibold border transition-all duration-300 ${active === p.id ? "bg-[#1A1612] text-white border-[#1A1612] shadow-md" : "bg-white text-[#1A1612] border-[#E8E0D5] hover:border-[#1A1612]"}`}
-                        >
-                            <span className="mr-2" aria-hidden="true">{p.icon}</span>{p.title}
-                        </button>
-                    ))}
+    return (
+        <section aria-labelledby="paths-heading" className="py-24 px-6 relative overflow-hidden">
+            <div
+                aria-hidden="true"
+                className="pointer-events-none absolute top-12 right-0 w-96 h-96 rounded-full"
+                style={{ background: "radial-gradient(circle, rgba(230,0,35,0.05) 0%, transparent 70%)" }}
+            />
+            <div className="max-w-[1320px] mx-auto relative">
+                {/* Header */}
+                <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+                    <div>
+                        <div className="inline-flex items-center gap-2 rounded-full bg-[#FFF0F0] border border-[#FFD6DC] px-3.5 py-1 mb-3">
+                            <span className="h-1.5 w-1.5 rounded-full bg-[#E60023] animate-pulseDot" />
+                            <span className="text-[11px] font-bold tracking-[0.14em] uppercase text-[#E60023]">
+                                Guided Roadmaps
+                            </span>
+                        </div>
+                        <h2 id="paths-heading" className="font-display text-[clamp(2rem,3.6vw,2.85rem)] leading-tight text-[#1A1612]">
+                            Pick a path, <em className="text-[#8C7E74]">follow the order</em>
+                        </h2>
+                        <p className="mt-2.5 text-[#6B5E54] max-w-xl leading-relaxed">
+                            New here? Each track is a curated step-by-step reading order so you build real momentum instead of jumping between random posts.
+                        </p>
+                    </div>
+
+                    {/* Track selector pills */}
+                    <div role="tablist" aria-label="Learning paths" className="flex flex-wrap gap-2.5">
+                        {PATHS.map((p) => {
+                            const isSelected = active === p.id;
+                            return (
+                                <button
+                                    key={p.id}
+                                    role="tab"
+                                    aria-selected={isSelected}
+                                    type="button"
+                                    onClick={() => setActive(p.id)}
+                                    className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold border transition-all duration-300 cursor-pointer ${
+                                        isSelected
+                                            ? "bg-[#141211] text-[#FAF8F4] border-[#141211] shadow-lg -translate-y-0.5"
+                                            : "bg-white text-[#1A1612] border-[#E8E0D5] hover:border-[#1A1612]"
+                                    }`}
+                                >
+                                    <span aria-hidden="true">{p.icon}</span>
+                                    <span>{p.title}</span>
+                                </button>
+                            );
+                        })}
+                    </div>
                 </div>
 
-                <p className="text-sm font-medium mb-5" style={{ color: path.color }}>{path.blurb}</p>
+                {/* Active Track Banner */}
+                <div className="rounded-2xl bg-white border border-[#E8E0D5] px-5 py-4 mb-8 flex flex-wrap items-center justify-between gap-4 shadow-xs">
+                    <div className="flex items-center gap-3">
+                        <span
+                            className="w-9 h-9 rounded-xl flex items-center justify-center text-lg"
+                            style={{ background: `${path.color}18`, color: path.color }}
+                            aria-hidden="true"
+                        >
+                            {path.icon}
+                        </span>
+                        <div>
+                            <p className="text-xs font-bold uppercase tracking-wider" style={{ color: path.color }}>
+                                {path.title} Track
+                            </p>
+                            <p className="text-sm text-[#4A3F37] font-medium">{path.blurb}</p>
+                        </div>
+                    </div>
+                    <div className="flex items-center gap-3 text-xs font-semibold text-[#7A6E64]">
+                        <span className="px-3 py-1 rounded-full bg-[#FAF8F4] border border-[#E8E0D5]">
+                            {steps.length} steps
+                        </span>
+                        <span className="px-3 py-1 rounded-full bg-[#FAF8F4] border border-[#E8E0D5]">
+                            ~{totalMinutes} min total
+                        </span>
+                    </div>
+                </div>
 
-                <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4" style={{ minHeight: 168 }}>
-                    {steps.map((post, i) => (
-                        <li key={post.slug}>
-                            <Link
-                                to={`/blog/${post.slug}`}
-                                className="group relative block h-full rounded-2xl bg-white border border-[#E8E0D5] p-5 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
-                                style={{ borderTop: `3px solid ${path.color}` }}
-                            >
-                                <span className="text-xs font-bold tracking-widest" style={{ color: path.color }}>STEP {i + 1}</span>
-                                <h3 className="mt-2 font-semibold text-[#1A1612] leading-snug group-hover:text-[#E60023] transition-colors">
-                                    {post.title}
-                                </h3>
-                                <p className="mt-3 text-xs text-[#8C7E74]">{post.readingTime}</p>
-                            </Link>
-                        </li>
-                    ))}
-                </ol>
+                {/* Roadmap Steps Grid */}
+                <div className="relative">
+                    {/* Desktop connector line */}
+                    <div
+                        aria-hidden="true"
+                        className="hidden lg:block absolute top-9 left-12 right-12 h-[2px]"
+                        style={{ background: `linear-gradient(90deg, ${path.color}55, #E8E0D5 50%, ${path.color}55)` }}
+                    />
+
+                    <ol key={active} className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4 relative">
+                        {steps.map((post, i) => (
+                            <li key={post.slug} className="pv-modal" style={{ animationDelay: `${i * 60}ms` }}>
+                                <Link
+                                    to={`/blog/${post.slug}`}
+                                    className="group relative flex flex-col justify-between h-full rounded-3xl bg-white border border-[#E8E0D5] p-6 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl hover:border-[#1A1612]"
+                                    style={{ textDecoration: "none" }}
+                                >
+                                    <div>
+                                        <div className="flex items-center justify-between gap-3 mb-5">
+                                            <span
+                                                className="inline-flex items-center justify-center w-9 h-9 rounded-xl text-xs font-bold text-white shadow-sm transition-transform duration-300 group-hover:scale-110"
+                                                style={{ background: path.color }}
+                                            >
+                                                0{i + 1}
+                                            </span>
+                                            <span className="text-[0.7rem] font-semibold text-[#8C7E74] bg-[#FAF8F4] border border-[#E8E0D5] px-2.5 py-1 rounded-full">
+                                                {post.readingTime || "5 min"}
+                                            </span>
+                                        </div>
+
+                                        <h3 className="font-display text-[1.15rem] leading-snug text-[#1A1612] group-hover:text-[#E60023] transition-colors line-clamp-3 mb-2">
+                                            {post.title}
+                                        </h3>
+
+                                        {post.excerpt && (
+                                            <p className="text-xs text-[#7A6E64] line-clamp-2 leading-relaxed">
+                                                {post.excerpt}
+                                            </p>
+                                        )}
+                                    </div>
+
+                                    <div className="mt-5 pt-3.5 border-t border-[#F2EDE4] flex items-center justify-between text-xs font-bold text-[#1A1612] group-hover:text-[#E60023] transition-colors">
+                                        <span>{i === 0 ? "Start here" : `Step ${i + 1}`}</span>
+                                        <span className="transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true">→</span>
+                                    </div>
+                                </Link>
+                            </li>
+                        ))}
+                    </ol>
+                </div>
             </div>
         </section>
     );

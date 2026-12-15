@@ -1724,215 +1724,173 @@ const TopicsSection = ({ posts }) => {
 };
 
 const AboutSection = () => {
-    const [ref, isVisible] = useScrollReveal();
     const [leftRef, leftVisible] = useScrollReveal(0.08);
     const [rightRef, rightVisible] = useScrollReveal(0.08);
 
-    const HIGHLIGHTS = [
-        { icon: "✍️", label: "Honest Stories", sub: "Real life, no highlight reels." },
-        { icon: "🎯", label: "Intentional Living", sub: "Doing less, but better." },
-        { icon: "💡", label: "Curated Ideas", sub: "Only what I'd actually use." },
+    const PILLARS = [
+        { icon: "🧪", title: "Tested Code", desc: "Every snippet is run before publishing." },
+        { icon: "🎯", title: "Beginner-First", desc: "Clear steps without skipping basics." },
+        { icon: "⚡", title: "Zero Fluff", desc: "Practical takeaways you can ship today." },
     ];
 
-    const TAGS = ["Failures", "Wins", "Mindset", "Gaming", "Productivity", "Life", "Growth", "Ideas"];
+    const STACK = ["Python", "Django", "React", "JavaScript", "SQL", "Docker", "Git", "APIs"];
 
     return (
         <section
             id="about"
             aria-labelledby="about-heading"
-            className="py-24 px-6"
-            style={{ background: "linear-gradient(180deg, #FAF8F5 0%, #F4EDE3 100%)" }}
+            className="py-24 px-6 relative overflow-hidden"
+            style={{ background: "linear-gradient(180deg, #FAF8F4 0%, #F3ECE2 100%)" }}
         >
             <div className="max-w-[1320px] mx-auto">
+                <div className="grid grid-cols-1 lg:grid-cols-[0.88fr_1.12fr] gap-12 lg:gap-16 items-center">
 
-                {/* ── Section Label ── */}
-                <div ref={ref} className={`mb-14 text-center ${isVisible ? "reveal-visible" : "reveal-hidden"}`}>
-                    <span className="inline-flex items-center gap-2 bg-[#FFF0F0] border border-[#FFD6D6] text-[#E60023] text-[0.68rem] font-bold uppercase tracking-[0.18em] px-4 py-1.5 rounded-full">
-                        <span className="w-1.5 h-1.5 rounded-full bg-[#E60023] animate-pulseDot" />
-                        The Person Behind The Blog
-                    </span>
-                </div>
-
-                {/* ── Two Column Layout ── */}
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
-
-                    {/* ─── LEFT ─── */}
-                    <div ref={leftRef} className={leftVisible ? "reveal-visible" : "reveal-hidden"}>
-
-                        <h2
-                            id="about-heading"
-                            className="font-display text-[clamp(2.2rem,4.5vw,2.8rem)] leading-[1.08] tracking-tight text-[#1A1612] mb-6"
-                        >
-                            I'm Veeresh —{" "}<br />
-                            <em className="text-[#8C7E74]">still figuring it out,</em>{" "}
-                            one honest post at a time.
-                        </h2>
-
-                        {/* Pull Quote */}
-                        <div
-                            className="rounded-2xl p-5 mb-7"
-                            style={{
-                                background: "#FFFFFF",
-                                borderLeft: "3px solid #E60023",
-                                boxShadow: "0 4px 20px rgba(26,22,18,0.06)",
-                            }}
-                        >
-                            <p className="font-display text-[1.1rem] leading-[1.75] text-[#1A1612] italic">
-                                "I'm not sharing a success story. I'm documenting a journey that's still being written."
-                            </p>
-                            <p className="text-[0.72rem] font-bold text-[#8C7E74] uppercase tracking-widest mt-3">
-                                — Veeresh Bashetti
-                            </p>
-                        </div>
-
-                        {/* Short Bio */}
-                        <div className="space-y-4 mb-8">
-                            <p className="text-[1rem] leading-[1.9] text-[#5D534E]">
-                                I'm a 22-year-old web developer from Hubballi, India. I graduated in 2024, spent a year in sales,
-                                then trained as a Python full-stack developer and started building real projects.
-                            </p>
-                            <p className="text-[1rem] leading-[1.9] text-[#5D534E]">
-                                This blog is where I turn what I learn into practical guides: Python, Django, React, SQL,
-                                developer tools and career advice for beginners. Code is tested and sources are linked.
-                            </p>
-                            <p className="text-[1rem] leading-[1.9] text-[#5D534E]">
-                                If you're learning to code or looking for your first developer job, these guides are written for you.
-                            </p>
-                        </div>
-
-                        {/* Highlight Pills */}
-                        <div className="grid grid-cols-3 gap-3 mb-7">
-                            {HIGHLIGHTS.map((h) => (
-                                <div
-                                    key={h.label}
-                                    className="p-4 rounded-xl border border-[#E8E0D5] bg-white flex flex-col gap-1 hover:border-[#1A1612] hover:-translate-y-0.5 transition-all duration-300"
-                                >
-                                    <span className="text-lg">{h.icon}</span>
-                                    <span className="text-sm font-semibold text-[#1A1612]">{h.label}</span>
-                                    <span className="text-[0.7rem] text-[#8C7E74]">{h.sub}</span>
-                                </div>
-                            ))}
-                        </div>
-
-                        {/* Tags */}
-                        <div className="flex flex-wrap gap-2 mb-8">
-                            {TAGS.map((tag) => (
-                                <span
-                                    key={tag}
-                                    className="px-4 py-1.5 rounded-full border border-[#E8DED2] bg-white text-sm text-[#5D544E] transition-all duration-300 hover:bg-[#1A1612] hover:text-white hover:border-[#1A1612] cursor-default"
-                                >
-                                    {tag}
-                                </span>
-                            ))}
-                        </div>
-
-                        {/* CTA Buttons */}
-                        <div className="flex flex-wrap gap-3">
-                            <a
-                                href="https://github.com/Veeresh36"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="inline-flex items-center gap-2 rounded-full border border-[#E7DDD2] bg-white px-5 py-2.5 text-sm font-semibold text-[#2E2723] transition-all duration-300 hover:bg-[#E60023] hover:text-white hover:border-[#E60023]"
-                            >
-                                GitHub
-                            </a>
-                            <Link
-                                to="/contact"
-                                className="inline-flex items-center gap-2 rounded-full border border-[#E7DDD2] bg-white px-5 py-2.5 text-sm font-semibold text-[#2E2723] transition-all duration-300 hover:bg-[#1A1612] hover:text-white hover:border-[#1A1612]"
-                            >
-                                <EmailIcon /> Contact
-                            </Link>
-                            <Link
-                                to="/blog"
-                                className="inline-flex items-center gap-2 rounded-full bg-[#1A1612] text-[#FAF8F4] px-5 py-2.5 text-sm font-semibold transition-all duration-300 hover:bg-[#E60023] hover:-translate-y-0.5"
-                            >
-                                Read the Blog →
-                            </Link>
-                        </div>
-                    </div>
-
-                    {/* ─── RIGHT ─── */}
-                    <div ref={rightRef} className={`group relative ${rightVisible ? "reveal-visible stagger-2" : "reveal-hidden"}`}>
+                    {/* ─── LEFT: Modern Framed Portrait Bento ─── */}
+                    <div ref={leftRef} className={`group relative ${leftVisible ? "reveal-visible" : "reveal-hidden"}`}>
                         <div
                             aria-hidden="true"
-                            className="animate-heroGlow pointer-events-none absolute -top-8 -right-8 w-56 h-56 rounded-full"
+                            className="animate-heroGlow pointer-events-none absolute -top-10 -left-10 w-64 h-64 rounded-full"
                             style={{ background: "radial-gradient(circle, rgba(230,0,35,0.16) 0%, transparent 70%)" }}
                         />
 
-                        {/* Main Image */}
-                        <div
-                            className="relative overflow-hidden rounded-[28px] border border-[#E8DED2] p-[3px]"
-                            style={{ boxShadow: "0 24px 80px rgba(26,22,18,0.12)", background: "linear-gradient(135deg, #E8DED2 0%, #E60023/30 50%, #E8DED2 100%)" }}
-                        >
-                            <div className="overflow-hidden rounded-[25px]" style={{ background: "linear-gradient(160deg,#F7EBDD 0%,#EAD7C3 100%)" }}>
+                        <div className="relative rounded-[30px] overflow-hidden border border-[#E2D6C8] bg-[#141211] p-2.5 shadow-2xl">
+                            <div className="relative overflow-hidden rounded-[22px]">
                                 <img
                                     src="/images/veeresh-about-pro-2.webp"
                                     alt="Veeresh Bashetti, web developer and author of this blog"
                                     className="w-full transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                                     width="900"
                                     height="1200"
-                                    style={{ height: "540px", objectFit: "cover", objectPosition: "center 22%" }}
+                                    style={{ height: "490px", objectFit: "cover", objectPosition: "center 20%" }}
                                     loading="lazy"
                                     decoding="async"
                                     fetchPriority="low"
                                 />
-                            </div>
-                        </div>
-
-                        {/* Floating Cards */}
-                        <div
-                            className="absolute -left-5 top-8 bg-white/95 backdrop-blur-md rounded-2xl px-5 py-3.5 animate-floatA"
-                            style={{ boxShadow: "0 12px 36px rgba(26,22,18,0.12)", border: "1px solid #E8E0D5" }}
-                        >
-                            <p className="font-display text-2xl text-[#1A1612]">Free</p>
-                            <p className="text-[0.68rem] font-bold text-[#8C7E74] uppercase tracking-wider mt-0.5">Always free to read</p>
-                        </div>
-
-                        <div
-                            className="absolute -right-4 bottom-36 bg-white/95 backdrop-blur-md rounded-2xl px-5 py-3.5 animate-floatB"
-                            style={{ boxShadow: "0 12px 36px rgba(26,22,18,0.12)", border: "1px solid #E8E0D5" }}
-                        >
-                            <p className="font-display text-2xl text-[#1A1612]">Real</p>
-                            <p className="text-[0.68rem] font-bold text-[#8C7E74] uppercase tracking-wider mt-0.5">No filters, no fake</p>
-                        </div>
-
-                        {/* Profile Card */}
-                        <div
-                            className="mt-4 rounded-2xl p-5 transition-transform duration-300 hover:-translate-y-0.5"
-                            style={{ background: "#141211", border: "1px solid rgba(255,255,255,0.1)" }}
-                        >
-                            <div className="flex items-center gap-4 mb-3">
-                                <img
-                                    src="/images/veeresh-about-blink.gif"
-                                    alt="Veeresh Bashetti"
-                                    width="44"
-                                    height="44"
-                                    loading="lazy"
-                                    className="w-11 h-11 rounded-xl object-cover flex-shrink-0 border border-white/15"
-                                    style={{ objectPosition: "center 18%" }}
+                                <div
+                                    className="absolute inset-x-0 bottom-0 h-32 pointer-events-none"
+                                    style={{ background: "linear-gradient(to top, rgba(20,18,17,0.9), transparent)" }}
                                 />
-                                <div>
-                                    <p className="text-[0.92rem] font-semibold text-[#FAF8F4]">Veeresh Bashetti</p>
-                                    <p className="text-[0.72rem]" style={{ color: "rgba(255,255,255,0.55)" }}>Python Full-Stack Developer · Hubballi, India</p>
+
+                                {/* Glassmorphic signature bar inside frame */}
+                                <div
+                                    className="absolute bottom-3.5 left-3.5 right-3.5 rounded-2xl p-3.5 backdrop-blur-md border border-white/15 flex items-center justify-between gap-3"
+                                    style={{ background: "rgba(20, 18, 17, 0.78)" }}
+                                >
+                                    <div className="flex items-center gap-3 min-w-0">
+                                        <img
+                                            src="/images/veeresh-about-blink.gif"
+                                            alt="Veeresh Bashetti"
+                                            width="40"
+                                            height="40"
+                                            loading="lazy"
+                                            className="w-10 h-10 rounded-xl object-cover flex-shrink-0 border border-white/20"
+                                            style={{ objectPosition: "center 18%" }}
+                                        />
+                                        <div className="min-w-0">
+                                            <p className="text-sm font-semibold text-[#FAF8F4] truncate">Veeresh Bashetti</p>
+                                            <p className="text-[0.7rem] text-[#C2B8AE] truncate">Hubballi, India · Full-Stack Dev</p>
+                                        </div>
+                                    </div>
+                                    <span className="inline-flex items-center gap-1.5 text-[0.68rem] font-semibold text-emerald-400 bg-emerald-500/10 border border-emerald-400/20 px-2.5 py-1 rounded-full flex-shrink-0">
+                                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                                        Active
+                                    </span>
                                 </div>
                             </div>
-                            <p className="text-[0.85rem] leading-relaxed" style={{ color: "rgba(255,255,255,0.65)" }}>
-                                Based in India. Writing about dev life, setups, and everything in between.
-                            </p>
-                            <div className="flex items-center gap-3 mt-4 pt-3.5" style={{ borderTop: "1px solid rgba(255,255,255,0.08)" }}>
-                                <span className="w-2 h-2 rounded-full bg-green-400 animate-pulseDot" />
-                                <span className="text-[0.7rem] font-medium" style={{ color: "rgba(255,255,255,0.42)" }}>
-                                    Actively writing · New posts every week
-                                </span>
-                            </div>
+                        </div>
+                    </div>
+
+                    {/* ─── RIGHT: Editorial Story + Bento Grid ─── */}
+                    <div ref={rightRef} className={rightVisible ? "reveal-visible stagger-2" : "reveal-hidden"}>
+                        <div className="inline-flex items-center gap-2 rounded-full bg-[#FFF0F0] border border-[#FFD6DC] px-3.5 py-1 mb-4">
+                            <span className="h-1.5 w-1.5 rounded-full bg-[#E60023] animate-pulseDot" />
+                            <span className="text-[11px] font-bold tracking-[0.14em] uppercase text-[#E60023]">
+                                Behind the Blog
+                            </span>
                         </div>
 
+                        <h2
+                            id="about-heading"
+                            className="font-display text-[clamp(2rem,3.8vw,2.9rem)] leading-[1.08] tracking-tight text-[#1A1612] mb-5"
+                        >
+                            Building in public,{" "}
+                            <em className="text-[#8C7E74]">one honest guide</em> at a time.
+                        </h2>
+
+                        <p className="text-[1rem] leading-[1.8] text-[#5D534E] mb-4">
+                            I'm a 22-year-old web developer from Hubballi, India. After graduating in 2024 and spending a year in sales, I trained as a Python full-stack developer and started shipping real projects.
+                        </p>
+                        <p className="text-[1rem] leading-[1.8] text-[#5D534E] mb-6">
+                            Every tutorial here turns what I learn on the job into clear, tested guides for developers learning Python, Django, React, SQL, and modern AI workflows.
+                        </p>
+
+                        {/* Quote strip */}
+                        <blockquote
+                            className="rounded-2xl bg-white border border-[#E8E0D5] px-5 py-4 mb-6 shadow-xs"
+                            style={{ borderLeft: "3px solid #E60023" }}
+                        >
+                            <p className="font-display text-[1.05rem] text-[#1A1612] italic leading-relaxed">
+                                "I'm not sharing a highlight reel—I'm documenting a real developer journey while it's still being written."
+                            </p>
+                        </blockquote>
+
+                        {/* 3-Card Bento Pillars */}
+                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6">
+                            {PILLARS.map((p) => (
+                                <div
+                                    key={p.title}
+                                    className="rounded-2xl bg-white border border-[#E8E0D5] p-4 hover:border-[#1A1612] hover:-translate-y-0.5 transition-all duration-200 shadow-xs"
+                                >
+                                    <span className="text-xl block mb-2" aria-hidden="true">{p.icon}</span>
+                                    <h3 className="text-sm font-bold text-[#1A1612]">{p.title}</h3>
+                                    <p className="text-[0.74rem] text-[#7A6E64] mt-1 leading-relaxed">{p.desc}</p>
+                                </div>
+                            ))}
+                        </div>
+
+                        {/* Core Stack */}
+                        <div className="flex flex-wrap items-center gap-2 mb-7">
+                            <span className="text-[0.7rem] font-bold uppercase tracking-wider text-[#8C7E74] mr-1">Stack:</span>
+                            {STACK.map((tech) => (
+                                <span
+                                    key={tech}
+                                    className="px-3 py-1 rounded-full bg-white border border-[#E8E0D5] text-xs font-semibold text-[#3D3530]"
+                                >
+                                    {tech}
+                                </span>
+                            ))}
+                        </div>
+
+                        {/* CTAs */}
+                        <div className="flex flex-wrap items-center gap-3">
+                            <Link
+                                to="/about"
+                                className="inline-flex items-center gap-2 rounded-full bg-[#141211] text-[#FAF8F4] px-6 py-3 text-sm font-semibold transition-all duration-200 hover:bg-[#E60023] hover:-translate-y-0.5 shadow-sm"
+                                style={{ textDecoration: "none" }}
+                            >
+                                Read Full Story <span aria-hidden="true">→</span>
+                            </Link>
+                            <Link
+                                to="/contact"
+                                className="inline-flex items-center gap-2 rounded-full border border-[#E2D6C8] bg-white px-5 py-3 text-sm font-semibold text-[#1A1612] transition-all duration-200 hover:border-[#1A1612]"
+                                style={{ textDecoration: "none" }}
+                            >
+                                <EmailIcon /> Contact
+                            </Link>
+                            <a
+                                href="https://github.com/Veeresh36"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center gap-2 rounded-full border border-[#E2D6C8] bg-white px-5 py-3 text-sm font-semibold text-[#1A1612] transition-all duration-200 hover:border-[#1A1612]"
+                                style={{ textDecoration: "none" }}
+                            >
+                                GitHub ↗
+                            </a>
+                        </div>
                     </div>
 
                 </div>
-
             </div>
-
         </section>
     );
 };
@@ -2003,50 +1961,102 @@ const LatestPosts = ({ posts }) => {
 //  FOOTER
 // ════════════════════════════════════════════════════════════
 const Footer = () => (
-    <footer role="contentinfo" className="relative bg-[#141211] text-[#FAF8F4] pt-20 pb-10 px-6 overflow-hidden">
+    <footer
+        role="contentinfo"
+        className="relative bg-[#141211] text-[#FAF8F4] pt-16 pb-10 px-6 overflow-hidden"
+        style={{
+            backgroundImage:
+                "radial-gradient(circle at 85% 0%, rgba(230,0,35,0.14), transparent 40%), linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px)",
+            backgroundSize: "100% 100%, 28px 28px, 28px 28px",
+        }}
+    >
         <div
             aria-hidden="true"
             className="absolute top-0 left-0 right-0 h-[2px]"
             style={{ background: "linear-gradient(90deg, transparent, #E60023, transparent)" }}
         />
-        <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -bottom-32 right-0 w-96 h-96 rounded-full"
-            style={{ background: "radial-gradient(circle, rgba(230,0,35,0.08) 0%, transparent 70%)" }}
-        />
 
         <div className="relative max-w-[1320px] mx-auto">
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr] gap-12 mb-16">
+            {/* Modern Top CTA Strip */}
+            <div className="rounded-3xl border border-white/10 bg-white/[0.03] backdrop-blur-sm p-6 sm:p-8 mb-14 flex flex-col md:flex-row md:items-center justify-between gap-6">
+                <div>
+                    <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#FF6B78] mb-2">
+                        Let&apos;s Build Together
+                    </p>
+                    <h3 className="font-display text-[clamp(1.45rem,2.6vw,2rem)] leading-tight text-[#FAF8F4]">
+                        Have a tutorial request or project idea?
+                    </h3>
+                    <p className="text-sm text-[#9C9086] mt-1.5">
+                        I read every message and usually reply within 2 to 3 working days.
+                    </p>
+                </div>
+                <div className="flex flex-wrap items-center gap-3 flex-shrink-0">
+                    <Link
+                        to="/contact"
+                        className="inline-flex items-center gap-2 rounded-full text-white font-semibold text-sm px-6 py-3 hover:-translate-y-0.5 transition-all duration-200 shadow-lg"
+                        style={{
+                            background: "linear-gradient(135deg, #FF3B4E, #E60023)",
+                            boxShadow: "0 10px 26px -8px rgba(230, 0, 35, 0.55)",
+                            textDecoration: "none",
+                        }}
+                    >
+                        Get in Touch <span aria-hidden="true">→</span>
+                    </Link>
+                    <Link
+                        to="/newsletter"
+                        className="inline-flex items-center gap-2 rounded-full bg-white/[0.06] border border-white/15 text-[#FAF8F4] font-semibold text-sm px-5 py-3 hover:bg-white hover:text-[#141211] transition-all duration-200"
+                        style={{ textDecoration: "none" }}
+                    >
+                        Daily Newsletter
+                    </Link>
+                </div>
+            </div>
+
+            {/* Main 4-Column Grid */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1.55fr_1fr_1fr_1fr] gap-10 mb-14">
 
                 {/* Brand */}
                 <div>
-                    <Link to="/" style={{ textDecoration: "none" }}>
-                        <p className="font-display text-[1.65rem] text-[#FAF8F4] tracking-tight">
+                    <Link to="/" className="inline-flex items-center gap-3" style={{ textDecoration: "none" }}>
+                        <img
+                            src="/images/veeresh-about-blink.gif"
+                            alt="Veeresh Bashetti"
+                            width="38"
+                            height="38"
+                            loading="lazy"
+                            className="w-9 h-9 rounded-xl object-cover border border-white/20"
+                            style={{ objectPosition: "center 18%" }}
+                        />
+                        <span className="font-display text-[1.65rem] text-[#FAF8F4] tracking-tight">
                             Veeresh<span className="text-[#E60023]">.</span>
-                        </p>
+                        </span>
                     </Link>
-                    <p className="mt-4 text-[0.88rem] leading-[1.75] max-w-[290px]"
-                        style={{ color: "rgba(255,255,255,0.58)" }}>
-                        Practical Python, Django, React, SQL, and AI guides for beginner developers—written with tested code in India.
+                    <p className="mt-4 text-[0.88rem] leading-[1.75] max-w-[300px] text-[#A89E94]">
+                        Practical Python, Django, React, SQL, and AI guides for beginner developers—written with tested code in Hubballi, India.
                     </p>
-                    <div className="mt-6 flex flex-wrap gap-2.5">
-                        <Link to="/newsletter"
-                            className="inline-flex items-center gap-2 text-white font-bold text-xs px-5 py-2.5 rounded-full transition-all duration-300 hover:-translate-y-0.5 shadow-md"
-                            style={{ background: "linear-gradient(135deg, #FF3B4E, #E60023)", textDecoration: "none" }}>
-                            Join Newsletter
-                        </Link>
-                        <a href="https://github.com/Veeresh36" target="_blank" rel="noopener noreferrer"
-                            className="inline-flex items-center gap-2 bg-white/[0.06] border border-white/15 text-[#FAF8F4] font-bold text-xs px-5 py-2.5 rounded-full transition-all duration-300 hover:bg-white hover:text-[#141211] hover:-translate-y-0.5"
-                            style={{ textDecoration: "none" }}>
-                            Follow on GitHub ↗
-                        </a>
+                    <div className="mt-5 flex flex-wrap gap-2">
+                        {[
+                            { label: "GitHub ↗", href: "https://github.com/Veeresh36", external: true },
+                            { label: "Pinterest ↗", href: "https://in.pinterest.com/veereshbbashetti/", external: true },
+                            { label: "RSS", href: "/rss.xml", external: false },
+                        ].map((s) => (
+                            <a
+                                key={s.label}
+                                href={s.href}
+                                target={s.external ? "_blank" : undefined}
+                                rel={s.external ? "noopener noreferrer" : undefined}
+                                className="inline-flex items-center rounded-full bg-white/[0.05] border border-white/10 px-3.5 py-1.5 text-xs font-semibold text-[#E7DFD7] hover:border-[#FF4D5E]/60 hover:text-white transition-all duration-200"
+                                style={{ textDecoration: "none" }}
+                            >
+                                {s.label}
+                            </a>
+                        ))}
                     </div>
                 </div>
 
                 {/* Topics */}
                 <div>
-                    <h4 className="text-[0.75rem] font-bold uppercase tracking-widest mb-5"
-                        style={{ color: "rgba(255,255,255,0.45)" }}>
+                    <h4 className="text-[0.72rem] font-bold uppercase tracking-[0.16em] mb-4 text-[#8C7E74]">
                         Topics
                     </h4>
                     <ul className="space-y-2.5 list-none p-0 m-0">
@@ -2055,11 +2065,14 @@ const Footer = () => (
                             { label: "Career Advice", to: "/category/career" },
                             { label: "All Categories", to: "/categories" },
                             { label: "HTML Sitemap", to: "/sitemap" },
-                        ].map(item => (
+                        ].map((item) => (
                             <li key={item.label}>
-                                <Link to={item.to}
-                                    className="text-[0.88rem] transition-colors duration-200 hover:text-[#FF6B81]"
-                                    style={{ color: "rgba(255,255,255,0.68)", textDecoration: "none" }}>
+                                <Link
+                                    to={item.to}
+                                    className="group inline-flex items-center gap-2 text-[0.88rem] text-[#C2B8AE] hover:text-white transition-colors duration-200"
+                                    style={{ textDecoration: "none" }}
+                                >
+                                    <span className="w-1 h-1 rounded-full bg-[#E60023] opacity-0 group-hover:opacity-100 transition-opacity" />
                                     {item.label}
                                 </Link>
                             </li>
@@ -2069,8 +2082,7 @@ const Footer = () => (
 
                 {/* Explore */}
                 <div>
-                    <h4 className="text-[0.75rem] font-bold uppercase tracking-widest mb-5"
-                        style={{ color: "rgba(255,255,255,0.45)" }}>
+                    <h4 className="text-[0.72rem] font-bold uppercase tracking-[0.16em] mb-4 text-[#8C7E74]">
                         Explore
                     </h4>
                     <ul className="space-y-2.5 list-none p-0 m-0">
@@ -2080,11 +2092,14 @@ const Footer = () => (
                             { label: "Saved Posts", to: "/saved" },
                             { label: "About Me", to: "/about" },
                             { label: "Contact", to: "/contact" },
-                        ].map(item => (
+                        ].map((item) => (
                             <li key={item.label}>
-                                <Link to={item.to}
-                                    className="text-[0.88rem] transition-colors duration-200 hover:text-[#FF6B81]"
-                                    style={{ color: "rgba(255,255,255,0.68)", textDecoration: "none" }}>
+                                <Link
+                                    to={item.to}
+                                    className="group inline-flex items-center gap-2 text-[0.88rem] text-[#C2B8AE] hover:text-white transition-colors duration-200"
+                                    style={{ textDecoration: "none" }}
+                                >
+                                    <span className="w-1 h-1 rounded-full bg-[#E60023] opacity-0 group-hover:opacity-100 transition-opacity" />
                                     {item.label}
                                 </Link>
                             </li>
@@ -2092,40 +2107,53 @@ const Footer = () => (
                     </ul>
                 </div>
 
-                {/* Connect */}
+                {/* Projects & Legal */}
                 <div>
-                    <h4 className="text-[0.75rem] font-bold uppercase tracking-widest mb-5"
-                        style={{ color: "rgba(255,255,255,0.45)" }}>
-                        Connect
+                    <h4 className="text-[0.72rem] font-bold uppercase tracking-[0.16em] mb-4 text-[#8C7E74]">
+                        Projects &amp; Legal
                     </h4>
                     <ul className="space-y-2.5 list-none p-0 m-0">
                         <li>
-                            <a href="https://scanyourtool.com" target="_blank" rel="noopener noreferrer"
-                                className="text-[0.88rem] hover:text-[#FF6B81] transition-colors duration-200"
-                                style={{ color: "rgba(255,255,255,0.68)", textDecoration: "none" }}>
-                                ScanYourTool (Free Tools) ↗
+                            <a
+                                href="https://scanyourtool.com"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="group inline-flex items-center gap-2 text-[0.88rem] text-[#C2B8AE] hover:text-white transition-colors duration-200"
+                                style={{ textDecoration: "none" }}
+                            >
+                                <span className="w-1 h-1 rounded-full bg-[#E60023] opacity-0 group-hover:opacity-100 transition-opacity" />
+                                ScanYourTool (74+ Tools) ↗
                             </a>
                         </li>
                         <li>
-                            <a href="https://github.com/Veeresh36" target="_blank" rel="noopener noreferrer"
-                                className="text-[0.88rem] hover:text-[#FF6B81] transition-colors duration-200"
-                                style={{ color: "rgba(255,255,255,0.68)", textDecoration: "none" }}>
-                                GitHub ↗
+                            <a
+                                href="mailto:veeresh.b.bashetti@gmail.com"
+                                className="group inline-flex items-center gap-2 text-[0.88rem] text-[#C2B8AE] hover:text-white transition-colors duration-200"
+                                style={{ textDecoration: "none" }}
+                            >
+                                <span className="w-1 h-1 rounded-full bg-[#E60023] opacity-0 group-hover:opacity-100 transition-opacity" />
+                                Email Veeresh
                             </a>
                         </li>
                         <li>
-                            <a href="mailto:veeresh.b.bashetti@gmail.com"
-                                className="text-[0.88rem] hover:text-[#FF6B81] transition-colors duration-200"
-                                style={{ color: "rgba(255,255,255,0.68)", textDecoration: "none" }}>
-                                Email Me
-                            </a>
+                            <Link
+                                to="/privacy-policy"
+                                className="group inline-flex items-center gap-2 text-[0.88rem] text-[#C2B8AE] hover:text-white transition-colors duration-200"
+                                style={{ textDecoration: "none" }}
+                            >
+                                <span className="w-1 h-1 rounded-full bg-[#E60023] opacity-0 group-hover:opacity-100 transition-opacity" />
+                                Privacy Policy
+                            </Link>
                         </li>
                         <li>
-                            <a href="/rss.xml"
-                                className="text-[0.88rem] hover:text-[#FF6B81] transition-colors duration-200"
-                                style={{ color: "rgba(255,255,255,0.68)", textDecoration: "none" }}>
-                                RSS Feed
-                            </a>
+                            <Link
+                                to="/terms"
+                                className="group inline-flex items-center gap-2 text-[0.88rem] text-[#C2B8AE] hover:text-white transition-colors duration-200"
+                                style={{ textDecoration: "none" }}
+                            >
+                                <span className="w-1 h-1 rounded-full bg-[#E60023] opacity-0 group-hover:opacity-100 transition-opacity" />
+                                Terms of Use
+                            </Link>
                         </li>
                     </ul>
                 </div>
@@ -2133,30 +2161,19 @@ const Footer = () => (
             </div>
 
             {/* Bottom bar */}
-            <div className="flex flex-wrap items-center justify-between pt-7 gap-4 text-[0.78rem]"
-                style={{ borderTop: "1px solid rgba(255,255,255,0.10)", color: "rgba(255,255,255,0.45)" }}>
-                <span>© {new Date().getFullYear()} Veeresh Bashetti. All rights reserved.</span>
-                <div className="flex items-center gap-6 flex-wrap">
-                    {[
-                        { label: "Privacy Policy", to: "/privacy-policy" },
-                        { label: "Terms", to: "/terms" },
-                        { label: "Sitemap", to: "/sitemap" },
-                    ].map(item => (
-                        <Link key={item.label} to={item.to}
-                            className="hover:text-white transition-colors duration-200"
-                            style={{ color: "rgba(255,255,255,0.45)", textDecoration: "none" }}>
-                            {item.label}
-                        </Link>
-                    ))}
-                    <button
-                        type="button"
-                        onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-                        className="inline-flex items-center gap-1 text-xs font-semibold text-[#FAF8F4]/70 hover:text-[#FF6B81] transition-colors duration-200"
-                        aria-label="Back to top"
-                    >
-                        Back to top ↑
-                    </button>
-                </div>
+            <div
+                className="flex flex-wrap items-center justify-between pt-7 gap-4 text-[0.78rem]"
+                style={{ borderTop: "1px solid rgba(255,255,255,0.10)", color: "#8C7E74" }}
+            >
+                <span>© {new Date().getFullYear()} Veeresh Bashetti · Built with React &amp; Vite SSG</span>
+                <button
+                    type="button"
+                    onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+                    className="inline-flex items-center gap-1.5 rounded-full bg-white/[0.05] border border-white/10 px-4 py-1.5 text-xs font-semibold text-[#FAF8F4] hover:border-[#FF4D5E]/60 hover:text-[#FF6B78] transition-all duration-200 cursor-pointer"
+                    aria-label="Back to top"
+                >
+                    Back to top ↑
+                </button>
             </div>
 
         </div>
