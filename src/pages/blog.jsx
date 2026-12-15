@@ -1523,9 +1523,9 @@ const TopicCard = ({ topic, index }) => {
 };
 
 const TopicsSection = ({ posts }) => {
-    const [headerRef] = useScrollReveal();
+    const [headerRef, headerVisible] = useScrollReveal();
     const trackRef = useRef(null);
-    const [progress, setProgress] = useState(8);
+    const [progress, setProgress] = useState(12);
 
     const topics = useMemo(() => {
         const countMap = {};
@@ -1563,8 +1563,8 @@ const TopicsSection = ({ posts }) => {
         if (!track) return;
         const updateProgress = () => {
             const max = track.scrollWidth - track.clientWidth;
-            const pct = max > 0 ? (track.scrollLeft / max) * 100 : 0;
-            setProgress(Math.max(8, pct));
+            const pct = max > 0 ? (track.scrollLeft / max) * 100 : 100;
+            setProgress(Math.max(12, pct));
         };
         track.addEventListener("scroll", updateProgress, { passive: true });
         updateProgress();
@@ -1573,49 +1573,62 @@ const TopicsSection = ({ posts }) => {
 
     if (topics.length === 0) return null;
 
+    const CARD_THEMES = [
+        { bg: "linear-gradient(145deg, #1A1612 0%, #2E241E 100%)", glow: "rgba(230,0,35,0.28)" },
+        { bg: "linear-gradient(145deg, #162436 0%, #283B52 100%)", glow: "rgba(56,189,248,0.25)" },
+        { bg: "linear-gradient(145deg, #3D3116 0%, #6B5B2E 100%)", glow: "rgba(245,158,11,0.28)" },
+        { bg: "linear-gradient(145deg, #472419 0%, #7A4632 100%)", glow: "rgba(251,113,133,0.26)" },
+        { bg: "linear-gradient(145deg, #1A3030 0%, #2F4A4A 100%)", glow: "rgba(52,211,153,0.25)" },
+        { bg: "linear-gradient(145deg, #3B1821 0%, #5C2A35 100%)", glow: "rgba(230,0,35,0.3)" },
+    ];
+
     return (
         <section id="topics" aria-labelledby="topics-heading" className="py-24 px-6">
             <div className="max-w-[1320px] mx-auto">
 
                 {/* Header */}
-                <div ref={headerRef} className="mb-7 flex items-end justify-between gap-4">
+                <div
+                    ref={headerRef}
+                    className={`mb-9 flex items-end justify-between gap-4 flex-wrap ${headerVisible ? "reveal-visible" : "reveal-hidden"}`}
+                >
                     <div>
-                        <p
-                            className="text-[11px] uppercase tracking-[0.14em] text-[#A6791E] mb-2"
-                            style={{ fontFamily: "'IBM Plex Mono', monospace" }}
-                        >
-                            Explore
-                        </p>
+                        <div className="inline-flex items-center gap-2 rounded-full bg-[#FFF0F0] border border-[#FFD6DC] px-3 py-1 mb-3">
+                            <span className="h-1.5 w-1.5 rounded-full bg-[#E60023] animate-pulseDot" />
+                            <span className="text-[11px] font-bold tracking-[0.14em] uppercase text-[#E60023]">
+                                Explore Topics
+                            </span>
+                        </div>
                         <h2
                             id="topics-heading"
-                            className="text-[1.9rem] sm:text-[2.2rem] font-medium text-[#1A1612]"
-                            style={{ fontFamily: "'Fraunces', serif" }}
+                            className="font-display text-[clamp(2rem,3.6vw,2.75rem)] leading-tight text-[#1A1612]"
                         >
-                            Browse by topic
+                            Browse by <em className="text-[#8C7E74]">topic</em>
                         </h2>
                     </div>
 
-                    <div className="hidden sm:flex gap-2">
-                        <button
-                            type="button"
-                            onClick={() => trackRef.current?.scrollBy({ left: -256, behavior: "smooth" })}
-                            aria-label="Scroll left"
-                            className="flex-shrink-0 w-9 h-9 rounded-full border border-[#1A1612] text-[#1A1612] flex items-center justify-center hover:bg-[#1A1612] hover:text-[#FAF8F4] transition-colors duration-200"
-                        >
-                            <svg width={16} height={16} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                                <path d="M15 6l-6 6 6 6" />
-                            </svg>
-                        </button>
-                        <button
-                            type="button"
-                            onClick={() => trackRef.current?.scrollBy({ left: 256, behavior: "smooth" })}
-                            aria-label="Scroll right"
-                            className="flex-shrink-0 w-9 h-9 rounded-full border border-[#1A1612] text-[#1A1612] flex items-center justify-center hover:bg-[#1A1612] hover:text-[#FAF8F4] transition-colors duration-200"
-                        >
-                            <svg width={16} height={16} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                                <path d="M9 6l6 6-6 6" />
-                            </svg>
-                        </button>
+                    <div className="flex items-center gap-2.5">
+                        <div className="hidden sm:flex gap-2">
+                            <button
+                                type="button"
+                                onClick={() => trackRef.current?.scrollBy({ left: -270, behavior: "smooth" })}
+                                aria-label="Scroll left"
+                                className="flex-shrink-0 w-10 h-10 rounded-full border border-[#E8E0D5] bg-white text-[#1A1612] flex items-center justify-center hover:bg-[#1A1612] hover:text-[#FAF8F4] hover:border-[#1A1612] transition-all duration-200 shadow-xs"
+                            >
+                                <svg width={16} height={16} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                                    <path d="M15 6l-6 6 6 6" />
+                                </svg>
+                            </button>
+                            <button
+                                type="button"
+                                onClick={() => trackRef.current?.scrollBy({ left: 270, behavior: "smooth" })}
+                                aria-label="Scroll right"
+                                className="flex-shrink-0 w-10 h-10 rounded-full border border-[#E8E0D5] bg-white text-[#1A1612] flex items-center justify-center hover:bg-[#1A1612] hover:text-[#FAF8F4] hover:border-[#1A1612] transition-all duration-200 shadow-xs"
+                            >
+                                <svg width={16} height={16} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                                    <path d="M9 6l6 6-6 6" />
+                                </svg>
+                            </button>
+                        </div>
                     </div>
                 </div>
 
@@ -1624,61 +1637,84 @@ const TopicsSection = ({ posts }) => {
                     ref={trackRef}
                     tabIndex={0}
                     aria-label="Topic categories, scroll horizontally"
-                    className="flex gap-4 overflow-x-auto pb-1 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
+                    className="flex gap-4 overflow-x-auto py-2 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
                     style={{ scrollSnapType: "x mandatory" }}
                 >
-                    {topics.map((t, i) => (
-                        <Link
-                            key={t.name}
-                            to={`/category/${t.name.toLowerCase().replace(/\s+/g, "-")}`}
-                            aria-label={`Browse ${t.name} posts`}
-                            className="flex-shrink-0 w-[220px] h-[300px] rounded-2xl p-5 flex flex-col justify-between"
-                            style={{
-                                background: ["#1A1612", "#283B52", "#6B5B2E", "#7A4632", "#2F4A4A", "#5C2A35"][i % 6],
-                                scrollSnapAlign: "start",
-                                textDecoration: "none",
-                            }}
-                        >
-                            <span
-                                className="w-[34px] h-[34px] rounded-full border flex items-center justify-center text-[#FAF8F4]"
-                                style={{ borderColor: " rgba(250,248,244,0.6)" }}
+                    {topics.map((t, i) => {
+                        const theme = CARD_THEMES[i % CARD_THEMES.length];
+                        return (
+                            <Link
+                                key={t.name}
+                                to={`/category/${t.name.toLowerCase().replace(/\s+/g, "-")}`}
+                                aria-label={`Browse ${t.name} posts`}
+                                className="group relative flex-shrink-0 w-[236px] h-[290px] rounded-3xl p-6 flex flex-col justify-between overflow-hidden transition-all duration-300 hover:-translate-y-1.5 shadow-md hover:shadow-xl"
+                                style={{
+                                    background: theme.bg,
+                                    scrollSnapAlign: "start",
+                                    textDecoration: "none",
+                                }}
                             >
-                                <svg width={15} height={15} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                                    <path d="M7 17L17 7M7 7h10v10" />
-                                </svg>
-                            </span>
-                            <div>
-                                <p
-                                    className="text-[25px] leading-tight text-[#FAF8F4]"
-                                    style={{ fontFamily: "'Fraunces', serif", letterSpacing: "-0.01em" }}
-                                >
-                                    {t.name}
-                                </p>
-                                <p
-                                    className="text-xs mt-2"
-                                    style={{ fontFamily: "'IBM Plex Mono', monospace", color: "rgba(250,248,244,0.65)" }}
-                                >
-                                    {t.count} {t.count === 1 ? "entry" : "entries"}
-                                </p>
-                            </div>
-                        </Link>
-                    ))}
+                                {/* Subtle radial hover glow */}
+                                <span
+                                    aria-hidden="true"
+                                    className="pointer-events-none absolute -top-12 -right-12 w-36 h-36 rounded-full opacity-50 group-hover:opacity-100 group-hover:scale-125 transition-all duration-500"
+                                    style={{ background: `radial-gradient(circle, ${theme.glow} 0%, transparent 70%)` }}
+                                />
+
+                                <div className="relative flex items-center justify-between">
+                                    <span className="w-11 h-11 rounded-2xl bg-white/10 backdrop-blur-sm border border-white/15 flex items-center justify-center text-2xl transition-transform duration-300 group-hover:scale-110 group-hover:rotate-3">
+                                        {t.icon}
+                                    </span>
+                                    <span
+                                        className="w-9 h-9 rounded-full border flex items-center justify-center text-[#FAF8F4] transition-all duration-300 group-hover:bg-white group-hover:text-[#1A1612]"
+                                        style={{ borderColor: "rgba(250,248,244,0.35)" }}
+                                    >
+                                        <svg
+                                            width={15}
+                                            height={15}
+                                            viewBox="0 0 24 24"
+                                            fill="none"
+                                            stroke="currentColor"
+                                            strokeWidth="2.2"
+                                            className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                                        >
+                                            <path d="M7 17L17 7M7 7h10v10" />
+                                        </svg>
+                                    </span>
+                                </div>
+
+                                <div className="relative">
+                                    <p className="font-display text-[1.55rem] leading-tight text-[#FAF8F4] tracking-tight">
+                                        {t.name}
+                                    </p>
+                                    <div className="mt-2.5 inline-flex items-center gap-2 text-xs font-medium text-[#FAF8F4]/75">
+                                        <span className="px-2.5 py-0.5 rounded-full bg-white/10 border border-white/10">
+                                            {t.count} {t.count === 1 ? "guide" : "guides"}
+                                        </span>
+                                    </div>
+                                </div>
+                            </Link>
+                        );
+                    })}
                 </div>
 
                 {/* Progress + footer link */}
                 <div className="mt-6 flex items-center gap-6">
-                    <div className="flex-1 h-[2px] rounded-full bg-[#E8E0D5]">
+                    <div className="flex-1 h-[3px] rounded-full bg-[#E8E0D5] overflow-hidden">
                         <div
-                            className="h-full rounded-full bg-[#A6791E] transition-[width] duration-150 ease-linear"
-                            style={{ width: `${progress}%` }}
+                            className="h-full rounded-full transition-[width] duration-200 ease-out"
+                            style={{
+                                width: `${progress}%`,
+                                background: "linear-gradient(90deg, #E60023, #FF6B81)",
+                            }}
                         />
                     </div>
                     <Link
                         to="/categories"
-                        className="flex-shrink-0 whitespace-nowrap text-xs text-[#8C7E74] hover:text-[#1A1612] transition-colors duration-200"
-                        style={{ fontFamily: "'IBM Plex Mono', monospace", textDecoration: "none" }}
+                        className="flex-shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 text-xs font-semibold text-[#1A1612] hover:text-[#E60023] transition-colors duration-200"
+                        style={{ textDecoration: "none" }}
                     >
-                        browse all categories
+                        Browse all categories <span aria-hidden="true">→</span>
                     </Link>
                 </div>
 
@@ -1816,38 +1852,45 @@ const AboutSection = () => {
                     </div>
 
                     {/* ─── RIGHT ─── */}
-                    <div ref={rightRef} className={`relative ${rightVisible ? "reveal-visible stagger-2" : "reveal-hidden"}`}>
+                    <div ref={rightRef} className={`group relative ${rightVisible ? "reveal-visible stagger-2" : "reveal-hidden"}`}>
+                        <div
+                            aria-hidden="true"
+                            className="animate-heroGlow pointer-events-none absolute -top-8 -right-8 w-56 h-56 rounded-full"
+                            style={{ background: "radial-gradient(circle, rgba(230,0,35,0.16) 0%, transparent 70%)" }}
+                        />
 
                         {/* Main Image */}
                         <div
-                            className="overflow-hidden rounded-[28px] border border-[#E8DED2]"
-                            style={{ boxShadow: "0 24px 80px rgba(26,22,18,0.10)", background: "linear-gradient(160deg,#F7EBDD 0%,#EAD7C3 100%)" }}
+                            className="relative overflow-hidden rounded-[28px] border border-[#E8DED2] p-[3px]"
+                            style={{ boxShadow: "0 24px 80px rgba(26,22,18,0.12)", background: "linear-gradient(135deg, #E8DED2 0%, #E60023/30 50%, #E8DED2 100%)" }}
                         >
-                            <img
-                                src="/images/veeresh-about-pro-2.webp"
-                                alt="Veeresh Bashetti, web developer and author of this blog"
-                                className="w-full"
-                                width="900"
-                                height="1200"
-                                style={{ height: "560px", objectFit: "cover", objectPosition: "center 22%" }}
-                                loading="lazy"
-                                decoding="async"
-                                fetchPriority="low"
-                            />
+                            <div className="overflow-hidden rounded-[25px]" style={{ background: "linear-gradient(160deg,#F7EBDD 0%,#EAD7C3 100%)" }}>
+                                <img
+                                    src="/images/veeresh-about-pro-2.webp"
+                                    alt="Veeresh Bashetti, web developer and author of this blog"
+                                    className="w-full transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                                    width="900"
+                                    height="1200"
+                                    style={{ height: "540px", objectFit: "cover", objectPosition: "center 22%" }}
+                                    loading="lazy"
+                                    decoding="async"
+                                    fetchPriority="low"
+                                />
+                            </div>
                         </div>
 
                         {/* Floating Cards */}
                         <div
-                            className="absolute -left-5 top-8 bg-white rounded-2xl px-5 py-3.5 animate-floatA"
-                            style={{ boxShadow: "0 8px 32px rgba(26,22,18,0.12)", border: "1px solid #E8E0D5" }}
+                            className="absolute -left-5 top-8 bg-white/95 backdrop-blur-md rounded-2xl px-5 py-3.5 animate-floatA"
+                            style={{ boxShadow: "0 12px 36px rgba(26,22,18,0.12)", border: "1px solid #E8E0D5" }}
                         >
                             <p className="font-display text-2xl text-[#1A1612]">Free</p>
                             <p className="text-[0.68rem] font-bold text-[#8C7E74] uppercase tracking-wider mt-0.5">Always free to read</p>
                         </div>
 
                         <div
-                            className="absolute -right-4 bottom-32 bg-white rounded-2xl px-5 py-3.5 animate-floatB"
-                            style={{ boxShadow: "0 8px 32px rgba(26,22,18,0.12)", border: "1px solid #E8E0D5" }}
+                            className="absolute -right-4 bottom-36 bg-white/95 backdrop-blur-md rounded-2xl px-5 py-3.5 animate-floatB"
+                            style={{ boxShadow: "0 12px 36px rgba(26,22,18,0.12)", border: "1px solid #E8E0D5" }}
                         >
                             <p className="font-display text-2xl text-[#1A1612]">Real</p>
                             <p className="text-[0.68rem] font-bold text-[#8C7E74] uppercase tracking-wider mt-0.5">No filters, no fake</p>
@@ -1855,16 +1898,22 @@ const AboutSection = () => {
 
                         {/* Profile Card */}
                         <div
-                            className="mt-4 rounded-2xl p-5"
-                            style={{ background: "#1A1612", border: "1px solid rgba(255,255,255,0.08)" }}
+                            className="mt-4 rounded-2xl p-5 transition-transform duration-300 hover:-translate-y-0.5"
+                            style={{ background: "#141211", border: "1px solid rgba(255,255,255,0.1)" }}
                         >
                             <div className="flex items-center gap-4 mb-3">
-                                <div className="w-11 h-11 rounded-xl bg-[#E60023] flex items-center justify-center font-display text-lg text-white flex-shrink-0">
-                                    V
-                                </div>
+                                <img
+                                    src="/images/veeresh-about-blink.gif"
+                                    alt="Veeresh Bashetti"
+                                    width="44"
+                                    height="44"
+                                    loading="lazy"
+                                    className="w-11 h-11 rounded-xl object-cover flex-shrink-0 border border-white/15"
+                                    style={{ objectPosition: "center 18%" }}
+                                />
                                 <div>
                                     <p className="text-[0.92rem] font-semibold text-[#FAF8F4]">Veeresh Bashetti</p>
-                                    <p className="text-[0.72rem]" style={{ color: "rgba(255,255,255,0.50)" }}>Developer · Writer · Overthinker 🫠</p>
+                                    <p className="text-[0.72rem]" style={{ color: "rgba(255,255,255,0.55)" }}>Python Full-Stack Developer · Hubballi, India</p>
                                 </div>
                             </div>
                             <p className="text-[0.85rem] leading-relaxed" style={{ color: "rgba(255,255,255,0.65)" }}>
@@ -1954,30 +2003,42 @@ const LatestPosts = ({ posts }) => {
 //  FOOTER
 // ════════════════════════════════════════════════════════════
 const Footer = () => (
-    <footer role="contentinfo" className="bg-[#1A1612] text-[#FAF8F4] pt-20 pb-10 px-6">
-        <div className="max-w-[1320px] mx-auto">
+    <footer role="contentinfo" className="relative bg-[#141211] text-[#FAF8F4] pt-20 pb-10 px-6 overflow-hidden">
+        <div
+            aria-hidden="true"
+            className="absolute top-0 left-0 right-0 h-[2px]"
+            style={{ background: "linear-gradient(90deg, transparent, #E60023, transparent)" }}
+        />
+        <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -bottom-32 right-0 w-96 h-96 rounded-full"
+            style={{ background: "radial-gradient(circle, rgba(230,0,35,0.08) 0%, transparent 70%)" }}
+        />
+
+        <div className="relative max-w-[1320px] mx-auto">
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr] gap-12 mb-16">
 
                 {/* Brand */}
                 <div>
                     <Link to="/" style={{ textDecoration: "none" }}>
-                        <p className="font-display text-[1.5rem] text-[#FAF8F4]">
+                        <p className="font-display text-[1.65rem] text-[#FAF8F4] tracking-tight">
                             Veeresh<span className="text-[#E60023]">.</span>
                         </p>
                     </Link>
-                    <p className="mt-4 text-[0.88rem] leading-[1.75] max-w-[280px]"
-                        style={{ color: "rgba(255,255,255,0.5)" }}>
-                        Practical Python, Django, React and SQL guides for beginner developers.
+                    <p className="mt-4 text-[0.88rem] leading-[1.75] max-w-[290px]"
+                        style={{ color: "rgba(255,255,255,0.58)" }}>
+                        Practical Python, Django, React, SQL, and AI guides for beginner developers—written with tested code in India.
                     </p>
                     <div className="mt-6 flex flex-wrap gap-2.5">
                         <Link to="/newsletter"
-                            className="inline-flex items-center gap-2 bg-[#E60023] text-white font-bold text-xs px-5 py-2.5 rounded-full transition-all duration-300 hover:-translate-y-0.5 hover:opacity-90"
-                            style={{ textDecoration: "none" }}>
+                            className="inline-flex items-center gap-2 text-white font-bold text-xs px-5 py-2.5 rounded-full transition-all duration-300 hover:-translate-y-0.5 shadow-md"
+                            style={{ background: "linear-gradient(135deg, #FF3B4E, #E60023)", textDecoration: "none" }}>
                             Join Newsletter
                         </Link>
                         <a href="https://github.com/Veeresh36" target="_blank" rel="noopener noreferrer"
-                            className="btn-shimmer inline-flex items-center gap-2 text-white font-bold text-xs px-5 py-2.5 rounded-full transition-all duration-300 hover:-translate-y-0.5">
-                            Follow on GitHub
+                            className="inline-flex items-center gap-2 bg-white/[0.06] border border-white/15 text-[#FAF8F4] font-bold text-xs px-5 py-2.5 rounded-full transition-all duration-300 hover:bg-white hover:text-[#141211] hover:-translate-y-0.5"
+                            style={{ textDecoration: "none" }}>
+                            Follow on GitHub ↗
                         </a>
                     </div>
                 </div>
@@ -1985,20 +2046,20 @@ const Footer = () => (
                 {/* Topics */}
                 <div>
                     <h4 className="text-[0.75rem] font-bold uppercase tracking-widest mb-5"
-                        style={{ color: "rgba(255,255,255,0.4)" }}>
+                        style={{ color: "rgba(255,255,255,0.45)" }}>
                         Topics
                     </h4>
                     <ul className="space-y-2.5 list-none p-0 m-0">
                         {[
-                            { label: "Career", to: "/category/career" },
-                            { label: "Life Lessons", to: "/category/life-lessons" },
-                            // { label: "Pinterest Picks", to: "/category/pinterest-picks" },
-                            { label: "Finance", to: "/category/finance" },
+                            { label: "Tech Guides", to: "/category/tech" },
+                            { label: "Career Advice", to: "/category/career" },
+                            { label: "All Categories", to: "/categories" },
+                            { label: "HTML Sitemap", to: "/sitemap" },
                         ].map(item => (
                             <li key={item.label}>
                                 <Link to={item.to}
-                                    className="text-[0.88rem] transition-colors duration-300 hover:text-[#FF6B81]"
-                                    style={{ color: "rgba(255,255,255,0.65)", textDecoration: "none" }}>
+                                    className="text-[0.88rem] transition-colors duration-200 hover:text-[#FF6B81]"
+                                    style={{ color: "rgba(255,255,255,0.68)", textDecoration: "none" }}>
                                     {item.label}
                                 </Link>
                             </li>
@@ -2009,21 +2070,21 @@ const Footer = () => (
                 {/* Explore */}
                 <div>
                     <h4 className="text-[0.75rem] font-bold uppercase tracking-widest mb-5"
-                        style={{ color: "rgba(255,255,255,0.4)" }}>
+                        style={{ color: "rgba(255,255,255,0.45)" }}>
                         Explore
                     </h4>
                     <ul className="space-y-2.5 list-none p-0 m-0">
                         {[
                             { label: "All Posts", to: "/blog" },
-                            { label: "Categories", to: "/categories" },
                             { label: "Newsletter", to: "/newsletter" },
-                            { label: "Saved Pins", to: "/saved" },
+                            { label: "Saved Posts", to: "/saved" },
                             { label: "About Me", to: "/about" },
+                            { label: "Contact", to: "/contact" },
                         ].map(item => (
                             <li key={item.label}>
                                 <Link to={item.to}
-                                    className="text-[0.88rem] transition-colors duration-300 hover:text-[#FF6B81]"
-                                    style={{ color: "rgba(255,255,255,0.65)", textDecoration: "none" }}>
+                                    className="text-[0.88rem] transition-colors duration-200 hover:text-[#FF6B81]"
+                                    style={{ color: "rgba(255,255,255,0.68)", textDecoration: "none" }}>
                                     {item.label}
                                 </Link>
                             </li>
@@ -2034,44 +2095,37 @@ const Footer = () => (
                 {/* Connect */}
                 <div>
                     <h4 className="text-[0.75rem] font-bold uppercase tracking-widest mb-5"
-                        style={{ color: "rgba(255,255,255,0.4)" }}>
+                        style={{ color: "rgba(255,255,255,0.45)" }}>
                         Connect
                     </h4>
                     <ul className="space-y-2.5 list-none p-0 m-0">
                         <li>
                             <a href="https://scanyourtool.com" target="_blank" rel="noopener noreferrer"
-                                className="text-[0.88rem] hover:text-[#FF6B81] transition-colors duration-300"
-                                style={{ color: "rgba(255,255,255,0.65)", textDecoration: "none" }}>
+                                className="text-[0.88rem] hover:text-[#FF6B81] transition-colors duration-200"
+                                style={{ color: "rgba(255,255,255,0.68)", textDecoration: "none" }}>
                                 ScanYourTool (Free Tools) ↗
                             </a>
                         </li>
                         <li>
                             <a href="https://github.com/Veeresh36" target="_blank" rel="noopener noreferrer"
-                                className="text-[0.88rem] hover:text-[#FF6B81] transition-colors duration-300"
-                                style={{ color: "rgba(255,255,255,0.65)", textDecoration: "none" }}>
+                                className="text-[0.88rem] hover:text-[#FF6B81] transition-colors duration-200"
+                                style={{ color: "rgba(255,255,255,0.68)", textDecoration: "none" }}>
                                 GitHub ↗
                             </a>
                         </li>
                         <li>
                             <a href="mailto:veeresh.b.bashetti@gmail.com"
-                                className="text-[0.88rem] hover:text-[#FF6B81] transition-colors duration-300"
-                                style={{ color: "rgba(255,255,255,0.65)", textDecoration: "none" }}>
+                                className="text-[0.88rem] hover:text-[#FF6B81] transition-colors duration-200"
+                                style={{ color: "rgba(255,255,255,0.68)", textDecoration: "none" }}>
                                 Email Me
                             </a>
                         </li>
                         <li>
-                            <Link to="/about"
-                                className="text-[0.88rem] hover:text-[#FF6B81] transition-colors duration-300"
-                                style={{ color: "rgba(255,255,255,0.65)", textDecoration: "none" }}>
-                                About
-                            </Link>
-                        </li>
-                        <li>
-                            <Link to="/privacy-policy"
-                                className="text-[0.88rem] hover:text-[#FF6B81] transition-colors duration-300"
-                                style={{ color: "rgba(255,255,255,0.65)", textDecoration: "none" }}>
-                                Privacy Policy
-                            </Link>
+                            <a href="/rss.xml"
+                                className="text-[0.88rem] hover:text-[#FF6B81] transition-colors duration-200"
+                                style={{ color: "rgba(255,255,255,0.68)", textDecoration: "none" }}>
+                                RSS Feed
+                            </a>
                         </li>
                     </ul>
                 </div>
@@ -2080,20 +2134,28 @@ const Footer = () => (
 
             {/* Bottom bar */}
             <div className="flex flex-wrap items-center justify-between pt-7 gap-4 text-[0.78rem]"
-                style={{ borderTop: "1px solid rgba(255,255,255,0.10)", color: "rgba(255,255,255,0.35)" }}>
+                style={{ borderTop: "1px solid rgba(255,255,255,0.10)", color: "rgba(255,255,255,0.45)" }}>
                 <span>© {new Date().getFullYear()} Veeresh Bashetti. All rights reserved.</span>
-                <div className="flex gap-6">
+                <div className="flex items-center gap-6 flex-wrap">
                     {[
                         { label: "Privacy Policy", to: "/privacy-policy" },
                         { label: "Terms", to: "/terms" },
                         { label: "Sitemap", to: "/sitemap" },
                     ].map(item => (
                         <Link key={item.label} to={item.to}
-                            className="hover:opacity-70 transition-opacity duration-300"
-                            style={{ color: "rgba(255,255,255,0.35)", textDecoration: "none" }}>
+                            className="hover:text-white transition-colors duration-200"
+                            style={{ color: "rgba(255,255,255,0.45)", textDecoration: "none" }}>
                             {item.label}
                         </Link>
                     ))}
+                    <button
+                        type="button"
+                        onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+                        className="inline-flex items-center gap-1 text-xs font-semibold text-[#FAF8F4]/70 hover:text-[#FF6B81] transition-colors duration-200"
+                        aria-label="Back to top"
+                    >
+                        Back to top ↑
+                    </button>
                 </div>
             </div>
 

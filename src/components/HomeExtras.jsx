@@ -279,14 +279,40 @@ export const StayUpdated = () => {
     return (
         <section id="newsletter" aria-labelledby="follow-heading" className="py-20 px-6">
             <HomeExtrasStyles />
-            <div className="relative max-w-[1100px] mx-auto rounded-3xl p-10 md:p-14 text-center text-white overflow-hidden" style={{ background: "linear-gradient(135deg,#2A0A4A,#C2410C)" }}>
-                <div className="pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full bg-[#FFB020]/25 blur-3xl" />
-                <div className="pointer-events-none absolute -bottom-24 -left-16 h-64 w-64 rounded-full bg-[#8B5CF6]/30 blur-3xl" />
-                <p className="relative text-xs font-bold tracking-[0.16em] uppercase text-[#FFB020] mb-3">Newsletter</p>
-                <h2 id="follow-heading" className="relative font-display text-[clamp(1.75rem,3.2vw,2.5rem)] mb-3">Get every new guide in your inbox</h2>
-                <p className="relative text-white/80 max-w-xl mx-auto mb-8">
-                    A new AI and web development guide is published daily at 12:00 PM IST. Enter your email (Gmail, Outlook, anything) and each new post lands in your inbox. No spam, unsubscribe anytime.
+            <div
+                className="relative max-w-[1100px] mx-auto rounded-3xl p-8 sm:p-12 md:p-14 text-center text-white overflow-hidden border border-[#2A2522] shadow-2xl"
+                style={{
+                    backgroundColor: "#141211",
+                    backgroundImage:
+                        "radial-gradient(circle at 85% 15%, rgba(230,0,35,0.22), transparent 45%), radial-gradient(circle at 12% 88%, rgba(245,158,11,0.12), transparent 42%), linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px)",
+                    backgroundSize: "100% 100%, 100% 100%, 24px 24px, 24px 24px",
+                }}
+            >
+                <div className="relative inline-flex items-center gap-2 rounded-full bg-[#E60023]/15 border border-[#E60023]/30 px-3.5 py-1 mb-4">
+                    <span className="h-2 w-2 rounded-full bg-[#FF3B4E] animate-pulse" />
+                    <span className="text-[11px] font-bold tracking-[0.16em] uppercase text-[#FF6B78]">
+                        Daily Newsletter · 12:00 PM IST
+                    </span>
+                </div>
+
+                <h2 id="follow-heading" className="relative font-display text-[clamp(1.85rem,3.4vw,2.65rem)] leading-tight text-[#FAF8F4] mb-3">
+                    Get every new guide in your <span className="text-[#FF4D5E]">inbox</span>
+                </h2>
+                <p className="relative text-[#C2B8AE] max-w-xl mx-auto mb-6 leading-relaxed">
+                    A new AI and web development guide is published daily at 12:00 PM IST. Enter your email and each new post lands in your inbox—zero spam, unsubscribe anytime.
                 </p>
+
+                <div className="relative flex flex-wrap items-center justify-center gap-2.5 mb-8 text-xs font-medium text-[#E7DFD7]">
+                    {["Tested code examples", "Zero spam", "1-click unsubscribe"].map((perk) => (
+                        <span
+                            key={perk}
+                            className="inline-flex items-center gap-1.5 rounded-full bg-white/[0.04] border border-white/10 px-3.5 py-1.5"
+                        >
+                            <span className="text-emerald-400">✓</span> {perk}
+                        </span>
+                    ))}
+                </div>
+
                 <form
                     action={BUTTONDOWN_SUBSCRIBE_ACTION}
                     method="post"
@@ -308,23 +334,27 @@ export const StayUpdated = () => {
                                 if (error) setError("");
                             }}
                             placeholder="you@gmail.com"
-                            className="flex-1 rounded-full bg-white/95 text-[#1A1612] placeholder-[#8C7E74] px-6 py-3.5 outline-none focus:ring-4 focus:ring-[#FFB020]/50"
+                            className="flex-1 rounded-full bg-white/95 text-[#1A1612] placeholder-[#8C7E74] px-6 py-3.5 outline-none focus:ring-4 focus:ring-[#E60023]/40"
                         />
                         <button
                             type="submit"
                             disabled={submitting}
-                            className="rounded-full bg-[#1A1612] text-white font-semibold px-7 py-3.5 hover:bg-black hover:-translate-y-0.5 transition-all disabled:opacity-60 cursor-pointer"
+                            className="rounded-full text-white font-semibold px-7 py-3.5 hover:-translate-y-0.5 transition-all disabled:opacity-60 cursor-pointer shadow-lg"
+                            style={{
+                                background: "linear-gradient(135deg, #FF3B4E, #E60023)",
+                                boxShadow: "0 10px 26px -8px rgba(230, 0, 35, 0.55)",
+                            }}
                         >
-                            {submitting ? "Subscribing..." : "Subscribe"}
+                            {submitting ? "Subscribing..." : "Subscribe →"}
                         </button>
                     </div>
                     {error && (
-                        <p role="alert" className="mt-3 text-sm font-medium text-[#FFD0D8]">
+                        <p role="alert" className="mt-3 text-sm font-medium text-[#FF8A98]">
                             {error}
                         </p>
                     )}
-                    <div className="mt-4 flex flex-wrap items-center justify-center gap-3 text-xs text-white/75">
-                        <span>Double opt-in · <Link to="/privacy-policy" className="underline text-white hover:text-[#FFB020]">Privacy Policy</Link></span>
+                    <div className="mt-5 flex flex-wrap items-center justify-center gap-3 text-xs text-[#9C9086]">
+                        <span>Double opt-in · <Link to="/privacy-policy" className="underline text-[#FAF8F4] hover:text-[#FF6B78]">Privacy Policy</Link></span>
                         <span aria-hidden="true">·</span>
                         <a
                             href={BUTTONDOWN_ARCHIVE_URL}
