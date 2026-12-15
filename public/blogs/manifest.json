@@ -1,6 +1,34 @@
 {
   "posts": [
     {
+      "slug": "ai-coding-agents-2026-developer-workflow",
+      "title": "AI Coding Agents in 2026: Real Developer Workflow (Cursor, Claude Code, Antigravity)",
+      "description": "How developers actually use AI coding agents in 2026: Cursor for inline edits, Claude Code for terminal refactors, and Google Antigravity 2.0 for parallel tasks and browser verification.",
+      "excerpt": "Autocomplete was 2024. In 2026, AI coding agents read whole repos, run tests, and verify UI in a browser. Here is the exact daily workflow using Cursor, Claude Code, and Google Antigravity.",
+      "author": "Veeresh Bashetti",
+      "date": "2026-12-15",
+      "lastModified": "2026-12-15",
+      "category": "tech",
+      "tag": "ai",
+      "emoji": "🤖",
+      "gradient": "from-[#1A0B0E] to-[#991B1B]",
+      "readingTime": "16 min read",
+      "meta": "16 min read · 15 December 2026 · Tested workflow & sources linked",
+      "featured": true,
+      "image": "https://www.veereshbashetti.com/images/ai-coding-agents-2026-developer-workflow.gif",
+      "imageAlt": "AI coding agents 2026 developer workflow thumbnail with workflow diagram",
+      "tags": [
+        "AI Coding Agents",
+        "Cursor",
+        "Claude Code",
+        "Google Antigravity",
+        "Developer Workflow",
+        "AI Tools",
+        "Web Development",
+        "2026"
+      ]
+    },
+    {
       "slug": "modern-css-features-that-replace-javascript-2026",
       "title": "Modern CSS in 2026: 8 Features That Replace JavaScript (With Examples)",
       "description": "Discover 8 modern CSS features in 2026 that replace JavaScript boilerplate: :has(), Container Queries, Popover API, CSS Anchor Positioning, @starting-style, interpolate-size, CSS Nesting, and View Transitions.",

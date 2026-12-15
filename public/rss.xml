@@ -5,8 +5,16 @@
   <link>https://www.veereshbashetti.com</link>
   <description>Practical Python, Django, React and SQL guides for beginner developers.</description>
   <language>en-in</language>
-  <lastBuildDate>Mon, 14 Dec 2026 00:00:00 GMT</lastBuildDate>
+  <lastBuildDate>Tue, 15 Dec 2026 00:00:00 GMT</lastBuildDate>
   <atom:link href="https://www.veereshbashetti.com/rss.xml" rel="self" type="application/rss+xml"/>
+
+  <item>
+    <title>AI Coding Agents in 2026: Real Developer Workflow (Cursor, Claude Code, Antigravity)</title>
+    <link>https://www.veereshbashetti.com/blog/ai-coding-agents-2026-developer-workflow</link>
+    <guid>https://www.veereshbashetti.com/blog/ai-coding-agents-2026-developer-workflow</guid>
+    <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+    <description>How developers actually use AI coding agents in 2026: Cursor for inline edits, Claude Code for terminal refactors, and Google Antigravity 2.0 for parallel tasks and browser verification.</description>
+  </item>
 
   <item>
     <title>Modern CSS in 2026: 8 Features That Replace JavaScript (With Examples)</title>
