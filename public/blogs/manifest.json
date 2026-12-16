@@ -1,6 +1,36 @@
 {
   "posts": [
     {
+      "slug": "edge-vs-serverless-vs-vps-hosting-2026",
+      "title": "Edge vs Serverless vs VPS in 2026: Where Should You Host Web Apps? (Real Costs & Latency)",
+      "description": "An informational 2026 guide comparing Edge (Cloudflare Workers), Serverless (Vercel & AWS Lambda), and VPS (Hetzner & DigitalOcean): real pricing, cold starts, database latency, egress traps, and when to choose each.",
+      "excerpt": "In 2026, developers have more hosting choices than ever—and more ways to get surprised by a bandwidth or compute bill. Here is an honest, numbers-backed breakdown of Edge vs Serverless vs VPS.",
+      "author": "Veeresh Bashetti",
+      "date": "2026-12-16",
+      "lastModified": "2026-12-16",
+      "category": "tech",
+      "tag": "devops",
+      "emoji": "☁️",
+      "gradient": "from-[#0D0714] to-[#241030]",
+      "readingTime": "15 min read",
+      "meta": "15 min read · 16 December 2026 · Checked against Cloudflare, Vercel, DigitalOcean & Hetzner 2026 pricing, sources linked",
+      "featured": true,
+      "image": "https://www.veereshbashetti.com/images/edge-vs-serverless-vs-vps-hosting-2026.webp",
+      "imageAlt": "Edge vs Serverless vs VPS in 2026: Real Costs, Cold Starts and Where to Host thumbnail",
+      "tags": [
+        "Edge Computing",
+        "Serverless",
+        "VPS",
+        "Cloudflare Workers",
+        "Vercel",
+        "Hetzner",
+        "DigitalOcean",
+        "Web Hosting",
+        "DevOps",
+        "2026"
+      ]
+    },
+    {
       "slug": "web-security-jwt-sessions-xss-csrf-passkeys-2026",
       "title": "Web Security for Developers in 2026: JWT vs Sessions, XSS, CSRF & Passkeys",
       "description": "A practical 2026 web security guide for developers: JWT vs server sessions, HttpOnly cookies vs localStorage, XSS, CSRF, Broken Access Control (OWASP A01), and Passkeys (WebAuthn) with working JavaScript and Django examples.",
