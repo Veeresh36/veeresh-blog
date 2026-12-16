@@ -1,6 +1,36 @@
 {
   "posts": [
     {
+      "slug": "web-security-jwt-sessions-xss-csrf-passkeys-2026",
+      "title": "Web Security for Developers in 2026: JWT vs Sessions, XSS, CSRF & Passkeys",
+      "description": "A practical 2026 web security guide for developers: JWT vs server sessions, HttpOnly cookies vs localStorage, XSS, CSRF, Broken Access Control (OWASP A01), and Passkeys (WebAuthn) with working JavaScript and Django examples.",
+      "excerpt": "Most web security tutorials throw acronyms at you and stop. This practical 2026 guide explains JWT vs sessions, why localStorage tokens get stolen via XSS, how CSRF works, OWASP Broken Access Control, and how Passkeys fit in—with real JavaScript and Python code.",
+      "author": "Veeresh Bashetti",
+      "date": "2026-12-16",
+      "lastModified": "2026-12-16",
+      "category": "tech",
+      "tag": "security",
+      "emoji": "🔐",
+      "gradient": "from-[#060B14] to-[#0B2533]",
+      "readingTime": "16 min read",
+      "meta": "16 min read · 16 December 2026 · Checked against OWASP Top 10:2025 & MDN WebAuthn, sources linked",
+      "featured": true,
+      "image": "https://www.veereshbashetti.com/images/web-security-jwt-sessions-xss-csrf-passkeys-2026.webp",
+      "imageAlt": "Web Security 2026 Guide: JWT vs Sessions, XSS, CSRF, and Passkeys thumbnail with security shield, JWT key, and fingerprint icons",
+      "tags": [
+        "Web Security",
+        "JWT",
+        "Sessions",
+        "XSS",
+        "CSRF",
+        "Passkeys",
+        "WebAuthn",
+        "OWASP",
+        "Backend",
+        "2026"
+      ]
+    },
+    {
       "slug": "ai-coding-agents-2026-developer-workflow",
       "title": "AI Coding Agents in 2026: Real Developer Workflow (Cursor, Claude Code, Antigravity)",
       "description": "How developers actually use AI coding agents in 2026: Cursor for inline edits, Claude Code for terminal refactors, and Google Antigravity 2.0 for parallel tasks and browser verification.",
