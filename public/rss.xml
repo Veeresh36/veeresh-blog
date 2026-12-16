@@ -9,14 +9,6 @@
   <atom:link href="https://www.veereshbashetti.com/rss.xml" rel="self" type="application/rss+xml"/>
 
   <item>
-    <title>RAG vs Fine-Tuning vs Long Context in 2026: When to Use Which (Costs &amp; Architecture)</title>
-    <link>https://www.veereshbashetti.com/blog/rag-vs-fine-tuning-vs-long-context-2026</link>
-    <guid>https://www.veereshbashetti.com/blog/rag-vs-fine-tuning-vs-long-context-2026</guid>
-    <pubDate>Wed, 16 Dec 2026 00:00:00 GMT</pubDate>
-    <description>A practical 2026 comparison of RAG, Fine-Tuning, and 1M-token Long Context Windows: how each works, real December 2026 API costs, prompt caching, multi-fact recall limits, and when to combine them.</description>
-  </item>
-
-  <item>
     <title>Web Security for Developers in 2026: JWT vs Sessions, XSS, CSRF &amp; Passkeys</title>
     <link>https://www.veereshbashetti.com/blog/web-security-jwt-sessions-xss-csrf-passkeys-2026</link>
     <guid>https://www.veereshbashetti.com/blog/web-security-jwt-sessions-xss-csrf-passkeys-2026</guid>
@@ -246,6 +238,14 @@
     <guid>https://www.veereshbashetti.com/blog/22-year-old-startup-developer-life</guid>
     <pubDate>Wed, 27 May 2026 00:00:00 GMT</pubDate>
     <description>At 22 with -₹400 in my bank account, I learned about money, pride and survival. A startup developer&apos;s honest story from India.</description>
+  </item>
+
+  <item>
+    <title>The Developer Setup Trap: Better Gear Won&apos;t Make You Better</title>
+    <link>https://www.veereshbashetti.com/blog/developer-setup-trap</link>
+    <guid>https://www.veereshbashetti.com/blog/developer-setup-trap</guid>
+    <pubDate>Wed, 01 Apr 2026 00:00:00 GMT</pubDate>
+    <description>Why better hardware won&apos;t make you a better coder. I wasted ₹13,000 on a setup upgrade; here&apos;s what actually improves developers.</description>
   </item>
 </channel>
 </rss>

@@ -1,35 +1,6 @@
 {
   "posts": [
     {
-      "slug": "rag-vs-fine-tuning-vs-long-context-2026",
-      "title": "RAG vs Fine-Tuning vs Long Context in 2026: When to Use Which (Costs & Architecture)",
-      "description": "A practical 2026 comparison of RAG, Fine-Tuning, and 1M-token Long Context Windows: how each works, real December 2026 API costs, prompt caching, multi-fact recall limits, and when to combine them.",
-      "excerpt": "With 1M-token context windows everywhere in 2026, many teams wonder if RAG and fine-tuning are dead. They are not—they solve three completely different problems. Here is the clear architecture and cost breakdown.",
-      "author": "Veeresh Bashetti",
-      "date": "2026-12-16",
-      "lastModified": "2026-12-16",
-      "category": "tech",
-      "tag": "ai",
-      "emoji": "🧠",
-      "gradient": "from-[#071117] to-[#0E2924]",
-      "readingTime": "15 min read",
-      "meta": "15 min read · 16 December 2026 · Checked against OpenAI, Anthropic & Google Gemini 2026 docs, sources linked",
-      "featured": true,
-      "image": "https://www.veereshbashetti.com/images/rag-vs-fine-tuning-vs-long-context-2026.gif",
-      "imageAlt": "RAG vs Fine-Tuning vs Long Context in 2026: AI Architecture and Cost Guide thumbnail",
-      "tags": [
-        "RAG",
-        "Fine-Tuning",
-        "Long Context",
-        "LLM Architecture",
-        "Prompt Caching",
-        "AI Engineering",
-        "Embeddings",
-        "GenAI",
-        "2026"
-      ]
-    },
-    {
       "slug": "web-security-jwt-sessions-xss-csrf-passkeys-2026",
       "title": "Web Security for Developers in 2026: JWT vs Sessions, XSS, CSRF & Passkeys",
       "description": "A practical 2026 web security guide for developers: JWT vs server sessions, HttpOnly cookies vs localStorage, XSS, CSRF, Broken Access Control (OWASP A01), and Passkeys (WebAuthn) with working JavaScript and Django examples.",
