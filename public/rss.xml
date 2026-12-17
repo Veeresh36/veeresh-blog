@@ -9,6 +9,14 @@
   <atom:link href="https://www.veereshbashetti.com/rss.xml" rel="self" type="application/rss+xml"/>
 
   <item>
+    <title>View Transitions API in 2026: Native App-Like Page Transitions Without Heavy JS Libraries</title>
+    <link>https://www.veereshbashetti.com/blog/view-transitions-api-guide-2026</link>
+    <guid>https://www.veereshbashetti.com/blog/view-transitions-api-guide-2026</guid>
+    <pubDate>Thu, 17 Dec 2026 00:00:00 GMT</pubDate>
+    <description>A practical 2026 developer guide to the View Transitions API: same-document transitions in React 19 and vanilla JS, cross-document transitions (@view-transition for MPAs), shared element morphing, and 60 FPS performance without Framer Motion.</description>
+  </item>
+
+  <item>
     <title>Building a Streaming AI Chat UI in React (2026): SSE, ReadableStreams &amp; 60 FPS Token Rendering</title>
     <link>https://www.veereshbashetti.com/blog/building-streaming-ai-chat-ui-react-2026</link>
     <guid>https://www.veereshbashetti.com/blog/building-streaming-ai-chat-ui-react-2026</guid>
@@ -238,14 +246,6 @@
     <guid>https://www.veereshbashetti.com/blog/9-totally-free-ai-tools-for-developers-2026</guid>
     <pubDate>Sun, 19 Jul 2026 00:00:00 GMT</pubDate>
     <description>9 AI tools that are actually free for developers in 2026, re-checked against current vendor pricing pages. No free-for-now traps.</description>
-  </item>
-
-  <item>
-    <title>HTTP QUERY Method Explained: Python &amp; Node.js Examples</title>
-    <link>https://www.veereshbashetti.com/blog/http-query-method-explained</link>
-    <guid>https://www.veereshbashetti.com/blog/http-query-method-explained</guid>
-    <pubDate>Sun, 05 Jul 2026 00:00:00 GMT</pubDate>
-    <description>What is the new HTTP QUERY method? A beginner&apos;s guide to the safe, cacheable alternative to GET and POST for complex searches, with Python and Node.js code.</description>
   </item>
 </channel>
 </rss>

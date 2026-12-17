@@ -1,6 +1,35 @@
 {
   "posts": [
     {
+      "slug": "view-transitions-api-guide-2026",
+      "title": "View Transitions API in 2026: Native App-Like Page Transitions Without Heavy JS Libraries",
+      "description": "A practical 2026 developer guide to the View Transitions API: same-document transitions in React 19 and vanilla JS, cross-document transitions (@view-transition for MPAs), shared element morphing, and 60 FPS performance without Framer Motion.",
+      "excerpt": "Say goodbye to 50KB animation libraries. In 2026, the browser handles smooth, hardware-accelerated page transitions natively. Here is how to use the View Transitions API in both SPAs and multi-page apps.",
+      "author": "Veeresh Bashetti",
+      "date": "2026-12-17",
+      "lastModified": "2026-12-17",
+      "category": "tech",
+      "tag": "css",
+      "emoji": "✨",
+      "gradient": "from-[#061A14] to-[#0D3829]",
+      "readingTime": "17 min read",
+      "meta": "17 min read · 17 December 2026 · Tested on Chrome 132+, Safari 18.2+ & Firefox 144+, sources linked",
+      "featured": true,
+      "image": "https://www.veereshbashetti.com/images/view-transitions-api-guide-2026.webp",
+      "imageAlt": "View Transitions API in 2026: Native App-Like Page Transitions Without Heavy JS Libraries thumbnail",
+      "tags": [
+        "View Transitions API",
+        "CSS",
+        "React 19",
+        "Web Performance",
+        "Frontend Development",
+        "Web APIs",
+        "JavaScript",
+        "Modern Web",
+        "2026"
+      ]
+    },
+    {
       "slug": "building-streaming-ai-chat-ui-react-2026",
       "title": "Building a Streaming AI Chat UI in React (2026): SSE, ReadableStreams & 60 FPS Token Rendering",
       "description": "A production guide to building high-performance streaming AI chat interfaces in React 19: Server-Sent Events (SSE), ReadableStream readers, AbortController, requestAnimationFrame token throttling, and flicker-free Markdown rendering.",
