@@ -5,8 +5,16 @@
   <link>https://www.veereshbashetti.com</link>
   <description>Practical Python, Django, React and SQL guides for beginner developers.</description>
   <language>en-in</language>
-  <lastBuildDate>Wed, 16 Dec 2026 00:00:00 GMT</lastBuildDate>
+  <lastBuildDate>Thu, 17 Dec 2026 00:00:00 GMT</lastBuildDate>
   <atom:link href="https://www.veereshbashetti.com/rss.xml" rel="self" type="application/rss+xml"/>
+
+  <item>
+    <title>Building a Streaming AI Chat UI in React (2026): SSE, ReadableStreams &amp; 60 FPS Token Rendering</title>
+    <link>https://www.veereshbashetti.com/blog/building-streaming-ai-chat-ui-react-2026</link>
+    <guid>https://www.veereshbashetti.com/blog/building-streaming-ai-chat-ui-react-2026</guid>
+    <pubDate>Thu, 17 Dec 2026 00:00:00 GMT</pubDate>
+    <description>A production guide to building high-performance streaming AI chat interfaces in React 19: Server-Sent Events (SSE), ReadableStream readers, AbortController, requestAnimationFrame token throttling, and flicker-free Markdown rendering.</description>
+  </item>
 
   <item>
     <title>Edge vs Serverless vs VPS in 2026: Where Should You Host Web Apps? (Real Costs &amp; Latency)</title>
@@ -238,14 +246,6 @@
     <guid>https://www.veereshbashetti.com/blog/http-query-method-explained</guid>
     <pubDate>Sun, 05 Jul 2026 00:00:00 GMT</pubDate>
     <description>What is the new HTTP QUERY method? A beginner&apos;s guide to the safe, cacheable alternative to GET and POST for complex searches, with Python and Node.js code.</description>
-  </item>
-
-  <item>
-    <title>22 Years Old, -₹400 in My Bank: A Startup Developer&apos;s Story</title>
-    <link>https://www.veereshbashetti.com/blog/22-year-old-startup-developer-life</link>
-    <guid>https://www.veereshbashetti.com/blog/22-year-old-startup-developer-life</guid>
-    <pubDate>Wed, 27 May 2026 00:00:00 GMT</pubDate>
-    <description>At 22 with -₹400 in my bank account, I learned about money, pride and survival. A startup developer&apos;s honest story from India.</description>
   </item>
 </channel>
 </rss>

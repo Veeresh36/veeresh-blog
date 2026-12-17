@@ -1,6 +1,36 @@
 {
   "posts": [
     {
+      "slug": "building-streaming-ai-chat-ui-react-2026",
+      "title": "Building a Streaming AI Chat UI in React (2026): SSE, ReadableStreams & 60 FPS Token Rendering",
+      "description": "A production guide to building high-performance streaming AI chat interfaces in React 19: Server-Sent Events (SSE), ReadableStream readers, AbortController, requestAnimationFrame token throttling, and flicker-free Markdown rendering.",
+      "excerpt": "When an LLM outputs 80 tokens per second, naive React setState calls freeze your browser. Learn how to build a production-grade streaming AI chat UI in React with SSE, cancelable streams, smart auto-scroll, and 60 FPS token batching.",
+      "author": "Veeresh Bashetti",
+      "date": "2026-12-17",
+      "lastModified": "2026-12-17",
+      "category": "tech",
+      "tag": "ai",
+      "emoji": "⚡",
+      "gradient": "from-[#070D18] to-[#0A2633]",
+      "readingTime": "17 min read",
+      "meta": "17 min read · 17 December 2026 · Tested on React 19 & AI SDK 5, sources linked",
+      "featured": true,
+      "image": "https://www.veereshbashetti.com/images/building-streaming-ai-chat-ui-react-2026.gif",
+      "imageAlt": "Building a Streaming AI Chat UI in React 2026 thumbnail with Veeresh Bashetti and glowing token stream cards",
+      "tags": [
+        "React",
+        "AI",
+        "Streaming",
+        "Server-Sent Events",
+        "ReadableStreams",
+        "Web Development",
+        "Frontend",
+        "LLM",
+        "TypeScript",
+        "2026"
+      ]
+    },
+    {
       "slug": "edge-vs-serverless-vs-vps-hosting-2026",
       "title": "Edge vs Serverless vs VPS in 2026: Where Should You Host Web Apps? (Real Costs & Latency)",
       "description": "An informational 2026 guide comparing Edge (Cloudflare Workers), Serverless (Vercel & AWS Lambda), and VPS (Hetzner & DigitalOcean): real pricing, cold starts, database latency, egress traps, and when to choose each.",
