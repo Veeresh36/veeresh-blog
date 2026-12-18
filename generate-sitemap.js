@@ -276,4 +276,47 @@ ${items}
 `;
     fs.writeFileSync(path.join(__dirname, "public", "rss.xml"), rss, "utf8");
     console.log(`📡 RSS feed generated (${feedPosts.length} posts)`);
+
+    // ───────────────────────────────────────────────────────────
+    // llms.txt — kept automatically in sync with indexable guides
+    // ───────────────────────────────────────────────────────────
+    const allIndexable = (manifest.posts || [])
+        .filter((post) => !post.noindex)
+        .sort((a, b) => new Date(b.date || 0) - new Date(a.date || 0));
+
+    const guideLines = allIndexable
+        .map((p) => `- [${p.title}](${DOMAIN}/blog/${p.slug}): ${p.description || p.excerpt || ""}`)
+        .join("\n");
+
+    const llmsTxt = `# Veeresh Bashetti
+
+> Practical Python, Django, React and SQL guides for beginner developers, written by Veeresh Bashetti, a web developer based in Hubballi, Karnataka, India. Guides include tested code, real examples, linked sources and free learning paths.
+
+## Site
+
+- URL: ${DOMAIN}
+- Author: Veeresh Bashetti
+- Topics: Python, Django, React, JavaScript, SQL, APIs, developer tools, career advice for beginner developers
+- Free Browser Tools: https://scanyourtool.com (74+ client-side PDF, image, and developer tools)
+
+## Pages
+
+- [Home](${DOMAIN}/): Latest developer guides and learning paths.
+- [Blog](${DOMAIN}/blog): All published guides.
+- [Tech Guides](${DOMAIN}/category/tech): Python, Django, React, SQL, and developer tools.
+- [Career Advice](${DOMAIN}/category/career): Career advice for beginner developers.
+- [Topics](${DOMAIN}/categories): Browse all topics.
+- [Sitemap](${DOMAIN}/sitemap): Complete HTML index of pages and guides.
+- [Newsletter](${DOMAIN}/newsletter): Daily developer guides via Buttondown.
+- [About](${DOMAIN}/about): Background on the author.
+- [Contact](${DOMAIN}/contact): Corrections, topic requests and collaboration.
+- [Privacy Policy](${DOMAIN}/privacy-policy)
+- [Terms](${DOMAIN}/terms)
+
+## Guides (${allIndexable.length})
+
+${guideLines}
+`;
+    fs.writeFileSync(path.join(__dirname, "public", "llms.txt"), llmsTxt, "utf8");
+    console.log(`🤖 llms.txt generated (${allIndexable.length} guides)`);
 }

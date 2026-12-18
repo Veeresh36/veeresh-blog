@@ -15,42 +15,14 @@
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
 
-    <!-- Google Tag Manager -->
-    <script>
-      (function (w, d, s, l, i) {
-        w[l] = w[l] || [];
-        w[l].push({
-          "gtm.start": new Date().getTime(),
-          event: "gtm.js",
-        });
-        var f = d.getElementsByTagName(s)[0],
-          j = d.createElement(s),
-          dl = l != "dataLayer" ? "&l=" + l : "";
-
-        j.async = true;
-        j.src =
-          "https://www.googletagmanager.com/gtm.js?id=" + i + dl;
-
-        f.parentNode.insertBefore(j, f);
-      })(window, document, "script", "dataLayer", "GTM-54HK6FBW");
-    </script>
-
     <!-- Google AdSense -->
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1349373945527283"
      crossorigin="anonymous"></script>
 
-    <!-- Google Analytics (GA4) + Google Ads -->
-    <script
-      async
-      src="https://www.googletagmanager.com/gtag/js?id=G-29V9WPWVQT"
-    ></script>
-
+    <!-- Google Analytics (GA4) + GTM (deferred after first paint/interaction for fast mobile LCP) -->
     <script>
       window.dataLayer = window.dataLayer || [];
-
-      function gtag() {
-        dataLayer.push(arguments);
-      }
+      function gtag() { dataLayer.push(arguments); }
 
       gtag("consent", "default", {
         analytics_storage: "granted",
@@ -72,12 +44,32 @@
       } catch (_) {}
 
       gtag("js", new Date());
-
-      // Google Analytics
       gtag("config", "G-29V9WPWVQT");
-
-      // Google Ads
       gtag("config", "AW-18282410710");
+
+      (function () {
+        var loaded = false;
+        function loadTags() {
+          if (loaded) return;
+          loaded = true;
+          var ga = document.createElement("script");
+          ga.async = true;
+          ga.src = "https://www.googletagmanager.com/gtag/js?id=G-29V9WPWVQT";
+          document.head.appendChild(ga);
+
+          window.dataLayer.push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
+          var gtm = document.createElement("script");
+          gtm.async = true;
+          gtm.src = "https://www.googletagmanager.com/gtm.js?id=GTM-54HK6FBW";
+          document.head.appendChild(gtm);
+        }
+        window.addEventListener("load", function () {
+          setTimeout(loadTags, 1500);
+        }, { once: true });
+        ["pointerdown", "keydown", "scroll"].forEach(function (ev) {
+          window.addEventListener(ev, loadTags, { once: true, passive: true });
+        });
+      })();
     </script>
 
     <meta name="p:domain_verify" content="fb0fa1cfb444456674abf714cf7ef2b4"/>
@@ -105,14 +97,22 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
     <link rel="dns-prefetch" href="//cdn.jsdelivr.net" />
-    <link rel="preconnect" href="https://www.googletagmanager.com" />
+    <link rel="dns-prefetch" href="//www.googletagmanager.com" />
     <link rel="dns-prefetch" href="//pagead2.googlesyndication.com" />
 
-    <!-- Fonts -->
+    <!-- Fonts (non-render-blocking) -->
     <link
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=DM+Serif+Display:ital@0;1&display=swap"
+      media="print"
+      onload="this.media='all'"
     />
+    <noscript>
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=DM+Serif+Display:ital@0;1&display=swap"
+      />
+    </noscript>
 
     <!--
       Structured data (Person, WebSite, Blog, ProfilePage) is NOT defined here.

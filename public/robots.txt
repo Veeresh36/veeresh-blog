@@ -1,4 +1,15 @@
 User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=no
+Allow: /
+Disallow: /blog?q=
+Disallow: /blogs/
+
+User-agent: Googlebot
+Allow: /
+Disallow: /blog?q=
+Disallow: /blogs/
+
+User-agent: OAI-SearchBot
 Allow: /
 Disallow: /blog?q=
 Disallow: /blogs/
