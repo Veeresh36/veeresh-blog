@@ -5,8 +5,16 @@
   <link>https://www.veereshbashetti.com</link>
   <description>Practical Python, Django, React and SQL guides for beginner developers.</description>
   <language>en-in</language>
-  <lastBuildDate>Thu, 17 Dec 2026 00:00:00 GMT</lastBuildDate>
+  <lastBuildDate>Fri, 18 Dec 2026 00:00:00 GMT</lastBuildDate>
   <atom:link href="https://www.veereshbashetti.com/rss.xml" rel="self" type="application/rss+xml"/>
+
+  <item>
+    <title>7 New JavaScript Features in ES2026 Every Developer Should Know (With Examples)</title>
+    <link>https://www.veereshbashetti.com/blog/javascript-es2026-new-features-guide</link>
+    <guid>https://www.veereshbashetti.com/blog/javascript-es2026-new-features-guide</guid>
+    <pubDate>Fri, 18 Dec 2026 00:00:00 GMT</pubDate>
+    <description>A practical 2026 developer guide to all 7 official ECMAScript 2026 (ES2026) features: Array.fromAsync(), Map.prototype.getOrInsert(), Uint8Array Base64 &amp; Hex methods, Error.isError(), Math.sumPrecise(), Iterator.concat(), and JSON.rawJSON().</description>
+  </item>
 
   <item>
     <title>View Transitions API in 2026: Native App-Like Page Transitions Without Heavy JS Libraries</title>
@@ -238,14 +246,6 @@
     <guid>https://www.veereshbashetti.com/blog/are-ai-jobs-in-demand-2026</guid>
     <pubDate>Mon, 20 Jul 2026 00:00:00 GMT</pubDate>
     <description>Are AI jobs in demand in 2026? Role-by-role and region-by-region hiring data, so you can stop guessing and plan your career.</description>
-  </item>
-
-  <item>
-    <title>9 Truly Free AI Tools for Developers in 2026 (Verified)</title>
-    <link>https://www.veereshbashetti.com/blog/9-totally-free-ai-tools-for-developers-2026</link>
-    <guid>https://www.veereshbashetti.com/blog/9-totally-free-ai-tools-for-developers-2026</guid>
-    <pubDate>Sun, 19 Jul 2026 00:00:00 GMT</pubDate>
-    <description>9 AI tools that are actually free for developers in 2026, re-checked against current vendor pricing pages. No free-for-now traps.</description>
   </item>
 </channel>
 </rss>
