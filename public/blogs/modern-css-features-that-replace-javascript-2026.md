@@ -1,7 +1,7 @@
 ---
 title: "Modern CSS in 2026: 8 Features That Replace JavaScript (With Examples)"
 slug: "modern-css-features-that-replace-javascript-2026"
-description: "Discover 8 modern CSS features in 2026 that replace JavaScript boilerplate: :has(), Container Queries, Popover API, CSS Anchor Positioning, @starting-style, interpolate-size, CSS Nesting, and View Transitions."
+description: "Discover 8 modern CSS features replacing JS boilerplate: :has(), Container Queries, Popover API, Anchor Positioning, @starting-style & View Transitions."
 excerpt: "Half the JavaScript in typical frontend apps exists just to toggle classes, position tooltips, measure heights, or animate popups. Here are 8 modern CSS features in 2026 that let the browser handle all of it natively."
 author: "Veeresh Bashetti"
 date: "2026-12-14"
@@ -29,8 +29,8 @@ tags:
   - 2026
 
 seo:
-  title: "Modern CSS in 2026: 8 Features That Replace JavaScript"
-  description: "Learn 8 modern CSS features in 2026—:has(), Container Queries, Popover API, CSS Anchor Positioning, @starting-style, interpolate-size, Nesting, and View Transitions—with real code and browser support."
+  title: "Modern CSS (2026): 8 Features That Replace JavaScript"
+  description: "Discover 8 modern CSS features replacing JS boilerplate: :has(), Container Queries, Popover API, Anchor Positioning, @starting-style & View Transitions."
   focusKeyword: "modern css features 2026"
   keywords:
     - modern css features 2026

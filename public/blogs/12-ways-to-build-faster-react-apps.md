@@ -1,7 +1,7 @@
 ---
 title: "12 Practical Ways to Build Faster React Apps (2026 Guide)"
 slug: "12-ways-to-build-faster-react-apps"
-description: "12 practical React performance tips: measure first, keep state local, memo, useCallback, useMemo, code splitting, list virtualization, Server Components and the React Compiler, with code and common traps."
+description: "12 practical React performance tips: profile first, keep state local, memo, code splitting, list virtualization, Server Components & React Compiler."
 excerpt: "Most React performance lists say 'use memo' and stop. This guide walks through 12 practical techniques in the order you should apply them, shows the code, explains when each one backfires, and covers where React Compiler changes the advice."
 author: "Veeresh Bashetti"
 date: "2026-10-20"
@@ -30,7 +30,7 @@ tags:
 
 seo:
   title: "12 Ways to Build Faster React Apps (2026 Guide)"
-  description: "12 practical React performance tips: measure first, keep state local, memo, useCallback, useMemo, code splitting, list virtualization, Server Components and React Compiler."
+  description: "12 practical React performance tips: profile first, keep state local, memo, code splitting, list virtualization, Server Components & React Compiler."
   focusKeyword: "how to build faster React apps"
   keywords:
     - how to build faster React apps

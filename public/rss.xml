@@ -13,7 +13,7 @@
     <link>https://www.veereshbashetti.com/blog/javascript-es2026-new-features-guide</link>
     <guid>https://www.veereshbashetti.com/blog/javascript-es2026-new-features-guide</guid>
     <pubDate>Fri, 18 Dec 2026 00:00:00 GMT</pubDate>
-    <description>A practical 2026 developer guide to all 7 official ECMAScript 2026 (ES2026) features: Array.fromAsync(), Map.prototype.getOrInsert(), Uint8Array Base64 &amp; Hex methods, Error.isError(), Math.sumPrecise(), Iterator.concat(), and JSON.rawJSON().</description>
+    <description>Learn all 7 official ES2026 features: Array.fromAsync, Map.getOrInsert, Uint8Array Base64/Hex, Math.sumPrecise, Error.isError, Iterator.concat &amp; JSON.rawJSON.</description>
   </item>
 
   <item>
@@ -21,7 +21,7 @@
     <link>https://www.veereshbashetti.com/blog/view-transitions-api-guide-2026</link>
     <guid>https://www.veereshbashetti.com/blog/view-transitions-api-guide-2026</guid>
     <pubDate>Thu, 17 Dec 2026 00:00:00 GMT</pubDate>
-    <description>A practical 2026 developer guide to the View Transitions API: same-document transitions in React 19 and vanilla JS, cross-document transitions (@view-transition for MPAs), shared element morphing, and 60 FPS performance without Framer Motion.</description>
+    <description>Master the View Transitions API in 2026: same-document SPA transitions in React 19, cross-document @view-transition, shared element morphs &amp; 60 FPS tips.</description>
   </item>
 
   <item>
@@ -29,7 +29,7 @@
     <link>https://www.veereshbashetti.com/blog/building-streaming-ai-chat-ui-react-2026</link>
     <guid>https://www.veereshbashetti.com/blog/building-streaming-ai-chat-ui-react-2026</guid>
     <pubDate>Thu, 17 Dec 2026 00:00:00 GMT</pubDate>
-    <description>A production guide to building high-performance streaming AI chat interfaces in React 19: Server-Sent Events (SSE), ReadableStream readers, AbortController, requestAnimationFrame token throttling, and flicker-free Markdown rendering.</description>
+    <description>Build a production streaming AI chat UI in React 19: Server-Sent Events (SSE), ReadableStream readers, AbortController &amp; 60 FPS token batching.</description>
   </item>
 
   <item>
@@ -37,7 +37,7 @@
     <link>https://www.veereshbashetti.com/blog/edge-vs-serverless-vs-vps-hosting-2026</link>
     <guid>https://www.veereshbashetti.com/blog/edge-vs-serverless-vs-vps-hosting-2026</guid>
     <pubDate>Wed, 16 Dec 2026 00:00:00 GMT</pubDate>
-    <description>An informational 2026 guide comparing Edge (Cloudflare Workers), Serverless (Vercel &amp; AWS Lambda), and VPS (Hetzner &amp; DigitalOcean): real pricing, cold starts, database latency, egress traps, and when to choose each.</description>
+    <description>Compare Edge (Cloudflare Workers), Serverless (Vercel, Lambda) and VPS (Hetzner, DigitalOcean) in 2026: real pricing, cold starts, egress &amp; latency.</description>
   </item>
 
   <item>
@@ -45,7 +45,7 @@
     <link>https://www.veereshbashetti.com/blog/web-security-jwt-sessions-xss-csrf-passkeys-2026</link>
     <guid>https://www.veereshbashetti.com/blog/web-security-jwt-sessions-xss-csrf-passkeys-2026</guid>
     <pubDate>Wed, 16 Dec 2026 00:00:00 GMT</pubDate>
-    <description>A practical 2026 web security guide for developers: JWT vs server sessions, HttpOnly cookies vs localStorage, XSS, CSRF, Broken Access Control (OWASP A01), and Passkeys (WebAuthn) with working JavaScript and Django examples.</description>
+    <description>Practical 2026 web security guide: JWT vs cookie sessions, XSS &amp; CSRF defenses, OWASP Broken Access Control and WebAuthn Passkeys with JS &amp; Django code.</description>
   </item>
 
   <item>
@@ -53,7 +53,7 @@
     <link>https://www.veereshbashetti.com/blog/ai-coding-agents-2026-developer-workflow</link>
     <guid>https://www.veereshbashetti.com/blog/ai-coding-agents-2026-developer-workflow</guid>
     <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
-    <description>How developers actually use AI coding agents in 2026: Cursor for inline edits, Claude Code for terminal refactors, and Google Antigravity 2.0 for parallel tasks and browser verification.</description>
+    <description>Practical 2026 guide to AI coding agents: when to use Cursor, Claude Code and Google Antigravity, plus git worktrees, rules and verification loops.</description>
   </item>
 
   <item>
@@ -61,7 +61,7 @@
     <link>https://www.veereshbashetti.com/blog/modern-css-features-that-replace-javascript-2026</link>
     <guid>https://www.veereshbashetti.com/blog/modern-css-features-that-replace-javascript-2026</guid>
     <pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
-    <description>Discover 8 modern CSS features in 2026 that replace JavaScript boilerplate: :has(), Container Queries, Popover API, CSS Anchor Positioning, @starting-style, interpolate-size, CSS Nesting, and View Transitions.</description>
+    <description>Discover 8 modern CSS features replacing JS boilerplate: :has(), Container Queries, Popover API, Anchor Positioning, @starting-style &amp; View Transitions.</description>
   </item>
 
   <item>
@@ -69,7 +69,7 @@
     <link>https://www.veereshbashetti.com/blog/mcp-model-context-protocol-typescript-server-guide</link>
     <guid>https://www.veereshbashetti.com/blog/mcp-model-context-protocol-typescript-server-guide</guid>
     <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
-    <description>Learn how to build an MCP server in TypeScript using SDK v2 (@modelcontextprotocol/server): tools, resources, prompts, stdio vs Streamable HTTP, MCP Inspector testing, and VS Code, Cursor &amp; Claude Code setup.</description>
+    <description>Step-by-step Model Context Protocol (MCP) guide: build a TypeScript MCP server with SDK v2, test in MCP Inspector and connect VS Code, Cursor &amp; Claude Code.</description>
   </item>
 
   <item>
@@ -77,7 +77,7 @@
     <link>https://www.veereshbashetti.com/blog/20-linux-commands-every-developer-should-know</link>
     <guid>https://www.veereshbashetti.com/blog/20-linux-commands-every-developer-should-know</guid>
     <pubDate>Sat, 12 Dec 2026 00:00:00 GMT</pubDate>
-    <description>Master the 20 essential Linux terminal commands for developers in 2026: navigation, files, grep, find, permissions, processes, networking, ssh, and pipes, with real examples.</description>
+    <description>Master 20 essential Linux terminal commands for developers: navigation, files, grep, find, permissions, processes, curl, ssh and pipes with examples.</description>
   </item>
 
   <item>
@@ -85,7 +85,7 @@
     <link>https://www.veereshbashetti.com/blog/docker-for-beginners-10-commands-and-concepts</link>
     <guid>https://www.veereshbashetti.com/blog/docker-for-beginners-10-commands-and-concepts</guid>
     <pubDate>Fri, 11 Dec 2026 00:00:00 GMT</pubDate>
-    <description>Learn Docker from scratch in 10 practical steps: images vs containers, Dockerfile, volumes, port mapping, Docker Compose, and debugging commands with real terminal output.</description>
+    <description>Learn Docker from scratch in 10 steps: images vs containers, Dockerfile best practices, volumes, port mapping, Docker Compose &amp; debugging commands.</description>
   </item>
 
   <item>
@@ -93,7 +93,7 @@
     <link>https://www.veereshbashetti.com/blog/15-git-commands-every-developer-should-know</link>
     <guid>https://www.veereshbashetti.com/blog/15-git-commands-every-developer-should-know</guid>
     <pubDate>Thu, 10 Dec 2026 00:00:00 GMT</pubDate>
-    <description>15 essential Git commands and workflows every developer needs: status, switch, restore, rebase, cherry-pick, bisect, reflog, and safe force-pushing, with real terminal output and common traps.</description>
+    <description>Master 15 daily Git commands and workflows: status, switch, restore, rebase, stash, cherry-pick, bisect, reflog and safe force-pushing with examples.</description>
   </item>
 
   <item>
@@ -109,7 +109,7 @@
     <link>https://www.veereshbashetti.com/blog/12-ways-to-build-faster-react-apps</link>
     <guid>https://www.veereshbashetti.com/blog/12-ways-to-build-faster-react-apps</guid>
     <pubDate>Tue, 20 Oct 2026 00:00:00 GMT</pubDate>
-    <description>12 practical React performance tips: measure first, keep state local, memo, useCallback, useMemo, code splitting, list virtualization, Server Components and the React Compiler, with code and common traps.</description>
+    <description>12 practical React performance tips: profile first, keep state local, memo, code splitting, list virtualization, Server Components &amp; React Compiler.</description>
   </item>
 
   <item>
@@ -149,7 +149,7 @@
     <link>https://www.veereshbashetti.com/blog/react-state-12-things-every-developer-should-know</link>
     <guid>https://www.veereshbashetti.com/blog/react-state-12-things-every-developer-should-know</guid>
     <pubDate>Thu, 01 Oct 2026 00:00:00 GMT</pubDate>
-    <description>Most React bugs are state bugs. Learn 12 rules on where state lives, how updates work, and when to use Context, reducers, server-state tools or a global store.</description>
+    <description>React state explained in 12 rules: keep state local, derive instead of store, treat updates as immutable, and know when to use useReducer or Context.</description>
   </item>
 
   <item>
@@ -165,7 +165,7 @@
     <link>https://www.veereshbashetti.com/blog/indian-govt-websites-no-structure</link>
     <guid>https://www.veereshbashetti.com/blog/indian-govt-websites-no-structure</guid>
     <pubDate>Sun, 30 Aug 2026 00:00:00 GMT</pubDate>
-    <description>Indian government websites don&apos;t just have a design problem. Explore the missing design systems, outdated data models and post-launch neglect behind them, and how to fix it.</description>
+    <description>Indian government websites face deeper structural issues than UI: missing design systems, outdated data models and post-launch neglect—plus how to fix them.</description>
   </item>
 
   <item>

@@ -1,7 +1,7 @@
 ---
 title: "View Transitions API in 2026: Native App-Like Page Transitions Without Heavy JS Libraries"
 slug: "view-transitions-api-guide-2026"
-description: "A practical 2026 developer guide to the View Transitions API: same-document transitions in React 19 and vanilla JS, cross-document transitions (@view-transition for MPAs), shared element morphing, and 60 FPS performance without Framer Motion."
+description: "Master the View Transitions API in 2026: same-document SPA transitions in React 19, cross-document @view-transition, shared element morphs & 60 FPS tips."
 excerpt: "Say goodbye to 50KB animation libraries. In 2026, the browser handles smooth, hardware-accelerated page transitions natively. Here is how to use the View Transitions API in both SPAs and multi-page apps."
 author: "Veeresh Bashetti"
 date: "2026-12-17"
@@ -30,8 +30,8 @@ tags:
   - 2026
 
 seo:
-  title: "View Transitions API in 2026: Native Web Animations Without Framer Motion"
-  description: "Master the View Transitions API in 2026. Learn same-document transitions (SPA/React 19), cross-document navigations (@view-transition), shared element morphs, and accessibility."
+  title: "View Transitions API (2026): Native Web Page Animations"
+  description: "Master the View Transitions API in 2026: same-document SPA transitions in React 19, cross-document @view-transition, shared element morphs & 60 FPS tips."
   focusKeyword: "view transitions api 2026"
   keywords:
     - view transitions api 2026

@@ -1,3 +1,4 @@
+/* eslint-disable react-refresh/only-export-components */
 import { useState, useEffect, useRef } from "react";
 
 // ─────────────────────────────────────────────────────────────
@@ -56,8 +57,19 @@ export const resetCookieConsent = () => {
     window.dispatchEvent(new CustomEvent("cookieConsentReset"));
 };
 
+const syncGtagConsent = (prefs) => {
+    if (typeof window === "undefined" || typeof window.gtag !== "function" || !prefs) return;
+    window.gtag("consent", "update", {
+        analytics_storage: prefs.analytics ? "granted" : "denied",
+        ad_storage: prefs.marketing ? "granted" : "denied",
+        ad_user_data: prefs.marketing ? "granted" : "denied",
+        ad_personalization: prefs.marketing ? "granted" : "denied",
+    });
+};
+
 const fireConsentEvent = (status, prefs) => {
     if (typeof window === "undefined") return;
+    syncGtagConsent(prefs);
     window.dispatchEvent(
         new CustomEvent("cookieConsentChanged", { detail: { status, prefs } })
     );
@@ -159,9 +171,14 @@ const CookieBanner = () => {
     });
     const enterTimer = useRef(null);
 
-    // ── show after a short delay so the page settles first
+    // ── sync existing saved consent and show banner if unset
     useEffect(() => {
         try {
+            const existing = getConsentPrefs();
+            if (existing) {
+                syncGtagConsent(existing);
+                return;
+            }
             if (localStorage.getItem(CONSENT_KEY)) return;
         } catch { return; }
         enterTimer.current = setTimeout(() => setVisible(true), 500);

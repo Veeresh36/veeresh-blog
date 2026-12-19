@@ -59,6 +59,18 @@
         ad_personalization: "denied",
       });
 
+      try {
+        var savedConsent = JSON.parse(localStorage.getItem("cookie_consent") || "null");
+        if (savedConsent && savedConsent.prefs) {
+          gtag("consent", "update", {
+            analytics_storage: savedConsent.prefs.analytics ? "granted" : "denied",
+            ad_storage: savedConsent.prefs.marketing ? "granted" : "denied",
+            ad_user_data: savedConsent.prefs.marketing ? "granted" : "denied",
+            ad_personalization: savedConsent.prefs.marketing ? "granted" : "denied",
+          });
+        }
+      } catch (_) {}
+
       gtag("js", new Date());
 
       // Google Analytics

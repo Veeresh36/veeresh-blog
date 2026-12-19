@@ -25,7 +25,6 @@ const SITE = {
 const BASE_URL = "https://www.veereshbashetti.com"; // match sitemap — use www consistently
 
 // TODO: update these to match your real GitHub repo path/branch and profile URLs
-const AUTHOR_PHOTO_URL = "https://www.veereshbashetti.com/images/veeresh-about.webp?v=3";
 const AUTHOR_SOCIALS = {
   github: "https://github.com/Veeresh36",
   linkedin: "https://www.linkedin.com/in/veeresh-bashetti",
@@ -76,13 +75,6 @@ function buildTOC(md) {
 
 function slugToId(text) {
   return String(text).toLowerCase().replace(/[^\w\s-]/g, "").replace(/\s+/g, "-").replace(/-+/g, "-").trim();
-}
-
-function formatDate(d) {
-  if (!d) return "";
-  try {
-    return new Date(d).toLocaleDateString("en-IN", { year: "numeric", month: "long", day: "numeric" });
-  } catch { return d; }
 }
 
 function formatDateShort(d) {
@@ -461,25 +453,26 @@ function useSyncedSidebarScroll(containerRef, layoutRef) {
 }
 
 function useReadingStreak() {
-  const [streak, setStreak] = useState(0);
-  useEffect(() => {
-    const today = new Date().toDateString();
-    const stored = JSON.parse(localStorage.getItem("reading-streak") || "{}");
-    const last = stored.lastDate || "";
-    const count = stored.count || 0;
-    const yesterday = new Date(Date.now() - 86400000).toDateString();
-
-    if (last === today) {
-      setStreak(count);
-    } else if (last === yesterday) {
-      const next = count + 1;
-      localStorage.setItem("reading-streak", JSON.stringify({ lastDate: today, count: next }));
-      setStreak(next);
-    } else {
+  const [streak] = useState(() => {
+    if (typeof window === "undefined") return 0;
+    try {
+      const today = new Date().toDateString();
+      const stored = JSON.parse(localStorage.getItem("reading-streak") || "{}");
+      const last = stored.lastDate || "";
+      const count = stored.count || 0;
+      const yesterday = new Date(Date.now() - 86400000).toDateString();
+      if (last === today) return count;
+      if (last === yesterday) {
+        const next = count + 1;
+        localStorage.setItem("reading-streak", JSON.stringify({ lastDate: today, count: next }));
+        return next;
+      }
       localStorage.setItem("reading-streak", JSON.stringify({ lastDate: today, count: 1 }));
-      setStreak(1);
+      return 1;
+    } catch {
+      return 0;
     }
-  }, []);
+  });
   return streak;
 }
 
@@ -525,21 +518,23 @@ function useReactions(slug, supabaseUrl, supabaseKey) {
     catch { return {}; }
   });
 
-  const fetchReactions = useCallback(async () => {
-    if (!supabaseUrl || !supabaseKey) return;
-    try {
-      const res = await fetch(
-        `${supabaseUrl}/rest/v1/reactions?slug=eq.${encodeURIComponent(slug)}&select=emoji`,
-        { headers: { apikey: supabaseKey, Authorization: `Bearer ${supabaseKey}` } }
-      );
-      const rows = await res.json();
-      const map = {};
-      (rows || []).forEach(r => { map[r.emoji] = (map[r.emoji] || 0) + 1; });
-      setCounts(map);
-    } catch { /* silent */ }
+  useEffect(() => {
+    let active = true;
+    (async () => {
+      if (!supabaseUrl || !supabaseKey) return;
+      try {
+        const res = await fetch(
+          `${supabaseUrl}/rest/v1/reactions?slug=eq.${encodeURIComponent(slug)}&select=emoji`,
+          { headers: { apikey: supabaseKey, Authorization: `Bearer ${supabaseKey}` } }
+        );
+        const rows = await res.json();
+        const map = {};
+        (rows || []).forEach(r => { map[r.emoji] = (map[r.emoji] || 0) + 1; });
+        if (active) setCounts(map);
+      } catch { /* silent */ }
+    })();
+    return () => { active = false; };
   }, [slug, supabaseUrl, supabaseKey]);
-
-  useEffect(() => { fetchReactions(); }, [fetchReactions]);
 
   const react = useCallback(async (emoji) => {
     if (myVotes[emoji]) return;
@@ -582,7 +577,6 @@ const MoonIcon = () => <Icon d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"
 const ShareIcon = () => <Icon d="M18 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM18 22a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM8.59 13.51l6.83 3.98M15.41 6.51L8.59 10.49" />;
 const CheckIcon = () => <Icon d="M20 6L9 17l-5-5" size={14} />;
 const CopyIcon = () => <Icon d="M8 4H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2M8 4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2V4z" size={14} />;
-const ArrowLeftIcon = () => <Icon d="M19 12H5M12 5l-7 7 7 7" size={16} />;
 const BookmarkIcon = ({ filled }) => filled
   ? <svg viewBox="0 0 24 24" fill="currentColor" width={16} height={16} aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" /></svg>
   : <Icon d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" size={16} />;
@@ -597,7 +591,7 @@ const ProgressBar = ({ progress }) => (
   </div>
 );
 
-const Navbar = ({ dark, toggleDark, fontSize, incFont, decFont, readingMode, toggleReadingMode, content }) => {
+const Navbar = ({ dark, toggleDark, incFont, decFont, readingMode, toggleReadingMode }) => {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -610,7 +604,7 @@ const Navbar = ({ dark, toggleDark, fontSize, incFont, decFont, readingMode, tog
 
   const shareUrl = async () => {
     if (navigator.share) {
-      try { await navigator.share({ title: document.title, url: window.location.href }); } catch (_) { }
+      try { await navigator.share({ title: document.title, url: window.location.href }); } catch { /* ignore cancelled share */ }
     } else {
       await navigator.clipboard.writeText(window.location.href);
       setCopied(true);
@@ -715,17 +709,6 @@ const Breadcrumb = ({ category, title, dark }) => (
 );
 
 const ArticleHeader = ({ fm, readTime, dark, onBookmark, bookmarked, streak, views }) => {
-  const [copied, setCopied] = useState(false);
-  const share = useCallback(async () => {
-    if (navigator.share) {
-      try { await navigator.share({ title: fm.title, url: window.location.href }); } catch (_) { }
-    } else {
-      await navigator.clipboard.writeText(window.location.href);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2200);
-    }
-  }, [fm.title]);
-
   const initials = (fm.author || SITE.name).split(" ").map(n => n[0]).join("").slice(0, 2).toUpperCase();
   const shownDate = fm.updated || fm.date;
 
@@ -1052,7 +1035,7 @@ const ScanYourToolBanner = ({ dark }) => (
   </div>
 );
 
-const SelectionToolbar = ({ tooltip, onClose, dark, onHighlight }) => {
+const SelectionToolbar = ({ tooltip, onClose, onHighlight }) => {
   const [copied, setCopied] = useState(false);
   const [highlighted, setHighlighted] = useState(false);
   if (!tooltip) return null;
@@ -1301,7 +1284,6 @@ const LinkedInIcon = ({ size = 16 }) => (
 const AuthorBioBlock = ({
   author,
   dark,
-  border,
   specialties = ["Python", "Django", "React", "AI", "Web Dev"],
   articleCount,
   sinceYear,
@@ -1807,7 +1789,7 @@ const RelatedCard = ({ post, delay, dark }) => {
   );
 };
 
-const ScrollToTop = ({ show, dark }) => (
+const ScrollToTop = ({ show }) => (
   <button onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
     className="fixed bottom-8 right-8 w-11 h-11 flex items-center justify-center rounded-full shadow-lg transition-all duration-300 z-50 hover:scale-110"
     style={{
@@ -1830,20 +1812,6 @@ const LoadingSkeleton = ({ dark }) => (
       <div className="h-3 rounded-full w-5/6" style={{ background: dark ? "rgba(255,255,255,0.05)" : "#EAE4DC" }} />
       <div className="h-56 rounded-2xl w-full mt-8" style={{ background: dark ? "rgba(255,255,255,0.05)" : "#EAE4DC" }} />
     </div>
-  </div>
-);
-
-const ErrorState = ({ slug, dark }) => (
-  <div className="min-h-screen flex flex-col items-center justify-center gap-6 px-8 text-center" style={{ background: dark ? "#0F0E0D" : "#FAF8F4" }}>
-    <div className="text-6xl">📄</div>
-    <h1 className="font-['DM_Serif_Display',serif] text-3xl" style={{ color: dark ? "#FAF8F4" : "#1A1612" }}>Post not found</h1>
-    <p className="text-[0.88rem] max-w-sm" style={{ color: dark ? "rgba(250,248,244,0.5)" : "#7A6E64" }}>
-      Could not load <code className="px-2 py-0.5 rounded text-sm" style={{ background: dark ? "rgba(255,255,255,0.07)" : "#F0EBE3" }}>/blogs/{slug}.md</code>.
-    </p>
-    <button onClick={() => window.location.href = "/"} className="inline-flex items-center gap-2 font-semibold text-sm px-6 py-3 rounded-full transition-all hover:opacity-80"
-      style={{ background: "#1A1612", color: "#FAF8F4" }}>
-      <ArrowLeftIcon /> Back to Blog
-    </button>
   </div>
 );
 
@@ -1898,7 +1866,7 @@ const ProductCard = ({ product, dark }) => {
   );
 };
 
-const AffiliateLinksSidebar = ({ content, dark, border, fallbackIcon }) => {
+const AffiliateLinksSidebar = ({ content, dark, border }) => {
   // Extract markdown links from content
   const links = useMemo(() => {
     const regex = /\[([^\]]+)\]\((https?:\/\/[^)]+)\)/g;
@@ -2127,7 +2095,7 @@ const EndCTA = ({ fm }) => {
   );
 };
 
-const PinterestPostLayout = ({ fm, content, dark, fontSize, border, layoutRef, tocItems, activeId, sectionProgress, progress, slug, readTime }) => (
+const PinterestPostLayout = ({ fm, content, dark, border, layoutRef, tocItems, activeId, sectionProgress, progress, readTime }) => (
   <div ref={layoutRef} className="max-w-[1280px] mx-auto px-6 pb-24 flex flex-col lg:flex-row gap-16 items-start justify-between relative">
     <main id="main-content" className="w-full lg:max-w-[calc(100%-446px)] min-w-0 flex-1">
       <article className="prose w-full">
@@ -2197,7 +2165,7 @@ const FloatingShareBar = ({ title, dark }) => {
   const url = typeof window !== "undefined" ? window.location.href : "";
 
   const copyLink = async () => { await navigator.clipboard.writeText(url); setCopied(true); setTimeout(() => setCopied(false), 2000); };
-  const shareNative = async () => { if (navigator.share) { try { await navigator.share({ title, url }); } catch (_) { } } else { copyLink(); } };
+  const shareNative = async () => { if (navigator.share) { try { await navigator.share({ title, url }); } catch { /* ignore cancelled share */ } } else { copyLink(); } };
   const shareWhatsApp = () => window.open(`https://wa.me/?text=${encodeURIComponent(title + " " + url)}`, "_blank", "noopener");
   const shareFacebook = () => window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`, "_blank", "noopener");
   const shareLinkedIn = () => window.open(`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`, "_blank", "noopener");
@@ -2253,20 +2221,24 @@ const CommentSection = ({ slug, dark }) => {
   const [done, setDone] = useState(false);
   const [error, setError] = useState("");
 
-  const fetchComments = useCallback(async () => {
-    setLoading(true);
-    try {
-      const res = await fetch(
-        `${SUPABASE_URL}/rest/v1/comments?slug=eq.${encodeURIComponent(slug)}&approved=eq.true&order=created_at.desc`,
-        { headers: { apikey: SUPABASE_PUBLISHABLE_KEY, Authorization: `Bearer ${SUPABASE_PUBLISHABLE_KEY}` } }
-      );
-      const data = await res.json();
-      setComments(Array.isArray(data) ? data : []);
-    } catch { setComments([]); }
-    finally { setLoading(false); }
-  }, [slug]);
+  const [reloadTick, setReloadTick] = useState(0);
 
-  useEffect(() => { fetchComments(); }, [fetchComments]);
+  useEffect(() => {
+    let active = true;
+    (async () => {
+      setLoading(true);
+      try {
+        const res = await fetch(
+          `${SUPABASE_URL}/rest/v1/comments?slug=eq.${encodeURIComponent(slug)}&approved=eq.true&order=created_at.desc`,
+          { headers: { apikey: SUPABASE_PUBLISHABLE_KEY, Authorization: `Bearer ${SUPABASE_PUBLISHABLE_KEY}` } }
+        );
+        const data = await res.json();
+        if (active) setComments(Array.isArray(data) ? data : []);
+      } catch { if (active) setComments([]); }
+      finally { if (active) setLoading(false); }
+    })();
+    return () => { active = false; };
+  }, [slug, reloadTick]);
 
   const submit = async (e) => {
     e.preventDefault();
@@ -2280,7 +2252,7 @@ const CommentSection = ({ slug, dark }) => {
       });
       if (!res.ok) throw new Error();
       setDone(true); setName(""); setMessage("");
-      setTimeout(() => { setDone(false); fetchComments(); }, 2000);
+      setTimeout(() => { setDone(false); setReloadTick((n) => n + 1); }, 2000);
     } catch { setError("Failed to post comment. Please try again."); }
     finally { setSubmitting(false); }
   };
@@ -2521,7 +2493,7 @@ export default function ReadBlog() {
 
   const [readingMode, toggleReadingMode] = useReadingMode();
   const streak = useReadingStreak();
-  const { highlights, save: saveHighlight } = useHighlights(slug);
+  const { save: saveHighlight } = useHighlights(slug);
   const readTime = useMemo(() => content ? estimateReadTime(content) : null, [content]);
   const views = useViewCount(slug);
 
@@ -2530,33 +2502,40 @@ export default function ReadBlog() {
 
   useSyncedSidebarScroll(sidebarScrollRef, layoutRef);
 
-  useEffect(() => {
-    if (!slug) return;
-
+  const [prevSlug, setPrevSlug] = useState(slug);
+  if (prevSlug !== slug) {
+    setPrevSlug(slug);
     if (loaderData && !initialPost) {
       setError(true);
       setLoading(false);
-      return;
-    }
-
-    // React Router's loader already fetched this slug — use it, don't refetch.
-    if (initialPost && initialPost.frontmatter?.title) {
+    } else if (initialPost && initialPost.frontmatter?.title) {
       setFm(initialPost.frontmatter);
       setContent(initialPost.content);
       setTocItems(buildTOC(initialPost.content));
-      const storedBookmarks = JSON.parse(localStorage.getItem("bookmarks") || "[]");
-      setBookmarked(storedBookmarks.includes(slug));
       setAllPosts(initialManifestPosts);
       setMorePosts(initialManifestPosts.filter(p => p.slug && p.slug !== slug).slice(0, 6));
       setLoading(false);
       setError(false);
-      window.scrollTo({ top: 0, behavior: "instant" });
-      return; // skip the manual fetch entirely
+    } else {
+      setLoading(true);
+      setError(false);
     }
+  }
 
-    setLoading(true);
-    setError(false);
+  useEffect(() => {
+    if (!slug) return;
     window.scrollTo({ top: 0, behavior: "instant" });
+
+    if (loaderData && !initialPost) return;
+
+    // React Router's loader already fetched this slug — sync bookmarks and skip manual fetch.
+    if (initialPost && initialPost.frontmatter?.title) {
+      try {
+        const storedBookmarks = JSON.parse(localStorage.getItem("bookmarks") || "[]");
+        queueMicrotask(() => setBookmarked(storedBookmarks.includes(slug)));
+      } catch { /* ignore */ }
+      return;
+    }
 
     const loadBlog = async () => {
       try {
@@ -2604,14 +2583,17 @@ export default function ReadBlog() {
     };
 
     loadBlog();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [slug]);
 
-  const toggleBookmark = useCallback(() => {
-    const stored = JSON.parse(localStorage.getItem("bookmarks") || "[]");
-    const next = bookmarked ? stored.filter(s => s !== slug) : [...stored, slug];
-    localStorage.setItem("bookmarks", JSON.stringify(next));
-    setBookmarked(!bookmarked);
-  }, [bookmarked, slug]);
+  const toggleBookmark = () => {
+    setBookmarked((prev) => {
+      const stored = JSON.parse(localStorage.getItem("bookmarks") || "[]");
+      const next = prev ? stored.filter(s => s !== slug) : [...stored, slug];
+      localStorage.setItem("bookmarks", JSON.stringify(next));
+      return !prev;
+    });
+  };
 
   if (loading) return <LoadingSkeleton dark={dark} />;
   if (error) return <NotFound />;

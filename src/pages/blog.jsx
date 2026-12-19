@@ -34,12 +34,6 @@ import { ReadingProgress, LearningPaths, AIWebSpotlight, StayUpdated, MoreToRead
 import manifestData from "../../public/blogs/manifest.json"; // adjust path to your folder
 
 // ─── ICONS ──────────────────────────────────────────────────
-const PinIcon = ({ size = 18, className = "" }) => (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
-        <path d="M12 0C5.373 0 0 5.373 0 12c0 5.084 3.163 9.426 7.627 11.174-.105-.949-.2-2.405.042-3.441.218-.937 1.407-5.965 1.407-5.965s-.359-.719-.359-1.782c0-1.668.967-2.914 2.171-2.914 1.023 0 1.518.769 1.518 1.69 0 1.029-.655 2.568-.994 3.995-.283 1.194.599 2.169 1.777 2.169 2.133 0 3.772-2.249 3.772-5.495 0-2.873-2.064-4.882-5.012-4.882-3.414 0-5.418 2.561-5.418 5.207 0 1.031.397 2.138.893 2.738a.36.36 0 0 1 .083.345l-.333 1.36c-.053.22-.174.267-.402.161-1.499-.698-2.436-2.889-2.436-4.649 0-3.785 2.75-7.262 7.929-7.262 4.163 0 7.398 2.967 7.398 6.931 0 4.136-2.607 7.464-6.227 7.464-1.216 0-2.359-.632-2.75-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146C9.57 23.812 10.763 24 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0z" />
-    </svg>
-);
-
 const ArrowDown = ({ size = 16 }) => (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
         <path d="M12 5v14M5 12l7 7 7-7" />
@@ -50,12 +44,6 @@ const EmailIcon = () => (
     <svg width={14} height={14} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
         <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
         <polyline points="22,6 12,13 2,6" />
-    </svg>
-);
-
-const RssIcon = () => (
-    <svg width={14} height={14} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-        <path d="M4 11a9 9 0 0 1 9 9" /><path d="M4 4a16 16 0 0 1 16 16" /><circle cx="5" cy="19" r="1" />
     </svg>
 );
 
@@ -71,26 +59,6 @@ const CloseIcon = () => (
     </svg>
 );
 
-// ─── GRADIENT PRESETS — stored as style objects (JIT-safe) ──
-const GRADIENT_PRESETS = [
-    { background: "linear-gradient(135deg,#F5EFE6,#E8DDD0)" },
-    { background: "linear-gradient(135deg,#E8F0E8,#D4E4D4)" },
-    { background: "linear-gradient(135deg,#F0E8F0,#E0D4E4)" },
-    { background: "linear-gradient(135deg,#EEF0E8,#DDE4D4)" },
-    { background: "linear-gradient(135deg,#F0EEE8,#E4DDD4)" },
-    { background: "linear-gradient(135deg,#E8ECF0,#D4DCE4)" },
-    { background: "linear-gradient(135deg,#F0EAE8,#E4D4D0)" },
-    { background: "linear-gradient(135deg,#EAF0EA,#D0E4D0)" },
-];
-
-// ─── ASPECT RATIO MAP (inline-style-safe) ───────────────────
-const ASPECT_STYLES = {
-    "aspect-[2/3]": { paddingBottom: "0", height: "280px" },
-    "aspect-[4/3]": { paddingBottom: "0", height: "200px" },
-    "aspect-square": { paddingBottom: "0", height: "220px" },
-    "aspect-video": { paddingBottom: "0", height: "220px" },
-};
-
 const EMOJI_PRESETS = ["💻", "🌿", "🏠", "✈️", "🍛", "⚡", "🧠", "⭐", "📌", "🎯"];
 
 // ─── TOPICS DATA ────────────────────────────────────────────
@@ -101,77 +69,6 @@ const TOPICS = [
 
 // ─── MARQUEE TAGS ─────────────────────────────────────────────
 const MARQUEE_TAGS = ["Python", "Django", "React", "JavaScript", "SQL", "APIs", "Git", "Frontend Roadmap", "Interview Prep", "Beginner Projects", "Dev Tools", "Career for Freshers"];
-
-// ════════════════════════════════════════════════════════════
-//  FRONTMATTER PARSER — fixed: handles inline arrays ["a","b"]
-// ════════════════════════════════════════════════════════════
-function parseFrontmatter(raw) {
-    const normalized = raw.replace(/\r\n/g, "\n").replace(/\r/g, "\n");
-    const match = normalized.match(/^\s*---\s*\n([\s\S]*?)\n---\s*/);
-    if (!match) return { data: {}, content: normalized };
-
-    const yaml = match[1];
-    const content = normalized.slice(match[0].length).trim();
-    const data = {};
-    const lines = yaml.split("\n");
-    let i = 0;
-
-    while (i < lines.length) {
-        const line = lines[i];
-        if (/^\s*-\s/.test(line) && !line.includes(":")) { i++; continue; }
-
-        const colonIdx = line.indexOf(":");
-        if (colonIdx === -1) { i++; continue; }
-
-        const key = line.slice(0, colonIdx).trim();
-        let val = line.slice(colonIdx + 1).trim();
-
-        // FIX: Handle inline array syntax: tags: ["a", "b"]
-        if (/^\[/.test(val)) {
-            try {
-                data[key] = JSON.parse(val.replace(/'/g, '"'));
-            } catch {
-                data[key] = val.slice(1, -1).split(",").map(s => s.trim().replace(/^["']|["']$/g, ""));
-            }
-            i++;
-            continue;
-        }
-
-        if (val === "" || val === "|" || val === ">") {
-            i++;
-            const items = [];
-            while (i < lines.length && /^\s+-/.test(lines[i])) {
-                const itemLine = lines[i].replace(/^\s+-\s*/, "").trim();
-                if (itemLine.includes(": ")) {
-                    const obj = {};
-                    const [k, ...rest] = itemLine.split(": ");
-                    obj[k.trim()] = rest.join(": ").replace(/^["']|["']$/g, "").trim();
-                    i++;
-                    while (i < lines.length && /^\s{4,}/.test(lines[i]) && lines[i].includes(":")) {
-                        const subLine = lines[i].trim();
-                        const subColon = subLine.indexOf(":");
-                        obj[subLine.slice(0, subColon).trim()] = subLine.slice(subColon + 1).trim().replace(/^["']|["']$/g, "");
-                        i++;
-                    }
-                    items.push(obj);
-                } else {
-                    items.push(itemLine.replace(/^["']|["']$/g, "").trim());
-                    i++;
-                }
-            }
-            data[key] = items.length ? items : "";
-            continue;
-        }
-
-        val = val.replace(/^["']|["']$/g, "").trim();
-        if (val === "true") val = true;
-        else if (val === "false") val = false;
-        data[key] = val;
-        i++;
-    }
-
-    return { data, content };
-}
 
 // ════════════════════════════════════════════════════════════
 //  HOOK — useScrollReveal
@@ -871,16 +768,16 @@ const Typewriter = ({ texts, speed = 70, pause = 2200 }) => {
             if (displayed.length < current.length) {
                 timeout = setTimeout(() => setDisplayed(current.slice(0, displayed.length + 1)), speed);
             } else {
-                timeout = setTimeout(() => setPhase("waiting"), pause);
+                timeout = setTimeout(() => setPhase("deleting"), pause);
             }
-        } else if (phase === "waiting") {
-            setPhase("deleting");
         } else {
             if (displayed.length > 0) {
                 timeout = setTimeout(() => setDisplayed(displayed.slice(0, -1)), speed / 2);
             } else {
-                setTextIdx((textIdx + 1) % texts.length);
-                setPhase("typing");
+                timeout = setTimeout(() => {
+                    setTextIdx((textIdx + 1) % texts.length);
+                    setPhase("typing");
+                }, 0);
             }
         }
         return () => clearTimeout(timeout);
@@ -1300,18 +1197,6 @@ const BlogError = ({ message }) => (
     </div>
 );
 
-const BlogEmpty = () => (
-    <div className="rounded-2xl p-12 text-center" style={{ background: "#F2EDE4", border: "1px solid #E8E0D5" }}>
-        <p className="text-4xl mb-4">📝</p>
-        <p className="font-display text-xl text-[#1A1612] mb-2">No posts yet</p>
-        <p className="text-sm text-[#8C7E74]">
-            Add <code className="bg-white px-1.5 py-0.5 rounded text-xs">.md</code> files to{" "}
-            <code className="bg-white px-1.5 py-0.5 rounded text-xs">public/blogs/</code> and list them in{" "}
-            <code className="bg-white px-1.5 py-0.5 rounded text-xs">manifest.json</code>
-        </p>
-    </div>
-);
-
 // ════════════════════════════════════════════════════════════
 //  BLOG SECTION
 // ════════════════════════════════════════════════════════════
@@ -1508,20 +1393,6 @@ const BlogSection = ({ posts, loading, error }) => {
 // ════════════════════════════════════════════════════════════
 //  TOPICS SECTION
 // ════════════════════════════════════════════════════════════
-const TopicCard = ({ topic, index }) => {
-    const [ref, visible] = useScrollReveal(0.08);
-    return (
-        <Link ref={ref} to={`/category/${topic.name.toLowerCase().replace(/\s+/g, "-")}`}
-            aria-label={`Browse ${topic.name} posts`}
-            className={`p-6 rounded-2xl bg-white border border-[#E8E0D5] hover:border-[#1A1612] hover:-translate-y-1 hover:shadow-md transition-all duration-300 cursor-pointer block ${visible ? `reveal-visible stagger-${Math.min(index + 1, 8)}` : "reveal-hidden"}`}
-            style={{ textDecoration: "none" }}>
-            <div className="text-3xl mb-3">{topic.icon}</div>
-            <h3 className="font-display text-[1.1rem] text-[#1A1612] mb-1">{topic.name}</h3>
-            <p className="text-[0.75rem] text-[#8C7E74] font-medium">{topic.count} post{topic.count !== 1 ? "s" : ""}</p>
-        </Link>
-    );
-};
-
 const TopicsSection = ({ posts }) => {
     const [headerRef, headerVisible] = useScrollReveal();
     const trackRef = useRef(null);
@@ -1889,68 +1760,6 @@ const AboutSection = () => {
                         </div>
                     </div>
 
-                </div>
-            </div>
-        </section>
-    );
-};
-
-// ════════════════════════════════════════════════════════════
-//  POST ROW ITEM — fixed: object-cover
-// ════════════════════════════════════════════════════════════
-const PostRowItem = ({ post, index }) => {
-    const [rowRef, rowVisible] = useScrollReveal(0.05);
-    const [imgError, setImgError] = useState(false);
-
-    const formattedDate = post.date
-        ? new Date(post.date).toLocaleDateString("en-IN", { year: "numeric", month: "long", day: "numeric" })
-        : "";
-
-    return (
-        <Link ref={rowRef} to={`/blog/${post.slug}`} aria-label={`Read: ${post.title}`}
-            className={`grid gap-5 items-center py-5 border-b border-[#E8E0D5] first:border-t first:border-[#E8E0D5] transition-all duration-300 group ${rowVisible ? `reveal-visible stagger-${Math.min(index + 1, 8)}` : "reveal-hidden"}`}
-            style={{ gridTemplateColumns: "120px 1fr", textDecoration: "none" }}>
-            <div className="rounded-lg overflow-hidden flex-shrink-0 flex items-center justify-center text-3xl"
-                style={{ width: 120, aspectRatio: "4/3", background: "#F2EDE4", border: "1px solid #E8E0D5" }}>
-                {post.image && !imgError ? (
-                    <img src={post.image} alt={post.title} className="w-full h-full" style={{ objectFit: "cover" }} loading="lazy" decoding="async"
-                        fetchPriority="low" onError={() => setImgError(true)} />
-                ) : post.emoji}
-            </div>
-            <div>
-                <p className="text-[0.68rem] font-bold uppercase tracking-widest text-[#E60023] mb-1.5">{post.category}</p>
-                <h3 className="font-display text-[1.05rem] leading-snug text-[#1A1612] mb-1.5 group-hover:text-[#E60023] transition-colors duration-300">{post.title}</h3>
-                <p className="text-[0.75rem] text-[#8C7E74] font-medium">{formattedDate}{post.readingTime && ` · ${post.readingTime}`}</p>
-            </div>
-        </Link>
-    );
-};
-
-// ════════════════════════════════════════════════════════════
-//  LATEST POSTS
-// ════════════════════════════════════════════════════════════
-const LatestPosts = ({ posts }) => {
-    const [headerRef, headerVisible] = useScrollReveal();
-    const latest = useMemo(() => [...posts].sort((a, b) => new Date(b.date) - new Date(a.date)).slice(0, 5), [posts]);
-    if (latest.length === 0) return null;
-
-    return (
-        <section aria-labelledby="latest-heading" className="py-24 px-6">
-            <div className="max-w-[1320px] mx-auto">
-                <div ref={headerRef} className={`flex items-end justify-between mb-10 gap-8 flex-wrap `}>
-                    <div>
-                        <p className="text-xs font-bold tracking-[0.12em] uppercase text-[#E60023] mb-2">Recent Posts</p>
-                        <h2 id="latest-heading" className="font-display text-[clamp(2rem,3.5vw,2.75rem)] text-[#1A1612]">
-                            More <em className="text-[#8C7E74]">to read</em>
-                        </h2>
-                    </div>
-                    <button type="button" onClick={() => { const s = document.getElementById("blog"); if (s) s.scrollIntoView({ behavior: "smooth" }); }}
-                        className="inline-flex items-center gap-2 bg-[#1A1612] text-[#FAF8F4] font-semibold text-sm px-7 py-[0.85rem] rounded-full hover:bg-[#E60023] transition-all duration-300 hover:-translate-y-0.5 shadow-sm">
-                        <ArrowDown size={16} /> Read the Blog
-                    </button>
-                </div>
-                <div>
-                    {latest.map((p, i) => <PostRowItem key={p.slug} post={p} index={i} />)}
                 </div>
             </div>
         </section>
@@ -2377,29 +2186,41 @@ function useCommandPalette() {
     return [open, setOpen];
 }
 
+const COMMAND_SECTIONS = [
+    { id: "blog", label: "Jump to Blog section", type: "section" },
+    { id: "topics", label: "Jump to Topics", type: "section" },
+    { id: "about", label: "Jump to About", type: "section" },
+];
+
 const CommandPalette = ({ open, onClose, posts }) => {
     const [query, setQuery] = useState("");
     const [activeIdx, setActiveIdx] = useState(0);
+    const [prevOpen, setPrevOpen] = useState(open);
+    const [prevQuery, setPrevQuery] = useState(query);
     const inputRef = useRef(null);
     const recentPosts = useRecentlyViewed(posts);
 
-    useEffect(() => {
+    if (prevOpen !== open) {
+        setPrevOpen(open);
         if (open) {
             setQuery("");
             setActiveIdx(0);
-            setTimeout(() => inputRef.current?.focus(), 50);
-            document.body.style.overflow = "hidden";
-        } else {
-            document.body.style.overflow = "";
         }
+    }
+    if (prevQuery !== query) {
+        setPrevQuery(query);
+        setActiveIdx(0);
+    }
+
+    useEffect(() => {
+        if (open) {
+            const t = setTimeout(() => inputRef.current?.focus(), 50);
+            document.body.style.overflow = "hidden";
+            return () => { clearTimeout(t); document.body.style.overflow = ""; };
+        }
+        document.body.style.overflow = "";
         return () => { document.body.style.overflow = ""; };
     }, [open]);
-
-    const SECTIONS = [
-        { id: "blog", label: "Jump to Blog section", type: "section" },
-        { id: "topics", label: "Jump to Topics", type: "section" },
-        { id: "about", label: "Jump to About", type: "section" },
-    ];
 
     const results = useMemo(() => {
         const q = query.trim().toLowerCase();
@@ -2412,7 +2233,7 @@ const CommandPalette = ({ open, onClose, posts }) => {
                 .filter(p => !recentSlugs.has(p.slug))
                 .slice(0, Math.max(0, 4 - recentResults.length))
                 .map(p => ({ ...p, type: "post" }));
-            return [...recentResults, ...SECTIONS, ...fillerPosts];
+            return [...recentResults, ...COMMAND_SECTIONS, ...fillerPosts];
         }
 
         const postMatches = posts.filter(p =>
@@ -2422,12 +2243,10 @@ const CommandPalette = ({ open, onClose, posts }) => {
             [...(p.tags || []), ...(p.keywords || [])].some(t => t.toLowerCase().includes(q))
         ).slice(0, 6).map(p => ({ ...p, type: "post" }));
 
-        const sectionMatches = SECTIONS.filter(s => s.label.toLowerCase().includes(q));
+        const sectionMatches = COMMAND_SECTIONS.filter(s => s.label.toLowerCase().includes(q));
 
         return [...sectionMatches, ...postMatches];
     }, [query, posts, recentPosts]);
-
-    useEffect(() => { setActiveIdx(0); }, [query]);
 
     const go = useCallback((item) => {
         if (!item) return;

@@ -24,7 +24,7 @@ import { Link, useSearchParams, useLoaderData } from "react-router-dom";
 import NewsletterSubscribe from "../components/NewsletterSubscribe.jsx";
 
 // ─── Re-export SavedContext (or import from Blog.jsx if co-located) ──────────
-import { SavedContext, useSaved } from "../App";
+import { useSaved } from "../App";
 
 
 // ─── ICONS ──────────────────────────────────────────────────
@@ -74,12 +74,6 @@ const ChevronLeft = ({ size = 20 }) => (
   </svg>
 );
 
-const SparkleIcon = ({ size = 16 }) => (
-  <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-    <path d="M12 0 L13.5 9 L22 10.5 L13.5 12 L12 21 L10.5 12 L2 10.5 L10.5 9 Z" />
-  </svg>
-);
-
 // ─── GRADIENTS + EMOJIS (mirrors Blog.jsx) ──────────────────
 const GRADIENT_PRESETS = [
   { background: "linear-gradient(135deg,#F5EFE6,#E8DDD0)" },
@@ -95,22 +89,6 @@ const EMOJI_PRESETS = ["💻", "🌿", "🏠", "✈️", "🍛", "⚡", "🧠", 
 
 // Variable card heights for masonry feel
 const CARD_HEIGHTS = [260, 320, 280, 360, 240, 300, 340, 260, 310, 280];
-
-// ─── HOOKS ──────────────────────────────────────────────────
-function useScrollReveal(threshold = 0.08) {
-  const ref = useRef(null);
-  const [isVisible, setIsVisible] = useState(false);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const rect = el.getBoundingClientRect();
-    if (rect.top < window.innerHeight && rect.bottom > 0) { setIsVisible(true); return; }
-    const obs = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setIsVisible(true); obs.disconnect(); } }, { threshold });
-    obs.observe(el);
-    return () => obs.disconnect();
-  }, [threshold]);
-  return [ref, isVisible];
-}
 
 /**
  * Maps the manifest (provided by the route loader) into post objects.
@@ -556,7 +534,12 @@ export default function AllBlogs() {
     setSort("latest");
   }, []);
 
-  useEffect(() => { setVisibleCount(PAGE_SIZE); }, [deferredQuery, activeCategory, sort]);
+  const filterKey = `${deferredQuery}|${activeCategory}|${sort}`;
+  const [prevFilterKey, setPrevFilterKey] = useState(filterKey);
+  if (prevFilterKey !== filterKey) {
+    setPrevFilterKey(filterKey);
+    setVisibleCount(PAGE_SIZE);
+  }
 
   const filtersActive = query || activeCategory !== "All";
 

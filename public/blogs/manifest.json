@@ -3,7 +3,7 @@
     {
       "slug": "javascript-es2026-new-features-guide",
       "title": "7 New JavaScript Features in ES2026 Every Developer Should Know (With Examples)",
-      "description": "A practical 2026 developer guide to all 7 official ECMAScript 2026 (ES2026) features: Array.fromAsync(), Map.prototype.getOrInsert(), Uint8Array Base64 & Hex methods, Error.isError(), Math.sumPrecise(), Iterator.concat(), and JSON.rawJSON().",
+      "description": "Learn all 7 official ES2026 features: Array.fromAsync, Map.getOrInsert, Uint8Array Base64/Hex, Math.sumPrecise, Error.isError, Iterator.concat & JSON.rawJSON.",
       "excerpt": "ECMAScript 2026 (ES2026) is officially final—and it quietly deletes dozens of utility helpers you have been copy-pasting for years. Here are all 7 ratified JavaScript features with real before-and-after code, outputs, and common traps.",
       "author": "Veeresh Bashetti",
       "date": "2026-12-18",
@@ -27,12 +27,16 @@
         "Programming",
         "Learn to Code",
         "2026"
-      ]
+      ],
+      "seo": {
+        "title": "7 New JavaScript ES2026 Features (With Code Examples)",
+        "description": "Learn all 7 official ES2026 features: Array.fromAsync, Map.getOrInsert, Uint8Array Base64/Hex, Math.sumPrecise, Error.isError, Iterator.concat & JSON.rawJSON."
+      }
     },
     {
       "slug": "view-transitions-api-guide-2026",
       "title": "View Transitions API in 2026: Native App-Like Page Transitions Without Heavy JS Libraries",
-      "description": "A practical 2026 developer guide to the View Transitions API: same-document transitions in React 19 and vanilla JS, cross-document transitions (@view-transition for MPAs), shared element morphing, and 60 FPS performance without Framer Motion.",
+      "description": "Master the View Transitions API in 2026: same-document SPA transitions in React 19, cross-document @view-transition, shared element morphs & 60 FPS tips.",
       "excerpt": "Say goodbye to 50KB animation libraries. In 2026, the browser handles smooth, hardware-accelerated page transitions natively. Here is how to use the View Transitions API in both SPAs and multi-page apps.",
       "author": "Veeresh Bashetti",
       "date": "2026-12-17",
@@ -56,12 +60,16 @@
         "JavaScript",
         "Modern Web",
         "2026"
-      ]
+      ],
+      "seo": {
+        "title": "View Transitions API (2026): Native Web Page Animations",
+        "description": "Master the View Transitions API in 2026: same-document SPA transitions in React 19, cross-document @view-transition, shared element morphs & 60 FPS tips."
+      }
     },
     {
       "slug": "building-streaming-ai-chat-ui-react-2026",
       "title": "Building a Streaming AI Chat UI in React (2026): SSE, ReadableStreams & 60 FPS Token Rendering",
-      "description": "A production guide to building high-performance streaming AI chat interfaces in React 19: Server-Sent Events (SSE), ReadableStream readers, AbortController, requestAnimationFrame token throttling, and flicker-free Markdown rendering.",
+      "description": "Build a production streaming AI chat UI in React 19: Server-Sent Events (SSE), ReadableStream readers, AbortController & 60 FPS token batching.",
       "excerpt": "When an LLM outputs 80 tokens per second, naive React setState calls freeze your browser. Learn how to build a production-grade streaming AI chat UI in React with SSE, cancelable streams, smart auto-scroll, and 60 FPS token batching.",
       "author": "Veeresh Bashetti",
       "date": "2026-12-17",
@@ -86,12 +94,16 @@
         "LLM",
         "TypeScript",
         "2026"
-      ]
+      ],
+      "seo": {
+        "title": "Streaming AI Chat UI in React (2026): SSE & 60 FPS Guide",
+        "description": "Build a production streaming AI chat UI in React 19: Server-Sent Events (SSE), ReadableStream readers, AbortController & 60 FPS token batching."
+      }
     },
     {
       "slug": "edge-vs-serverless-vs-vps-hosting-2026",
       "title": "Edge vs Serverless vs VPS in 2026: Where Should You Host Web Apps? (Real Costs & Latency)",
-      "description": "An informational 2026 guide comparing Edge (Cloudflare Workers), Serverless (Vercel & AWS Lambda), and VPS (Hetzner & DigitalOcean): real pricing, cold starts, database latency, egress traps, and when to choose each.",
+      "description": "Compare Edge (Cloudflare Workers), Serverless (Vercel, Lambda) and VPS (Hetzner, DigitalOcean) in 2026: real pricing, cold starts, egress & latency.",
       "excerpt": "In 2026, developers have more hosting choices than ever—and more ways to get surprised by a bandwidth or compute bill. Here is an honest, numbers-backed breakdown of Edge vs Serverless vs VPS.",
       "author": "Veeresh Bashetti",
       "date": "2026-12-16",
@@ -116,12 +128,16 @@
         "Web Hosting",
         "DevOps",
         "2026"
-      ]
+      ],
+      "seo": {
+        "title": "Edge vs Serverless vs VPS (2026): Costs & Latency Guide",
+        "description": "Compare Edge (Cloudflare Workers), Serverless (Vercel, Lambda) and VPS (Hetzner, DigitalOcean) in 2026: real pricing, cold starts, egress & latency."
+      }
     },
     {
       "slug": "web-security-jwt-sessions-xss-csrf-passkeys-2026",
       "title": "Web Security for Developers in 2026: JWT vs Sessions, XSS, CSRF & Passkeys",
-      "description": "A practical 2026 web security guide for developers: JWT vs server sessions, HttpOnly cookies vs localStorage, XSS, CSRF, Broken Access Control (OWASP A01), and Passkeys (WebAuthn) with working JavaScript and Django examples.",
+      "description": "Practical 2026 web security guide: JWT vs cookie sessions, XSS & CSRF defenses, OWASP Broken Access Control and WebAuthn Passkeys with JS & Django code.",
       "excerpt": "Most web security tutorials throw acronyms at you and stop. This practical 2026 guide explains JWT vs sessions, why localStorage tokens get stolen via XSS, how CSRF works, OWASP Broken Access Control, and how Passkeys fit in—with real JavaScript and Python code.",
       "author": "Veeresh Bashetti",
       "date": "2026-12-16",
@@ -146,12 +162,16 @@
         "OWASP",
         "Backend",
         "2026"
-      ]
+      ],
+      "seo": {
+        "title": "Web Security (2026): JWT vs Sessions, XSS, CSRF & Passkeys",
+        "description": "Practical 2026 web security guide: JWT vs cookie sessions, XSS & CSRF defenses, OWASP Broken Access Control and WebAuthn Passkeys with JS & Django code."
+      }
     },
     {
       "slug": "ai-coding-agents-2026-developer-workflow",
       "title": "AI Coding Agents in 2026: Real Developer Workflow (Cursor, Claude Code, Antigravity)",
-      "description": "How developers actually use AI coding agents in 2026: Cursor for inline edits, Claude Code for terminal refactors, and Google Antigravity 2.0 for parallel tasks and browser verification.",
+      "description": "Practical 2026 guide to AI coding agents: when to use Cursor, Claude Code and Google Antigravity, plus git worktrees, rules and verification loops.",
       "excerpt": "Autocomplete was 2024. In 2026, AI coding agents read whole repos, run tests, and verify UI in a browser. Here is the exact daily workflow using Cursor, Claude Code, and Google Antigravity.",
       "author": "Veeresh Bashetti",
       "date": "2026-12-15",
@@ -174,12 +194,16 @@
         "AI Tools",
         "Web Development",
         "2026"
-      ]
+      ],
+      "seo": {
+        "title": "AI Coding Agents (2026): Cursor, Claude Code & Antigravity",
+        "description": "Practical 2026 guide to AI coding agents: when to use Cursor, Claude Code and Google Antigravity, plus git worktrees, rules and verification loops."
+      }
     },
     {
       "slug": "modern-css-features-that-replace-javascript-2026",
       "title": "Modern CSS in 2026: 8 Features That Replace JavaScript (With Examples)",
-      "description": "Discover 8 modern CSS features in 2026 that replace JavaScript boilerplate: :has(), Container Queries, Popover API, CSS Anchor Positioning, @starting-style, interpolate-size, CSS Nesting, and View Transitions.",
+      "description": "Discover 8 modern CSS features replacing JS boilerplate: :has(), Container Queries, Popover API, Anchor Positioning, @starting-style & View Transitions.",
       "excerpt": "Half the JavaScript in typical frontend apps exists just to toggle classes, position tooltips, measure heights, or animate popups. Here are 8 modern CSS features in 2026 that let the browser handle all of it natively.",
       "author": "Veeresh Bashetti",
       "date": "2026-12-14",
@@ -202,12 +226,16 @@
         "Responsive Design",
         "Performance",
         "2026"
-      ]
+      ],
+      "seo": {
+        "title": "Modern CSS (2026): 8 Features That Replace JavaScript",
+        "description": "Discover 8 modern CSS features replacing JS boilerplate: :has(), Container Queries, Popover API, Anchor Positioning, @starting-style & View Transitions."
+      }
     },
     {
       "slug": "mcp-model-context-protocol-typescript-server-guide",
       "title": "Model Context Protocol (MCP) in 2026: Build Your First TypeScript Server (SDK v2)",
-      "description": "Learn how to build an MCP server in TypeScript using SDK v2 (@modelcontextprotocol/server): tools, resources, prompts, stdio vs Streamable HTTP, MCP Inspector testing, and VS Code, Cursor & Claude Code setup.",
+      "description": "Step-by-step Model Context Protocol (MCP) guide: build a TypeScript MCP server with SDK v2, test in MCP Inspector and connect VS Code, Cursor & Claude Code.",
       "excerpt": "Every major AI coding tool now speaks Model Context Protocol, and TypeScript SDK v2 changed how servers are built. This step-by-step guide walks through building a real MCP server with @modelcontextprotocol/server, testing it with MCP Inspector, and plugging it into your editor.",
       "author": "Veeresh Bashetti",
       "date": "2026-12-13",
@@ -230,12 +258,16 @@
         "Web Development",
         "LLM Tools",
         "2026"
-      ]
+      ],
+      "seo": {
+        "title": "Build an MCP Server in TypeScript (2026 SDK v2 Guide)",
+        "description": "Step-by-step Model Context Protocol (MCP) guide: build a TypeScript MCP server with SDK v2, test in MCP Inspector and connect VS Code, Cursor & Claude Code."
+      }
     },
     {
       "slug": "20-linux-commands-every-developer-should-know",
       "title": "20 Linux Commands Every Developer Should Know (2026 Guide)",
-      "description": "Master the 20 essential Linux terminal commands for developers in 2026: navigation, files, grep, find, permissions, processes, networking, ssh, and pipes, with real examples.",
+      "description": "Master 20 essential Linux terminal commands for developers: navigation, files, grep, find, permissions, processes, curl, ssh and pipes with examples.",
       "excerpt": "Servers, Docker containers and CI pipelines all run Linux. This practical guide covers the 20 terminal commands you will use every week, with pipes, permissions and common mistakes.",
       "author": "Veeresh Bashetti",
       "date": "2026-12-12",
@@ -257,12 +289,16 @@
         "DevOps",
         "Ubuntu",
         "2026"
-      ]
+      ],
+      "seo": {
+        "title": "20 Linux Commands Every Developer Should Know (2026)",
+        "description": "Master 20 essential Linux terminal commands for developers: navigation, files, grep, find, permissions, processes, curl, ssh and pipes with examples."
+      }
     },
     {
       "slug": "docker-for-beginners-10-commands-and-concepts",
       "title": "Docker for Beginners: 10 Commands & Concepts Every Developer Needs (2026)",
-      "description": "Learn Docker from scratch in 10 practical steps: images vs containers, Dockerfile, volumes, port mapping, Docker Compose, and debugging commands with real terminal output.",
+      "description": "Learn Docker from scratch in 10 steps: images vs containers, Dockerfile best practices, volumes, port mapping, Docker Compose & debugging commands.",
       "excerpt": "Stop saying 'it works on my machine.' This beginner-friendly guide walks through the 10 Docker concepts and commands you actually use when containerizing Django, Python, Node, and React apps.",
       "author": "Veeresh Bashetti",
       "date": "2026-12-11",
@@ -285,12 +321,16 @@
         "Django",
         "Web Development",
         "2026"
-      ]
+      ],
+      "seo": {
+        "title": "Docker for Beginners: 10 Commands & Concepts (2026)",
+        "description": "Learn Docker from scratch in 10 steps: images vs containers, Dockerfile best practices, volumes, port mapping, Docker Compose & debugging commands."
+      }
     },
     {
       "slug": "15-git-commands-every-developer-should-know",
       "title": "15 Git Commands Every Developer Should Know (2026 Guide)",
-      "description": "15 essential Git commands and workflows every developer needs: status, switch, restore, rebase, cherry-pick, bisect, reflog, and safe force-pushing, with real terminal output and common traps.",
+      "description": "Master 15 daily Git commands and workflows: status, switch, restore, rebase, stash, cherry-pick, bisect, reflog and safe force-pushing with examples.",
       "excerpt": "Most Git cheat sheets list git init, add, commit, push and stop. This guide walks through the 15 commands you actually use on real projects — including undoing mistakes safely with restore, reflog, and --force-with-lease.",
       "author": "Veeresh Bashetti",
       "date": "2026-12-10",
@@ -312,7 +352,11 @@
         "Web Development",
         "Learn to Code",
         "2026"
-      ]
+      ],
+      "seo": {
+        "title": "15 Git Commands Every Developer Should Know (2026)",
+        "description": "Master 15 daily Git commands and workflows: status, switch, restore, rebase, stash, cherry-pick, bisect, reflog and safe force-pushing with examples."
+      }
     },
     {
       "slug": "best-chrome-extensions-for-developers-2026",
@@ -342,7 +386,7 @@
     {
       "slug": "12-ways-to-build-faster-react-apps",
       "title": "12 Practical Ways to Build Faster React Apps (2026 Guide)",
-      "description": "12 practical React performance tips: measure first, keep state local, memo, useCallback, useMemo, code splitting, list virtualization, Server Components and the React Compiler, with code and common traps.",
+      "description": "12 practical React performance tips: profile first, keep state local, memo, code splitting, list virtualization, Server Components & React Compiler.",
       "excerpt": "Most React performance lists say 'use memo' and stop. This guide walks through 12 practical techniques in the order you should apply them, shows the code, explains when each one backfires, and covers where React Compiler changes the advice.",
       "author": "Veeresh Bashetti",
       "date": "2026-10-20",
@@ -365,7 +409,11 @@
         "Frontend",
         "Learn to Code",
         "2026"
-      ]
+      ],
+      "seo": {
+        "title": "12 Ways to Build Faster React Apps (2026 Guide)",
+        "description": "12 practical React performance tips: profile first, keep state local, memo, code splitting, list virtualization, Server Components & React Compiler."
+      }
     },
     {
       "slug": "15-sql-queries-every-developer-should-know",
@@ -490,7 +538,7 @@
     {
       "slug": "react-state-12-things-every-developer-should-know",
       "title": "React State Explained: 12 Rules Every Developer Should Know (2026)",
-      "description": "Most React bugs are state bugs. Learn 12 rules on where state lives, how updates work, and when to use Context, reducers, server-state tools or a global store.",
+      "description": "React state explained in 12 rules: keep state local, derive instead of store, treat updates as immutable, and know when to use useReducer or Context.",
       "tag": "react",
       "category": "tech",
       "excerpt": "Most React bugs are state bugs. These 12 rules cover where state should live, how updates really work, how to structure it, and when Context, useReducer, server-state tools or a global store are the right call, with code, free videos and a checklist.",
@@ -511,7 +559,11 @@
       ],
       "date": "2026-10-01",
       "lastModified": "2026-10-01",
-      "featured": false
+      "featured": false,
+      "seo": {
+        "title": "React State Explained: 12 Rules for Developers (2026)",
+        "description": "React state explained in 12 rules: keep state local, derive instead of store, treat updates as immutable, and know when to use useReducer or Context."
+      }
     },
     {
       "slug": "frontend-developer-roadmap-2026-learn-in-this-order",
@@ -542,7 +594,7 @@
     {
       "slug": "indian-govt-websites-no-structure",
       "title": "Why Indian Government Websites Have a Structure Problem",
-      "description": "Indian government websites don't just have a design problem. Explore the missing design systems, outdated data models and post-launch neglect behind them, and how to fix it.",
+      "description": "Indian government websites face deeper structural issues than UI: missing design systems, outdated data models and post-launch neglect—plus how to fix them.",
       "tag": "GovTech",
       "category": "tech",
       "excerpt": "This isn't about one ugly government form. It's a pattern across many Indian government websites: no design system, no data model that keeps up with policy, and no process to revisit anything after launch. Here is why it is fixable.",
@@ -562,7 +614,11 @@
       ],
       "date": "2026-08-30",
       "lastModified": "2026-08-30",
-      "featured": false
+      "featured": false,
+      "seo": {
+        "title": "Why Indian Government Websites Lack Structure (Case Study)",
+        "description": "Indian government websites face deeper structural issues than UI: missing design systems, outdated data models and post-launch neglect—plus how to fix them."
+      }
     },
     {
       "slug": "toxic-movie-yash-2026-review",

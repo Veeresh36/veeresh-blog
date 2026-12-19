@@ -1,7 +1,7 @@
 ---
 title: "Building a Streaming AI Chat UI in React (2026): SSE, ReadableStreams & 60 FPS Token Rendering"
 slug: "building-streaming-ai-chat-ui-react-2026"
-description: "A production guide to building high-performance streaming AI chat interfaces in React 19: Server-Sent Events (SSE), ReadableStream readers, AbortController, requestAnimationFrame token throttling, and flicker-free Markdown rendering."
+description: "Build a production streaming AI chat UI in React 19: Server-Sent Events (SSE), ReadableStream readers, AbortController & 60 FPS token batching."
 excerpt: "When an LLM outputs 80 tokens per second, naive React setState calls freeze your browser. Learn how to build a production-grade streaming AI chat UI in React with SSE, cancelable streams, smart auto-scroll, and 60 FPS token batching."
 author: "Veeresh Bashetti"
 date: "2026-12-17"
@@ -31,8 +31,8 @@ tags:
   - 2026
 
 seo:
-  title: "Building a Streaming AI Chat UI in React (2026 Guide)"
-  description: "Learn how to build a production streaming AI chat UI in React: Server-Sent Events (SSE), ReadableStreams, AbortController, and 60 FPS token rendering."
+  title: "Streaming AI Chat UI in React (2026): SSE & 60 FPS Guide"
+  description: "Build a production streaming AI chat UI in React 19: Server-Sent Events (SSE), ReadableStream readers, AbortController & 60 FPS token batching."
   focusKeyword: "streaming ai chat ui react"
   keywords:
     - streaming ai chat ui react

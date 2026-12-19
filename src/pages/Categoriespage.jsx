@@ -318,7 +318,7 @@ const CategoryCard = ({ group, dark, delay }) => {
 
         {/* Posts list */}
         <div className="flex-1">
-          {group.posts.map((p, i) => (
+          {group.posts.map((p) => (
             <PostMiniCard key={p.slug} post={p} dark={dark} accent={group.accent} />
           ))}
         </div>

@@ -461,21 +461,21 @@ export const StayUpdated = () => {
 };
 
 // ─── More to read: premium card grid ─────────────────────────
+const PostThumb = ({ p, className }) => (
+    <div className={`relative overflow-hidden ${className}`} style={p.gradientStyle}>
+        {p.image ? (
+            <img src={p.image} alt={p.title} loading="lazy" decoding="async" className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+        ) : (
+            <span className="absolute inset-0 flex items-center justify-center text-5xl">{p.emoji}</span>
+        )}
+    </div>
+);
+
 export const MoreToRead = ({ posts, onReadAll }) => {
     const latest = useMemo(() => [...posts].sort((a, b) => new Date(b.date) - new Date(a.date)).slice(0, 5), [posts]);
     if (latest.length === 0) return null;
     const [first, ...rest] = latest;
     const fmt = (d) => (d ? new Date(d).toLocaleDateString("en-IN", { year: "numeric", month: "short", day: "numeric" }) : "");
-
-    const Thumb = ({ p, className }) => (
-        <div className={`relative overflow-hidden ${className}`} style={p.gradientStyle}>
-            {p.image ? (
-                <img src={p.image} alt={p.title} loading="lazy" decoding="async" className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
-            ) : (
-                <span className="absolute inset-0 flex items-center justify-center text-5xl">{p.emoji}</span>
-            )}
-        </div>
-    );
 
     return (
         <section aria-labelledby="latest-heading" className="py-24 px-6">
@@ -495,7 +495,7 @@ export const MoreToRead = ({ posts, onReadAll }) => {
 
                 <div className="grid gap-6 lg:grid-cols-5">
                     <Link to={`/blog/${first.slug}`} className="group lg:col-span-3 rounded-[26px] overflow-hidden bg-white border border-[#E8E0D5] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_28px_60px_-18px_rgba(26,22,18,.28)]">
-                        <Thumb p={first} className="aspect-video" />
+                        <PostThumb p={first} className="aspect-video" />
                         <div className="p-7">
                             <div className="flex items-center gap-3 mb-3">
                                 <span className="rounded-full bg-[#FFF0F0] text-[#E60023] text-[11px] font-bold uppercase tracking-widest px-3 py-1">Newest</span>
@@ -509,7 +509,7 @@ export const MoreToRead = ({ posts, onReadAll }) => {
                     <div className="lg:col-span-2 grid gap-4">
                         {rest.map((p) => (
                             <Link key={p.slug} to={`/blog/${p.slug}`} className="group grid grid-cols-[132px_1fr] gap-4 items-center rounded-2xl bg-white border border-[#E8E0D5] p-3 transition-all duration-300 hover:-translate-y-1 hover:border-[#1A1612] hover:shadow-xl">
-                                <Thumb p={p} className="aspect-[4/3] rounded-xl" />
+                                <PostThumb p={p} className="aspect-[4/3] rounded-xl" />
                                 <div className="pr-2">
                                     <p className="text-[10px] font-bold uppercase tracking-widest text-[#E60023] mb-1">{p.category}</p>
                                     <h3 className="font-semibold text-[0.95rem] leading-snug text-[#1A1612] line-clamp-3 group-hover:text-[#E60023] transition-colors">{p.title}</h3>

@@ -1,7 +1,7 @@
 ---
 title: "15 Git Commands Every Developer Should Know (2026 Guide)"
 slug: "15-git-commands-every-developer-should-know"
-description: "15 essential Git commands and workflows every developer needs: status, switch, restore, rebase, cherry-pick, bisect, reflog, and safe force-pushing, with real terminal output and common traps."
+description: "Master 15 daily Git commands and workflows: status, switch, restore, rebase, stash, cherry-pick, bisect, reflog and safe force-pushing with examples."
 excerpt: "Most Git cheat sheets list git init, add, commit, push and stop. This guide walks through the 15 commands you actually use on real projects — including undoing mistakes safely with restore, reflog, and --force-with-lease."
 author: "Veeresh Bashetti"
 date: "2026-12-10"
@@ -28,8 +28,8 @@ tags:
   - 2026
 
 seo:
-  title: "15 Git Commands Every Developer Should Know (2026 Guide)"
-  description: "Master the 15 Git commands developers use daily: switch, restore, rebase, stash, cherry-pick, bisect, reflog, and safe force-pushing with examples."
+  title: "15 Git Commands Every Developer Should Know (2026)"
+  description: "Master 15 daily Git commands and workflows: status, switch, restore, rebase, stash, cherry-pick, bisect, reflog and safe force-pushing with examples."
   focusKeyword: "git commands every developer should know"
   keywords:
     - git commands every developer should know

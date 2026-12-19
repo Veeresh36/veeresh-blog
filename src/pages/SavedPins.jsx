@@ -1,6 +1,5 @@
-import { useState, useEffect, useMemo } from "react";
+import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
-import { useSaved } from "../App";
 
 
 // ─── MINIMAL DESIGN ICONS ────────────────────────────────────
@@ -28,7 +27,6 @@ const resolveInlineGradient = (idx) => {
 export default function SavedPins() {
     const [savedPosts, setSavedPosts] = useState([]);
     const [loading, setLoading] = useState(true);
-    const { saved, toggleSave } = useSaved();
 
 
     useEffect(() => {

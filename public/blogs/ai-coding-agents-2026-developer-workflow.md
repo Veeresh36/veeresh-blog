@@ -1,7 +1,7 @@
 ---
 title: "AI Coding Agents in 2026: Real Developer Workflow (Cursor, Claude Code, Antigravity)"
 slug: "ai-coding-agents-2026-developer-workflow"
-description: "How developers actually use AI coding agents in 2026: Cursor for inline edits, Claude Code for terminal refactors, and Google Antigravity 2.0 for parallel tasks and browser verification — with CLAUDE.md, git worktrees, and common traps."
+description: "Practical 2026 guide to AI coding agents: when to use Cursor, Claude Code and Google Antigravity, plus git worktrees, rules and verification loops."
 excerpt: "Autocomplete was 2024. In 2026, AI coding agents read whole repos, run tests, and verify UI in a browser. Here is the exact daily workflow using Cursor, Claude Code, and Google Antigravity without drowning in messy AI code."
 author: "Veeresh Bashetti"
 date: "2026-12-15"
@@ -30,8 +30,8 @@ tags:
   - 2026
 
 seo:
-  title: "AI Coding Agents in 2026: Cursor, Claude Code & Antigravity Workflow"
-  description: "Practical 2026 guide to AI coding agents: when to use Cursor, Claude Code, and Google Antigravity 2.0, plus CLAUDE.md, git worktrees, and verification loops."
+  title: "AI Coding Agents (2026): Cursor, Claude Code & Antigravity"
+  description: "Practical 2026 guide to AI coding agents: when to use Cursor, Claude Code and Google Antigravity, plus git worktrees, rules and verification loops."
   focusKeyword: "ai coding agents 2026"
   keywords:
     - ai coding agents 2026

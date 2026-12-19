@@ -1,7 +1,7 @@
 ---
 title: "20 Linux Commands Every Developer Should Know (2026 Guide)"
 slug: "20-linux-commands-every-developer-should-know"
-description: "Master the 20 essential Linux terminal commands for developers in 2026: navigation, files, grep, find, permissions, processes, networking, ssh, and pipes, with real examples and common mistakes."
+description: "Master 20 essential Linux terminal commands for developers: navigation, files, grep, find, permissions, processes, curl, ssh and pipes with examples."
 excerpt: "Servers, Docker containers, CI pipelines and cloud VMs all run Linux. This practical guide covers the 20 terminal commands you will actually use every week, with real examples, pipes, permissions and the mistakes that bite beginners."
 author: "Veeresh Bashetti"
 date: "2026-12-12"
@@ -31,7 +31,7 @@ tags:
 
 seo:
   title: "20 Linux Commands Every Developer Should Know (2026)"
-  description: "Learn the 20 most useful Linux commands for developers in 2026: ls, cd, grep, find, chmod, ps, kill, curl, ssh, pipes and more, with real examples."
+  description: "Master 20 essential Linux terminal commands for developers: navigation, files, grep, find, permissions, processes, curl, ssh and pipes with examples."
   focusKeyword: "linux commands for developers"
   keywords:
     - linux commands for developers

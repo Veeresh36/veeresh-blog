@@ -3,7 +3,7 @@ title: "Indian Government Websites Don't Just Have a Design Problem. They Have a
 slug: "indian-govt-websites-no-structure"
 category: "Web Development"
 emoji: "🏛️"
-description: "A close look at Karnataka's teacher recruitment portal — its layout, its data model, and how well it keeps up with policy — as a case study in what 'no structure' actually looks like in a live government website, and why the fix runs deeper than the frontend."
+description: "Indian government websites face deeper structural issues than UI: missing design systems, outdated data models and post-launch neglect—plus how to fix them."
 excerpt: "This isn't about one ugly government form. It's a close read of one live portal — no design system, a data model that hasn't kept up with policy, no process for revisiting anything after launch — and what that suggests about how these systems get built."
 date: "2026-08-30"
 lastModified: "2026-08-30"
@@ -28,8 +28,8 @@ tags:
   - Portfolio
 
 seo:
-  title: "Why Many Indian Government Websites Lack Structure — A Pattern Worth Examining"
-  description: "Indian government websites often look outdated one at a time — but the deeper issue is a structure problem, in layout, in data, and in how systems keep up with policy. Using Karnataka's teacher recruitment portal as a case study, here's what's actually observable and why it matters."
+  title: "Why Indian Government Websites Lack Structure (Case Study)"
+  description: "Indian government websites face deeper structural issues than UI: missing design systems, outdated data models and post-launch neglect—plus how to fix them."
   canonicalUrl: "https://www.veereshbashetti.com/blog/indian-govt-websites-no-structure"
   robots: "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
   googlebot: "index, follow"

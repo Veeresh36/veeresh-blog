@@ -1,7 +1,7 @@
 ---
 title: "7 New JavaScript Features in ES2026 Every Developer Should Know (With Examples)"
 slug: "javascript-es2026-new-features-guide"
-description: "A practical 2026 developer guide to all 7 official ECMAScript 2026 (ES2026) features: Array.fromAsync(), Map.prototype.getOrInsert(), Uint8Array Base64 & Hex methods, Error.isError(), Math.sumPrecise(), Iterator.concat(), and JSON.rawJSON()."
+description: "Learn all 7 official ES2026 features: Array.fromAsync, Map.getOrInsert, Uint8Array Base64/Hex, Math.sumPrecise, Error.isError, Iterator.concat & JSON.rawJSON."
 excerpt: "ECMAScript 2026 (ES2026) is officially final—and it quietly deletes dozens of utility helpers you have been copy-pasting for years. Here are all 7 ratified JavaScript features with real before-and-after code, outputs, and common traps."
 author: "Veeresh Bashetti"
 date: "2026-12-18"
@@ -30,8 +30,8 @@ tags:
   - 2026
 
 seo:
-  title: "7 New JavaScript Features in ES2026 (With Real Code Examples)"
-  description: "Learn all 7 official JavaScript ES2026 features ratified in ECMA-262 17th Edition: Array.fromAsync, Map.getOrInsert, Uint8Array Base64/Hex, Math.sumPrecise, Error.isError, Iterator.concat, and JSON.rawJSON."
+  title: "7 New JavaScript ES2026 Features (With Code Examples)"
+  description: "Learn all 7 official ES2026 features: Array.fromAsync, Map.getOrInsert, Uint8Array Base64/Hex, Math.sumPrecise, Error.isError, Iterator.concat & JSON.rawJSON."
   focusKeyword: "javascript es2026 new features"
   keywords:
     - javascript es2026 new features

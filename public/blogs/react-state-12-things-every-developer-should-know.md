@@ -1,7 +1,7 @@
 ---
 title: "12 Things Every React Developer Should Know About State (2026 Guide)"
 slug: "react-state-12-things-every-developer-should-know"
-description: "React state explained in 12 rules: keep it local, derive instead of store, treat it as immutable, and know when to use useReducer, Context or a global store."
+description: "React state explained in 12 rules: keep state local, derive instead of store, treat updates as immutable, and know when to use useReducer or Context."
 excerpt: "Most React bugs are state bugs. These 12 rules cover where state should live, how updates really work, how to structure it, and when Context, reducers, server-state tools or a global store are the right call, with code, free videos and a checklist."
 author: "Veeresh Bashetti"
 date: "2026-10-01"
@@ -36,8 +36,8 @@ tags:
   - 2026
 
 seo:
-  title: "12 Things Every React Developer Should Know About State"
-  description: "React state explained in 12 rules: keep it local, derive instead of store, treat it as immutable, and know when to use useReducer, Context or a global store."
+  title: "React State Explained: 12 Rules for Developers (2026)"
+  description: "React state explained in 12 rules: keep state local, derive instead of store, treat updates as immutable, and know when to use useReducer or Context."
   focusKeyword: "react state management"
   keywords:
     - react state management

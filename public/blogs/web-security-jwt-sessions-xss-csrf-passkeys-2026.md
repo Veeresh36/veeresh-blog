@@ -1,7 +1,7 @@
 ---
 title: "Web Security for Developers in 2026: JWT vs Sessions, XSS, CSRF & Passkeys"
 slug: "web-security-jwt-sessions-xss-csrf-passkeys-2026"
-description: "A practical 2026 web security guide for developers: JWT vs server sessions, HttpOnly cookies vs localStorage, XSS, CSRF, Broken Access Control (OWASP A01), and Passkeys (WebAuthn) with working JavaScript and Django examples."
+description: "Practical 2026 web security guide: JWT vs cookie sessions, XSS & CSRF defenses, OWASP Broken Access Control and WebAuthn Passkeys with JS & Django code."
 excerpt: "Most web security tutorials throw acronyms at you and stop. This practical 2026 guide explains JWT vs sessions, why localStorage tokens get stolen via XSS, how CSRF works, OWASP Broken Access Control, and how Passkeys fit in—with real JavaScript and Python code."
 author: "Veeresh Bashetti"
 date: "2026-12-16"
@@ -31,8 +31,8 @@ tags:
   - 2026
 
 seo:
-  title: "Web Security for Developers (2026): JWT vs Sessions, XSS, CSRF & Passkeys"
-  description: "Master web app security in 2026: JWT vs cookie sessions, XSS & CSRF protection, OWASP Broken Access Control, and WebAuthn Passkeys with JavaScript and Django code."
+  title: "Web Security (2026): JWT vs Sessions, XSS, CSRF & Passkeys"
+  description: "Practical 2026 web security guide: JWT vs cookie sessions, XSS & CSRF defenses, OWASP Broken Access Control and WebAuthn Passkeys with JS & Django code."
   focusKeyword: "web security for developers"
   keywords:
     - web security for developers

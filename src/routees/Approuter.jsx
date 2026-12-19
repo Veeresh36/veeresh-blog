@@ -1,3 +1,4 @@
+/* eslint-disable react-refresh/only-export-components */
 import { Suspense, lazy } from "react"
 import App from "../App.jsx"
 import SEO from "../components/SEO.jsx"
@@ -77,7 +78,14 @@ export const routes = [
                                 tags: fm.tags?.length ? fm.tags : entry.tags,
                                 date: published,
                                 updated: modified,
-                                seo: { title: entry.title, description: entry.description, ...(entry.noindex ? { robots: "noindex, follow" } : {}), ...fm.seo },
+                                seo: {
+                                    title: entry.seo?.title || entry.title,
+                                    description: entry.seo?.description || entry.description,
+                                    ...(entry.noindex ? { robots: "noindex, follow" } : {}),
+                                    ...fm.seo,
+                                    ...(entry.seo?.title ? { title: entry.seo.title } : {}),
+                                    ...(entry.seo?.description ? { description: entry.seo.description } : {}),
+                                },
                             },
                         },
                     };

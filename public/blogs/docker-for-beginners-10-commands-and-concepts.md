@@ -1,7 +1,7 @@
 ---
 title: "Docker for Beginners: 10 Commands & Concepts Every Developer Needs (2026)"
 slug: "docker-for-beginners-10-commands-and-concepts"
-description: "Learn Docker from scratch in 10 practical steps: images vs containers, Dockerfile, multi-stage builds, volumes, port mapping, networking, Docker Compose, and debugging commands with real terminal output."
+description: "Learn Docker from scratch in 10 steps: images vs containers, Dockerfile best practices, volumes, port mapping, Docker Compose & debugging commands."
 excerpt: "Stop saying 'it works on my machine.' This deep, beginner-friendly guide walks through the 10 Docker concepts and commands you actually use when containerizing Django, Python, Node, and React apps — with common traps, multi-stage builds, and a real Compose stack."
 author: "Veeresh Bashetti"
 date: "2026-12-11"
@@ -32,8 +32,8 @@ tags:
   - 2026
 
 seo:
-  title: "Docker for Beginners: 10 Commands & Concepts (2026 Guide)"
-  description: "Complete Docker tutorial for beginners in 2026: images vs containers, Dockerfile best practices, .dockerignore, volumes, port mapping, Docker Compose, and debugging commands."
+  title: "Docker for Beginners: 10 Commands & Concepts (2026)"
+  description: "Learn Docker from scratch in 10 steps: images vs containers, Dockerfile best practices, volumes, port mapping, Docker Compose & debugging commands."
   focusKeyword: "docker for beginners"
   keywords:
     - docker for beginners

@@ -1,7 +1,7 @@
 ---
 title: "Model Context Protocol (MCP) in 2026: Build Your First TypeScript Server (SDK v2)"
 slug: "mcp-model-context-protocol-typescript-server-guide"
-description: "Learn how to build an MCP server in TypeScript using SDK v2 (@modelcontextprotocol/server): tools, resources, prompts, stdio vs Streamable HTTP, MCP Inspector testing, and VS Code, Cursor & Claude Code setup."
+description: "Step-by-step Model Context Protocol (MCP) guide: build a TypeScript MCP server with SDK v2, test in MCP Inspector and connect VS Code, Cursor & Claude Code."
 excerpt: "Every major AI coding tool now speaks Model Context Protocol, and TypeScript SDK v2 changed how servers are built. This step-by-step guide walks through building a real MCP server with @modelcontextprotocol/server, testing it with MCP Inspector, and plugging it into your editor."
 author: "Veeresh Bashetti"
 date: "2026-12-13"
@@ -30,7 +30,7 @@ tags:
 
 seo:
   title: "Build an MCP Server in TypeScript (2026 SDK v2 Guide)"
-  description: "Step-by-step guide to Model Context Protocol (MCP) in 2026: build a TypeScript MCP server with @modelcontextprotocol/server, test with MCP Inspector, and deploy over stdio or Streamable HTTP."
+  description: "Step-by-step Model Context Protocol (MCP) guide: build a TypeScript MCP server with SDK v2, test in MCP Inspector and connect VS Code, Cursor & Claude Code."
   focusKeyword: "build mcp server typescript"
   keywords:
     - build mcp server typescript

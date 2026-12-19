@@ -236,25 +236,30 @@ export default function CategoryPage() {
     // the clipped-title / missing-breadcrumb bug in the "Pinterest Picks"
     // screenshot. "instant" avoids fighting with the reveal animations
     // below, which expect to start from the top of the page. ───
-    useEffect(() => {
-        window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    const [prevCategorySlug, setPrevCategorySlug] = useState(categorySlug);
+    if (prevCategorySlug !== categorySlug) {
+        setPrevCategorySlug(categorySlug);
         setSearchQuery("");
-    }, [categorySlug]);
-
-    // ─── Data: match on post.category (slugified), falling back to tags ───
-    useEffect(() => {
         if (initialPosts !== null) {
             setPosts(initialPosts);
             setLoading(false);
             setError(null);
-            return;
         }
+    }
+
+    useEffect(() => {
+        window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    }, [categorySlug]);
+
+    // ─── Data: match on post.category (slugified), falling back to tags ───
+    useEffect(() => {
+        if (initialPosts !== null) return;
 
         let active = true;
-        setLoading(true);
-        setError(null);
 
         (async () => {
+            setLoading(true);
+            setError(null);
             try {
                 const res = await fetch("/blogs/manifest.json");
                 if (!res.ok) throw new Error("request-failed");
