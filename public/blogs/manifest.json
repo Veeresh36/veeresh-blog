@@ -1,6 +1,40 @@
 {
   "posts": [
     {
+      "slug": "core-web-vitals-guide-2026-inp-lcp-cls",
+      "title": "Core Web Vitals in 2026: The Complete INP, LCP & CLS Optimization Guide (With scheduler.yield & LoAF)",
+      "description": "Master Google's Core Web Vitals in 2026: fix Interaction to Next Paint (INP) with scheduler.yield(), diagnose with LoAF API, optimize LCP sub-parts & prevent CLS.",
+      "excerpt": "Passing Core Web Vitals in 2026 requires more than compressing images. With INP officially replacing FID and the Long Animation Frames (LoAF) API landing in modern browsers, here is the complete developer blueprint to diagnose and fix INP, LCP, and CLS.",
+      "author": "Veeresh Bashetti",
+      "date": "2026-12-19",
+      "lastModified": "2026-12-19",
+      "category": "tech",
+      "tag": "performance",
+      "emoji": "⚡",
+      "gradient": "from-[#0B1519] to-[#0A382C]",
+      "readingTime": "18 min read",
+      "meta": "18 min read · 19 December 2026 · Tested on Chrome 132+, Firefox 142+ & Safari 18.2+, W3C specs verified",
+      "featured": true,
+      "image": "https://www.veereshbashetti.com/images/core-web-vitals-guide-2026-inp-lcp-cls.webp",
+      "imageAlt": "Core Web Vitals 2026 guide thumbnail featuring Veeresh Bashetti, INP, LCP, and CLS speed metrics with scheduler.yield()",
+      "tags": [
+        "Core Web Vitals",
+        "Web Performance",
+        "INP",
+        "LCP",
+        "CLS",
+        "JavaScript",
+        "Frontend Development",
+        "scheduler.yield",
+        "LoAF API",
+        "2026"
+      ],
+      "seo": {
+        "title": "Core Web Vitals in 2026: INP, LCP & CLS Optimization Guide",
+        "description": "Learn how to pass Core Web Vitals in 2026: fix INP with scheduler.yield(), diagnose with the LoAF API, optimize LCP load phases, and eliminate layout shift."
+      }
+    },
+    {
       "slug": "javascript-es2026-new-features-guide",
       "title": "7 New JavaScript Features in ES2026 Every Developer Should Know (With Examples)",
       "description": "Learn all 7 official ES2026 features: Array.fromAsync, Map.getOrInsert, Uint8Array Base64/Hex, Math.sumPrecise, Error.isError, Iterator.concat & JSON.rawJSON.",

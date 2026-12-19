@@ -5,8 +5,16 @@
   <link>https://www.veereshbashetti.com</link>
   <description>Practical Python, Django, React and SQL guides for beginner developers.</description>
   <language>en-in</language>
-  <lastBuildDate>Fri, 18 Dec 2026 00:00:00 GMT</lastBuildDate>
+  <lastBuildDate>Sat, 19 Dec 2026 00:00:00 GMT</lastBuildDate>
   <atom:link href="https://www.veereshbashetti.com/rss.xml" rel="self" type="application/rss+xml"/>
+
+  <item>
+    <title>Core Web Vitals in 2026: The Complete INP, LCP &amp; CLS Optimization Guide (With scheduler.yield &amp; LoAF)</title>
+    <link>https://www.veereshbashetti.com/blog/core-web-vitals-guide-2026-inp-lcp-cls</link>
+    <guid>https://www.veereshbashetti.com/blog/core-web-vitals-guide-2026-inp-lcp-cls</guid>
+    <pubDate>Sat, 19 Dec 2026 00:00:00 GMT</pubDate>
+    <description>Master Google&apos;s Core Web Vitals in 2026: fix Interaction to Next Paint (INP) with scheduler.yield(), diagnose with LoAF API, optimize LCP sub-parts &amp; prevent CLS.</description>
+  </item>
 
   <item>
     <title>7 New JavaScript Features in ES2026 Every Developer Should Know (With Examples)</title>
@@ -238,14 +246,6 @@
     <guid>https://www.veereshbashetti.com/blog/how-i-actually-use-ai-every-day-as-a-developer-2026</guid>
     <pubDate>Thu, 23 Jul 2026 00:00:00 GMT</pubDate>
     <description>A real developer&apos;s AI workflow in 2026: how tools fit into a workday, where they save time and where they quietly waste it. Not another tools list.</description>
-  </item>
-
-  <item>
-    <title>Are AI Jobs in Demand in 2026? What Hiring Data Shows</title>
-    <link>https://www.veereshbashetti.com/blog/are-ai-jobs-in-demand-2026</link>
-    <guid>https://www.veereshbashetti.com/blog/are-ai-jobs-in-demand-2026</guid>
-    <pubDate>Mon, 20 Jul 2026 00:00:00 GMT</pubDate>
-    <description>Are AI jobs in demand in 2026? Role-by-role and region-by-region hiring data, so you can stop guessing and plan your career.</description>
   </item>
 </channel>
 </rss>
