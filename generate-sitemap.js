@@ -69,6 +69,12 @@ const staticRoutes = [
         priority: "0.3",
         changefreq: "yearly",
     },
+    {
+        url: "/sitemap",
+        lastmod: TODAY,
+        priority: "0.5",
+        changefreq: "weekly",
+    },
 ];
 
 const formatDate = (date) => {

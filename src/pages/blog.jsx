@@ -458,7 +458,7 @@ const SEOHead = ({ posts = [] }) => {
                 "sameAs": [
                     "https://github.com/Veeresh36",
                     "https://www.linkedin.com/in/veeresh-bashetti",
-                    // add X, YouTube, dev.to, Instagram here if you have them
+                    "https://in.pinterest.com/veereshbbashetti/",
                 ],
             },
             {
@@ -887,8 +887,8 @@ const Hero = ({
                         <Typewriter texts={TYPEWRITER_TEXTS} />
                     </h1>
 
-                    <p className="text-[1.05rem] text-[#7A6E64] leading-[1.8] max-w-[490px] mb-8 font-light animate-fadeUp delay-300">
-                        Step-by-step Python, Django, React and SQL tutorials with tested code, real examples and free resources, written by a working web developer from India.
+                    <p className="text-[1.05rem] text-[#7A6E64] leading-[1.8] max-w-[520px] mb-8 font-light animate-fadeUp delay-300">
+                        Veeresh Bashetti is a developer-focused technology blog sharing practical Python, Django, React, JavaScript and web development tutorials, coding guides and real-world developer experiences for beginners.
                     </p>
 
                     {/* CTA buttons with magnetic effect */}
@@ -991,6 +991,8 @@ const Hero = ({
                                             <img
                                                 src={post.image}
                                                 alt={post.title}
+                                                width={460}
+                                                height={220}
                                                 className="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
                                                 loading="eager"
                                             />
@@ -1113,7 +1115,7 @@ const BlogCard = ({ post, featured = false, index = 0 }) => {
                         ...(post.gradientStyle || { background: "#F2EDE4" }),
                     }}>
                     {post.image && !imgError ? (
-                        <img src={post.image} alt={post.title} className="card-thumb-img" loading="lazy" decoding="async" fetchPriority="low"
+                        <img src={post.image} alt={post.title} width={420} height={315} className="card-thumb-img" loading="lazy" decoding="async" fetchPriority="low"
                             onError={() => setImgError(true)} />
                     ) : (
                         <div className="w-full h-full flex items-center justify-center text-5xl">
@@ -2071,6 +2073,8 @@ const NewPostsPopup = ({ posts }) => {
                             key={active.slug}
                             src={active.image}
                             alt={active.title}
+                            width={480}
+                            height={270}
                             className="w-full h-full"
                             style={{ objectFit: "contain", animation: "popupImgFade 0.5s ease both" }}
                         />
@@ -2146,7 +2150,7 @@ const NewPostsPopup = ({ posts }) => {
                                             opacity: i === activeIdx ? 1 : 0.55,
                                         }}
                                     >
-                                        {p.image && <img src={p.image} alt={p.title || "Post thumbnail"} className="w-full h-full" style={{ objectFit: "cover" }} />}
+                                        {p.image && <img src={p.image} alt={p.title || "Post thumbnail"} width={64} height={36} className="w-full h-full" style={{ objectFit: "cover" }} />}
                                     </button>
                                 ))}
                             </div>

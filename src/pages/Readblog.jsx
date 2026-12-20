@@ -1370,6 +1370,8 @@ const AuthorBioBlock = ({
                 <img
                   src="/images/veeresh-about-blink.gif"
                   alt={name}
+                  width={126}
+                  height={148}
                   onError={() => setImgFailed(true)}
                   style={{
                     margin: 0,
@@ -1776,7 +1778,7 @@ const RelatedCard = ({ post, delay, dark }) => {
       className="rounded-2xl overflow-hidden flex flex-col transition-all duration-300 hover:-translate-y-1"
       style={{ background: dark ? "rgba(255,255,255,0.03)" : "#FFFFFF", border: `1px solid ${dark ? "rgba(255,255,255,0.07)" : "#EAE4DC"}` }}>
       <div className="overflow-hidden bg-neutral-100 dark:bg-neutral-900" style={{ aspectRatio: "16/9" }}>
-        <img src={post.image || "/fallback.jpg"} alt={post.title} loading="lazy"
+        <img src={post.image || "/fallback.jpg"} alt={post.title} width={480} height={270} loading="lazy"
           onError={(e) => { e.currentTarget.src = "/fallback.jpg"; }} decoding="async" fetchPriority="low"
           className="w-full h-full object-cover transition-transform duration-500 hover:scale-105" />
       </div>
@@ -1964,8 +1966,20 @@ const Callout = ({ children, dark }) => {
 // Single place that builds react-markdown overrides (replaces the two duplicated copies).
 function buildMdComponents(dark) {
   return {
+    h1: ({ children, ...props }) => <h2 id={slugToId(flattenNode(children).replace(/\s+/g, " ").trim())} {...props}>{children}</h2>,
     h2: ({ children, ...props }) => <h2 id={slugToId(flattenNode(children).replace(/\s+/g, " ").trim())} {...props}>{children}</h2>,
     h3: ({ children, ...props }) => <h3 id={slugToId(flattenNode(children).replace(/\s+/g, " ").trim())} {...props}>{children}</h3>,
+    img: ({ alt, ...props }) => (
+      <img
+        alt={alt || ""}
+        width={800}
+        height={450}
+        loading="lazy"
+        decoding="async"
+        style={{ height: "auto" }}
+        {...props}
+      />
+    ),
     a: ({ href, children }) => <SmartLink href={href}>{children}</SmartLink>,
     blockquote: ({ children }) => <Callout dark={dark}>{children}</Callout>,
     // wrap tables so wide ones scroll instead of breaking the page
@@ -2412,6 +2426,8 @@ const YouTubeEmbed = ({ id, caption }) => {
           <img decoding="async" fetchPriority="low"
             src={`https://img.youtube.com/vi/${id}/maxresdefault.jpg`}
             alt={caption || "YouTube video"}
+            width={1280}
+            height={720}
             className="w-full h-full object-cover opacity-80 group-hover:opacity-60 transition-opacity duration-300"
             onError={e => { e.currentTarget.src = `https://img.youtube.com/vi/${id}/hqdefault.jpg`; }}
           />
