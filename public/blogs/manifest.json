@@ -1,6 +1,40 @@
 {
   "posts": [
     {
+      "slug": "local-first-web-development-sqlite-wasm-opfs-2026",
+      "title": "Local-First Web Development in 2026: SQLite in the Browser, OPFS & Sync Engines",
+      "description": "Why modern web apps are moving to Local-First architecture in 2026: run SQLite in the browser via WebAssembly, persist raw disk pages with OPFS, and sync with Zero & PowerSync.",
+      "excerpt": "For two decades, web apps treated browsers as thin terminals waiting on remote APIs. In 2026, SQLite compiled to WebAssembly, the Origin Private File System (OPFS), and modern sync engines have turned the browser into a high-performance local database runtime. Here is the complete developer blueprint.",
+      "author": "Veeresh Bashetti",
+      "date": "2026-12-20",
+      "lastModified": "2026-12-20",
+      "category": "tech",
+      "tag": "architecture",
+      "emoji": "⚡",
+      "gradient": "from-[#08151E] to-[#0A2E33]",
+      "readingTime": "19 min read",
+      "meta": "19 min read · 20 December 2026 · Benchmarked across Chrome 132+, Safari 18.2+ & Firefox 135+",
+      "featured": true,
+      "image": "https://www.veereshbashetti.com/images/local-first-web-development-sqlite-wasm-opfs-2026.gif",
+      "imageAlt": "Local-First Web Development in 2026 thumbnail featuring Veeresh Bashetti, SQLite in browser, OPFS disk storage, and real-time sync",
+      "tags": [
+        "Local-First",
+        "SQLite WASM",
+        "OPFS",
+        "Web Development",
+        "WebAssembly",
+        "Offline Sync",
+        "CRDTs",
+        "Frontend Architecture",
+        "IndexedDB vs OPFS",
+        "2026"
+      ],
+      "seo": {
+        "title": "Local-First Web Development in 2026: SQLite WASM & OPFS Guide",
+        "description": "Master local-first web architecture in 2026: run SQLite in the browser via WebAssembly, persist raw disk pages with OPFS, and sync with Zero & PowerSync."
+      }
+    },
+    {
       "slug": "core-web-vitals-guide-2026-inp-lcp-cls",
       "title": "Core Web Vitals in 2026: The Complete INP, LCP & CLS Optimization Guide (With scheduler.yield & LoAF)",
       "description": "Master Google's Core Web Vitals in 2026: fix Interaction to Next Paint (INP) with scheduler.yield(), diagnose with LoAF API, optimize LCP sub-parts & prevent CLS.",
