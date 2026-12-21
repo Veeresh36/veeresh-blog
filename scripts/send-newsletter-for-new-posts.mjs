@@ -6,7 +6,7 @@ const SITE_URL = "https://www.veereshbashetti.com";
 const API_BASE = "https://api.buttondown.com/v1";
 
 function parseArgs(argv) {
-    const args = { slug: "", mode: "send", dryRun: false };
+    const args = { slug: "", mode: "send", dryRun: false, force: false };
     for (let i = 0; i < argv.length; i += 1) {
         const arg = argv[i];
         if (arg === "--slug" && argv[i + 1]) {
@@ -15,6 +15,8 @@ function parseArgs(argv) {
             args.mode = argv[++i].trim();
         } else if (arg === "--dry-run") {
             args.dryRun = true;
+        } else if (arg === "--force") {
+            args.force = true;
         }
     }
     return args;
@@ -84,7 +86,7 @@ function buildEmailBody(post) {
 
 async function main() {
     const apiKey = (process.env.BUTTONDOWN_API_KEY || "").trim();
-    const { slug: explicitSlug, mode, dryRun } = parseArgs(process.argv.slice(2));
+    const { slug: explicitSlug, mode, dryRun, force } = parseArgs(process.argv.slice(2));
 
     const targetSlugs = explicitSlug ? [explicitSlug] : getNewSlugsFromGit();
     if (targetSlugs.length === 0) {
@@ -110,14 +112,15 @@ async function main() {
         process.exit(1);
     }
 
-    const existing = await fetchExistingEmails(apiKey);
+    const existing = force ? new Set() : await fetchExistingEmails(apiKey);
     const desiredStatus = mode === "draft" ? "draft" : "about_to_send";
 
     for (const post of postsToSend) {
         const postUrl = `${SITE_URL}/blog/${post.slug}`;
         const alreadySent =
-            existing.has(post.title.trim()) ||
-            Array.from(existing).some((text) => typeof text === "string" && text.includes(postUrl));
+            !force &&
+            (existing.has(post.title.trim()) ||
+                Array.from(existing).some((text) => typeof text === "string" && text.includes(postUrl)));
 
         if (alreadySent) {
             console.log(`Skipping ${post.slug}: already exists in Buttondown.`);
