@@ -1,6 +1,40 @@
 {
   "posts": [
     {
+      "slug": "webgpu-on-device-ai-browser-llm-transformers-2026",
+      "title": "WebGPU & On-Device AI in 2026: Running LLMs and Transformers in the Browser (Zero Server Costs, 100% Privacy)",
+      "description": "How to run LLMs, speech recognition, and embeddings in the browser using WebGPU, WebLLM, and Transformers.js in 2026: architecture, Web Workers, memory limits, and zero-server AI.",
+      "excerpt": "Every AI feature today sends sensitive user data across the internet to third-party cloud APIs. In 2026, W3C WebGPU, Transformers.js v3, and WebLLM allow developers to run quantized LLMs, Whisper, and embeddings directly on client GPUs with zero server bills and 100% offline privacy. Here is the complete architectural guide.",
+      "author": "Veeresh Bashetti",
+      "date": "2026-12-21",
+      "lastModified": "2026-12-21",
+      "category": "tech",
+      "tag": "ai",
+      "emoji": "🧠",
+      "gradient": "from-[#08171E] to-[#0D3830]",
+      "readingTime": "21 min read",
+      "meta": "21 min read · 21 December 2026 · Tested across Chrome 132+, Safari 26 & Firefox 141+",
+      "featured": true,
+      "image": "https://www.veereshbashetti.com/images/webgpu-on-device-ai-browser-llm-transformers-2026.webp",
+      "imageAlt": "WebGPU & On-Device AI in the Browser 2026 thumbnail featuring Veeresh Bashetti, GPU compute shaders, and in-browser LLMs",
+      "tags": [
+        "WebGPU",
+        "Browser AI",
+        "On-Device AI",
+        "Transformers.js",
+        "WebLLM",
+        "Machine Learning",
+        "JavaScript",
+        "Web Performance",
+        "Frontend Architecture",
+        "2026"
+      ],
+      "seo": {
+        "title": "WebGPU & On-Device AI in 2026: Browser LLMs & Transformers Guide",
+        "description": "Run LLMs and AI models directly in the browser with WebGPU in 2026: zero server costs, sub-10ms token generation, WebLLM, Transformers.js, and privacy-first web apps."
+      }
+    },
+    {
       "slug": "local-first-web-development-sqlite-wasm-opfs-2026",
       "title": "Local-First Web Development in 2026: SQLite in the Browser, OPFS & Sync Engines",
       "description": "Why modern web apps are moving to Local-First architecture in 2026: run SQLite in the browser via WebAssembly, persist raw disk pages with OPFS, and sync with Zero & PowerSync.",

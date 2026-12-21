@@ -23,8 +23,9 @@
 - [Privacy Policy](https://www.veereshbashetti.com/privacy-policy)
 - [Terms](https://www.veereshbashetti.com/terms)
 
-## Guides (37)
+## Guides (38)
 
+- [WebGPU & On-Device AI in 2026: Running LLMs and Transformers in the Browser (Zero Server Costs, 100% Privacy)](https://www.veereshbashetti.com/blog/webgpu-on-device-ai-browser-llm-transformers-2026): How to run LLMs, speech recognition, and embeddings in the browser using WebGPU, WebLLM, and Transformers.js in 2026: architecture, Web Workers, memory limits, and zero-server AI.
 - [Local-First Web Development in 2026: SQLite in the Browser, OPFS & Sync Engines](https://www.veereshbashetti.com/blog/local-first-web-development-sqlite-wasm-opfs-2026): Why modern web apps are moving to Local-First architecture in 2026: run SQLite in the browser via WebAssembly, persist raw disk pages with OPFS, and sync with Zero & PowerSync.
 - [Core Web Vitals in 2026: The Complete INP, LCP & CLS Optimization Guide (With scheduler.yield & LoAF)](https://www.veereshbashetti.com/blog/core-web-vitals-guide-2026-inp-lcp-cls): Master Google's Core Web Vitals in 2026: fix Interaction to Next Paint (INP) with scheduler.yield(), diagnose with LoAF API, optimize LCP sub-parts & prevent CLS.
 - [7 New JavaScript Features in ES2026 Every Developer Should Know (With Examples)](https://www.veereshbashetti.com/blog/javascript-es2026-new-features-guide): Learn all 7 official ES2026 features: Array.fromAsync, Map.getOrInsert, Uint8Array Base64/Hex, Math.sumPrecise, Error.isError, Iterator.concat & JSON.rawJSON.

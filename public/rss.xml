@@ -5,8 +5,16 @@
   <link>https://www.veereshbashetti.com</link>
   <description>Practical Python, Django, React and SQL guides for beginner developers.</description>
   <language>en-in</language>
-  <lastBuildDate>Sun, 20 Dec 2026 00:00:00 GMT</lastBuildDate>
+  <lastBuildDate>Mon, 21 Dec 2026 00:00:00 GMT</lastBuildDate>
   <atom:link href="https://www.veereshbashetti.com/rss.xml" rel="self" type="application/rss+xml"/>
+
+  <item>
+    <title>WebGPU &amp; On-Device AI in 2026: Running LLMs and Transformers in the Browser (Zero Server Costs, 100% Privacy)</title>
+    <link>https://www.veereshbashetti.com/blog/webgpu-on-device-ai-browser-llm-transformers-2026</link>
+    <guid>https://www.veereshbashetti.com/blog/webgpu-on-device-ai-browser-llm-transformers-2026</guid>
+    <pubDate>Mon, 21 Dec 2026 00:00:00 GMT</pubDate>
+    <description>How to run LLMs, speech recognition, and embeddings in the browser using WebGPU, WebLLM, and Transformers.js in 2026: architecture, Web Workers, memory limits, and zero-server AI.</description>
+  </item>
 
   <item>
     <title>Local-First Web Development in 2026: SQLite in the Browser, OPFS &amp; Sync Engines</title>
@@ -238,14 +246,6 @@
     <guid>https://www.veereshbashetti.com/blog/every-http-status-code-explained-with-real-examples</guid>
     <pubDate>Tue, 28 Jul 2026 00:00:00 GMT</pubDate>
     <description>Every HTTP status code that matters, explained with real code: 401 vs 403, 301 vs 302, 404, 500 and more, so your APIs behave predictably.</description>
-  </item>
-
-  <item>
-    <title>5 Common Django Mistakes Beginners Make (and Fixes)</title>
-    <link>https://www.veereshbashetti.com/blog/5-django-mistakes-i-made-as-a-beginner</link>
-    <guid>https://www.veereshbashetti.com/blog/5-django-mistakes-i-made-as-a-beginner</guid>
-    <pubDate>Sun, 26 Jul 2026 00:00:00 GMT</pubDate>
-    <description>5 Django beginner mistakes that break projects, why they happen to almost everyone, and the exact fix for each one, from real experience.</description>
   </item>
 </channel>
 </rss>
