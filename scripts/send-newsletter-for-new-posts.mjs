@@ -135,12 +135,17 @@ async function main() {
             continue;
         }
 
+        const headers = {
+            Authorization: `Token ${apiKey}`,
+            "Content-Type": "application/json",
+        };
+        if (desiredStatus === "about_to_send") {
+            headers["X-Buttondown-Live-Dangerously"] = "true";
+        }
+
         const res = await fetch(`${API_BASE}/emails`, {
             method: "POST",
-            headers: {
-                Authorization: `Token ${apiKey}`,
-                "Content-Type": "application/json",
-            },
+            headers,
             body: JSON.stringify(payload),
         });
 
