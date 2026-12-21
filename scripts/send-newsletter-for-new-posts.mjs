@@ -103,11 +103,11 @@ async function main() {
     }
 
     if (!apiKey) {
-        console.log(
-            "BUTTONDOWN_API_KEY secret is not configured in GitHub repository secrets. Skipping automatic send for:",
-            postsToSend.map((p) => p.slug).join(", ")
+        console.error(
+            "::error::BUTTONDOWN_API_KEY secret is not configured in GitHub repository secrets. Cannot send newsletter for: " +
+                postsToSend.map((p) => p.slug).join(", ")
         );
-        return;
+        process.exit(1);
     }
 
     const existing = await fetchExistingEmails(apiKey);
