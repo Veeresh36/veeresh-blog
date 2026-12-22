@@ -5,8 +5,16 @@
   <link>https://www.veereshbashetti.com</link>
   <description>Practical Python, Django, React and SQL guides for beginner developers.</description>
   <language>en-in</language>
-  <lastBuildDate>Mon, 21 Dec 2026 00:00:00 GMT</lastBuildDate>
+  <lastBuildDate>Tue, 22 Dec 2026 00:00:00 GMT</lastBuildDate>
   <atom:link href="https://www.veereshbashetti.com/rss.xml" rel="self" type="application/rss+xml"/>
+
+  <item>
+    <title>RAG Architecture for Web Developers in 2026: Chunking, Vector DBs, Hybrid Search &amp; Reranking</title>
+    <link>https://www.veereshbashetti.com/blog/rag-architecture-web-developers-guide-2026</link>
+    <guid>https://www.veereshbashetti.com/blog/rag-architecture-web-developers-guide-2026</guid>
+    <pubDate>Tue, 22 Dec 2026 00:00:00 GMT</pubDate>
+    <description>A production guide to RAG architecture for web developers in 2026: document chunking strategies, pgvector HNSW indexing, BM25 + dense hybrid search with Reciprocal Rank Fusion (RRF), cross-encoder reranking, and preventing &quot;Lost in the Middle&quot; hallucinations.</description>
+  </item>
 
   <item>
     <title>WebGPU &amp; On-Device AI in 2026: Running LLMs and Transformers in the Browser (Zero Server Costs, 100% Privacy)</title>
@@ -238,14 +246,6 @@
     <guid>https://www.veereshbashetti.com/blog/10-ai-prompts-to-prepare-for-your-next-job-search</guid>
     <pubDate>Fri, 31 Jul 2026 00:00:00 GMT</pubDate>
     <description>10 AI prompts for your job search in 2026: profile photo, resume, LinkedIn and interview prep. Specific enough to give usable results the same day.</description>
-  </item>
-
-  <item>
-    <title>HTTP Status Codes Explained with Real Code Examples (2026)</title>
-    <link>https://www.veereshbashetti.com/blog/every-http-status-code-explained-with-real-examples</link>
-    <guid>https://www.veereshbashetti.com/blog/every-http-status-code-explained-with-real-examples</guid>
-    <pubDate>Tue, 28 Jul 2026 00:00:00 GMT</pubDate>
-    <description>Every HTTP status code that matters, explained with real code: 401 vs 403, 301 vs 302, 404, 500 and more, so your APIs behave predictably.</description>
   </item>
 </channel>
 </rss>

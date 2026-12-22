@@ -1,6 +1,40 @@
 {
   "posts": [
     {
+      "slug": "rag-architecture-web-developers-guide-2026",
+      "title": "RAG Architecture for Web Developers in 2026: Chunking, Vector DBs, Hybrid Search & Reranking",
+      "description": "A production guide to RAG architecture for web developers in 2026: document chunking strategies, pgvector HNSW indexing, BM25 + dense hybrid search with Reciprocal Rank Fusion (RRF), cross-encoder reranking, and preventing \"Lost in the Middle\" hallucinations.",
+      "excerpt": "Most RAG tutorials tell you to drop raw text into an in-memory vector store, run cosine similarity, and dump the top 5 chunks into an LLM prompt. In production, that naive pipeline fails 80% of the time on real user queries. In 2026, building a reliable RAG web app requires understanding recursive chunking, pgvector HNSW index tuning, BM25 hybrid search fused via Reciprocal Rank Fusion, and cross-encoder reranking. Here is the complete production blueprint.",
+      "author": "Veeresh Bashetti",
+      "date": "2026-12-22",
+      "lastModified": "2026-12-22",
+      "category": "tech",
+      "tag": "ai",
+      "emoji": "🔍",
+      "gradient": "from-[#0B1120] to-[#1E1B4B]",
+      "readingTime": "22 min read",
+      "meta": "22 min read · 22 December 2026 · Tested on PostgreSQL 17+, pgvector 0.8+ & Node.js 22",
+      "featured": true,
+      "image": "https://www.veereshbashetti.com/images/rag-architecture-web-developers-guide-2026.gif",
+      "imageAlt": "RAG Architecture for Web Developers in 2026 thumbnail featuring Veeresh Bashetti, pgvector, hybrid search, and semantic retrieval",
+      "tags": [
+        "RAG Architecture",
+        "Vector Databases",
+        "pgvector",
+        "Hybrid Search",
+        "BM25",
+        "Embeddings",
+        "Artificial Intelligence",
+        "Web Development",
+        "PostgreSQL",
+        "2026"
+      ],
+      "seo": {
+        "title": "RAG Architecture for Web Developers (2026): Chunking, pgvector & Hybrid Search",
+        "description": "Master production RAG architecture in 2026: document chunking strategies, pgvector HNSW indexing, BM25 hybrid search with RRF, and cross-encoder reranking."
+      }
+    },
+    {
       "slug": "webgpu-on-device-ai-browser-llm-transformers-2026",
       "title": "WebGPU & On-Device AI in 2026: Running LLMs and Transformers in the Browser (Zero Server Costs, 100% Privacy)",
       "description": "How to run LLMs, speech recognition, and embeddings in the browser using WebGPU, WebLLM, and Transformers.js in 2026: architecture, Web Workers, memory limits, and zero-server AI.",
