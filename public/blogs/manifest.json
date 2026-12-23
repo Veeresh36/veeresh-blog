@@ -1,6 +1,40 @@
 {
   "posts": [
     {
+      "slug": "websockets-vs-sse-vs-webtransport-realtime-2026",
+      "title": "WebSockets vs Server-Sent Events (SSE) vs WebTransport in 2026: The Modern Real-Time Web Architecture Guide",
+      "description": "An architectural guide to choosing real-time protocols in 2026: WebSockets vs Server-Sent Events (SSE) vs WebTransport over HTTP/3. Head-of-line blocking, scaling costs, AI streaming, and production code.",
+      "excerpt": "For a decade, web developers defaulted to 'just use WebSockets' for anything real-time. In 2026, with WebTransport hitting Baseline and Server-Sent Events powering LLM token streams, that default is obsolete. Here is how TCP, HTTP/2, and HTTP/3 QUIC actually compare under load, how to avoid connection exhaustion, and which protocol fits your web app.",
+      "author": "Veeresh Bashetti",
+      "date": "2026-12-23",
+      "lastModified": "2026-12-23",
+      "category": "tech",
+      "tag": "architecture",
+      "emoji": "⚡",
+      "gradient": "from-[#080E1A] to-[#1E1B4B]",
+      "readingTime": "20 min read",
+      "meta": "20 min read · 23 December 2026 · Tested on Chrome 132+, Firefox 134+, Safari 26.4+ & Node.js 22",
+      "featured": true,
+      "image": "https://www.veereshbashetti.com/images/websockets-vs-sse-vs-webtransport-realtime-2026.webp",
+      "imageAlt": "WebSockets vs Server-Sent Events vs WebTransport in 2026 thumbnail featuring Veeresh Bashetti, HTTP/3 QUIC, TCP, and real-time streaming architectures",
+      "tags": [
+        "WebSockets",
+        "Server-Sent Events",
+        "WebTransport",
+        "Real-Time Web",
+        "HTTP/3",
+        "QUIC",
+        "Web Architecture",
+        "Network Performance",
+        "Node.js",
+        "2026"
+      ],
+      "seo": {
+        "title": "WebSockets vs SSE vs WebTransport: 2026 Real-Time Guide",
+        "description": "Compare WebSockets, Server-Sent Events (SSE), and WebTransport over HTTP/3 QUIC in 2026. Real benchmarks, head-of-line blocking, AI streaming, and code examples."
+      }
+    },
+    {
       "slug": "4-files-help-you-build-websites-using-ai-2026",
       "title": "4 .md Files That Help You Build Websites Using AI (And Save Tokens)",
       "description": "Stop burning AI tokens on retry loops and codebase hunting. Learn the 4 Markdown (.md) files—AGENTS.md, DESIGN.md, ARCHITECTURE.md, and TASKS.md—that help Cursor, Claude Code, and Antigravity build websites right the first time using up to 70% fewer tokens.",
