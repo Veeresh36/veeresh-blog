@@ -219,6 +219,7 @@ function mapManifestToPosts(data) {
             gradientStyle: parseGradientString(p.gradient),
             image: p.image || null,
             author: p.author || "Veeresh Bashetti",
+            series: p.series || null,
             canonicalUrl: p.canonicalUrl || null,
         };
     });
@@ -1126,6 +1127,11 @@ const BlogCard = ({ post, featured = false, index = 0 }) => {
                     <span className="absolute top-4 left-4 inline-block bg-white/90 backdrop-blur-sm text-[#3D3530] text-[0.65rem] font-bold uppercase tracking-widest px-3 py-1 rounded-full border border-[#E8E0D5]">
                         {post.category}
                     </span>
+                    {post.series && (
+                        <span className="absolute top-4 right-4 inline-block bg-[#E60023] text-white text-[0.65rem] font-bold uppercase tracking-wider px-3 py-1 rounded-full shadow-sm">
+                            📚 Part {post.series.part}{post.series.total ? `/${post.series.total}` : ""}
+                        </span>
+                    )}
                 </div>
 
                 <div className="p-6 flex flex-col flex-1">

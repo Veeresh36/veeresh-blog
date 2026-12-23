@@ -119,6 +119,7 @@ function useBlogPosts(manifest) {
       gradientStyle: GRADIENT_PRESETS[idx % GRADIENT_PRESETS.length],
       image: p.image || null,
       author: p.author || "Veeresh Bashetti",
+      series: p.series || null,
       heightPx: CARD_HEIGHTS[idx % CARD_HEIGHTS.length],
     }));
 
@@ -425,7 +426,14 @@ const PostCard = ({ post, index }) => (
     <Link to={`/blog/${post.slug}`} className="ab-card" aria-label={`Read: ${post.title}`} style={{ height: "100%" }}>
       <Thumb post={post} priority={index < 3} />
       <div className="ab-body">
-        <span className="ab-cat">{post.category}</span>
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, flexWrap: "wrap" }}>
+          <span className="ab-cat">{post.category}</span>
+          {post.series && (
+            <span style={{ fontSize: ".65rem", fontWeight: 700, letterSpacing: ".06em", textTransform: "uppercase", background: "rgba(230,0,35,0.09)", color: "#E60023", padding: "3px 9px", borderRadius: 999 }}>
+              📚 Part {post.series.part}{post.series.total ? `/${post.series.total}` : ""}
+            </span>
+          )}
+        </div>
         <h3 className="ab-title">{post.title}</h3>
         {post.excerpt && <p className="ab-excerpt">{post.excerpt}</p>}
         <span className="ab-meta">{fmtDate(post.date)}{post.readingTime ? ` · ${post.readingTime}` : ""}</span>
@@ -440,7 +448,7 @@ const FeaturedPost = ({ post }) => (
     <Thumb post={post} priority />
     <div style={{ padding: "clamp(24px,4vw,44px)", display: "flex", flexDirection: "column", justifyContent: "center", gap: 14 }}>
       <span style={{ alignSelf: "flex-start", background: "rgba(255,255,255,.12)", border: "1px solid rgba(255,255,255,.2)", borderRadius: 999, padding: "5px 14px", fontSize: ".68rem", fontWeight: 700, letterSpacing: ".14em", textTransform: "uppercase", color: "#FFB020" }}>
-        Latest guide
+        {post.series ? `📚 Series · Part ${post.series.part}${post.series.total ? ` of ${post.series.total}` : ""}` : "Latest guide"}
       </span>
       <h2 style={{ fontFamily: "'DM Serif Display',serif", fontSize: "clamp(1.5rem,2.6vw,2.1rem)", lineHeight: 1.2, margin: 0 }}>{post.title}</h2>
       {post.excerpt && <p style={{ margin: 0, color: "rgba(250,248,244,.7)", lineHeight: 1.7, fontSize: ".95rem", display: "-webkit-box", WebkitLineClamp: 3, WebkitBoxOrient: "vertical", overflow: "hidden" }}>{post.excerpt}</p>}

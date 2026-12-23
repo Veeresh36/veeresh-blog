@@ -8,6 +8,7 @@ import remarkGfm from "remark-gfm";
 import rehypeHighlight from "rehype-highlight";
 import NotFound from "./NotFound";
 import NewsletterSubscribe from "../components/NewsletterSubscribe.jsx";
+import SeriesBox from "../components/SeriesBox.jsx";
 
 // ═══════════════════════════════════════════════
 // CONFIG
@@ -2795,12 +2796,16 @@ export default function ReadBlog() {
             <main id="main-content" className="w-full lg:max-w-[calc(100%-386px)] min-w-0 flex-1">
               <article className="prose w-full">
 
+                <SeriesBox fm={fm} allPosts={allPosts} currentSlug={slug} dark={dark} />
+
                 <KeyTakeawaysBox takeaways={fm.takeaways} dark={dark} />
 
                 <ArticleBody content={content} dark={dark} tocItems={tocItems}
                   roadmap={fm.roadmap} roadmapTitle={fm.roadmapTitle} />
 
                 <EndCTA fm={fm} />
+
+                <SeriesBox fm={fm} allPosts={allPosts} currentSlug={slug} dark={dark} />
 
                 <ReactionBar slug={slug} dark={dark} border={border} supabaseUrl={SUPABASE_URL} supabaseKey={SUPABASE_PUBLISHABLE_KEY} />
 
