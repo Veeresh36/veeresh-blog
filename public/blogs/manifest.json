@@ -1,6 +1,39 @@
 {
   "posts": [
     {
+      "slug": "how-md-files-build-websites-save-ai-tokens-2026",
+      "title": "How .md Files Help Build Websites Faster and Use Fewer AI Tokens (2026 Guide)",
+      "description": "Stop burning AI tokens on retry loops and codebase hunting. Learn how structured Markdown (.md) files—AGENTS.md, DESIGN.md, ARCHITECTURE.md, and TASKS.md—help Cursor, Claude Code, and Antigravity build websites right the first time using up to 70% fewer tokens.",
+      "excerpt": "Most developers burn through their AI token limits not because the model is weak, but because they force the AI to re-read 20 files and fix 6 rounds of wrong CSS in chat. Structured .md files solve both problems: they tell the AI exactly how to build your website while slashing token usage. Here is the exact .md setup and token math.",
+      "author": "Veeresh Bashetti",
+      "date": "2026-12-23",
+      "lastModified": "2026-12-23",
+      "category": "tech",
+      "tag": "ai",
+      "emoji": "⚡",
+      "gradient": "from-[#09090B] to-[#6B0F1A]",
+      "readingTime": "16 min read",
+      "meta": "16 min read · 23 December 2026 · Tested with Cursor, Claude Code & Google Antigravity",
+      "featured": true,
+      "image": "https://www.veereshbashetti.com/images/how-md-files-build-websites-save-ai-tokens-2026.webp",
+      "imageAlt": "Build Websites With .md Files Use Fewer AI Tokens thumbnail featuring Veeresh Bashetti, AGENTS.md, DESIGN.md, ARCHITECTURE.md, and TASKS.md",
+      "tags": [
+        "AI Coding Agents",
+        "Token Optimization",
+        "AGENTS.md",
+        "Markdown",
+        "Web Development",
+        "Cursor",
+        "Claude Code",
+        "Developer Workflow",
+        "2026"
+      ],
+      "seo": {
+        "title": "How .md Files Build Websites Faster & Use Fewer AI Tokens (2026)",
+        "description": "Learn how AGENTS.md, DESIGN.md, ARCHITECTURE.md, and TASKS.md help AI build better websites while cutting AI token consumption and API costs by up to 70%."
+      }
+    },
+    {
       "slug": "rag-architecture-web-developers-guide-2026",
       "title": "RAG Architecture for Web Developers in 2026: Chunking, Vector DBs, Hybrid Search & Reranking",
       "description": "A production guide to RAG architecture for web developers in 2026: document chunking strategies, pgvector HNSW indexing, BM25 + dense hybrid search with Reciprocal Rank Fusion (RRF), cross-encoder reranking, and preventing \"Lost in the Middle\" hallucinations.",
