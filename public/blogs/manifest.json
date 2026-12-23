@@ -1,6 +1,45 @@
 {
   "posts": [
     {
+      "slug": "nextjs-beginner-to-pro-part-1-2026",
+      "title": "What Is Next.js? Why the Industry Uses It & Step-by-Step Setup Guide (Beginner to Pro · Part 1)",
+      "description": "Learn what Next.js is from scratch, why it is the best React framework in 2026, why top companies use it in production, and follow a complete step-by-step setup guide with every terminal command.",
+      "excerpt": "New to Next.js? In Part 1 of the Next.js Beginner to Pro series, we break down what Next.js actually is, why the tech industry relies on it over plain React, and walk through every terminal command to set up your first app in plain JavaScript.",
+      "author": "Veeresh Bashetti",
+      "date": "2026-12-23",
+      "lastModified": "2026-12-23",
+      "category": "tech",
+      "tag": "react",
+      "emoji": "⚡",
+      "gradient": "from-[#0B0D10] to-[#3B2F0B]",
+      "readingTime": "15 min read",
+      "meta": "15 min read · 23 December 2026 · Next.js Beginner to Pro (Part 1 of 7) · Plain JavaScript",
+      "featured": true,
+      "image": "https://www.veereshbashetti.com/images/nextjs-beginner-to-pro-part-1-2026.webp",
+      "imageAlt": "Next.js Beginner to Pro Part 1 of 7 thumbnail featuring Veeresh Bashetti, create-next-app --js, and step-by-step setup",
+      "series": {
+        "slug": "nextjs-beginner-to-pro-2026",
+        "title": "Next.js Beginner to Pro (2026)",
+        "part": 1,
+        "total": 7
+      },
+      "tags": [
+        "Next.js",
+        "React",
+        "JavaScript",
+        "Web Development",
+        "Setup Guide",
+        "SSR",
+        "SEO",
+        "Beginner Guide",
+        "2026"
+      ],
+      "seo": {
+        "title": "What Is Next.js? Why Industry Uses It & Setup Guide (Part 1)",
+        "description": "What is Next.js, why is it the best framework, why top companies use it, and how to install Next.js step by step with terminal commands in plain JavaScript."
+      }
+    },
+    {
       "slug": "websockets-vs-sse-vs-webtransport-realtime-2026",
       "title": "WebSockets vs Server-Sent Events (SSE) vs WebTransport in 2026: The Modern Real-Time Web Architecture Guide",
       "description": "An architectural guide to choosing real-time protocols in 2026: WebSockets vs Server-Sent Events (SSE) vs WebTransport over HTTP/3. Head-of-line blocking, scaling costs, AI streaming, and production code.",
