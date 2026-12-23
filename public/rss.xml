@@ -9,14 +9,6 @@
   <atom:link href="https://www.veereshbashetti.com/rss.xml" rel="self" type="application/rss+xml"/>
 
   <item>
-    <title>Next.js Beginner to Pro (Part 1): Why Next.js Exists, SSR vs CSR &amp; Your First App in Plain JavaScript</title>
-    <link>https://www.veereshbashetti.com/blog/nextjs-beginner-to-pro-part-1-2026</link>
-    <guid>https://www.veereshbashetti.com/blog/nextjs-beginner-to-pro-part-1-2026</guid>
-    <pubDate>Wed, 23 Dec 2026 00:00:00 GMT</pubDate>
-    <description>Start learning Next.js from total scratch in plain JavaScript. Understand why Next.js exists, how Server-Side Rendering (SSR) beats plain React SPAs for SEO and speed, and build your first App Router project.</description>
-  </item>
-
-  <item>
     <title>WebSockets vs Server-Sent Events (SSE) vs WebTransport in 2026: The Modern Real-Time Web Architecture Guide</title>
     <link>https://www.veereshbashetti.com/blog/websockets-vs-sse-vs-webtransport-realtime-2026</link>
     <guid>https://www.veereshbashetti.com/blog/websockets-vs-sse-vs-webtransport-realtime-2026</guid>
@@ -246,6 +238,14 @@
     <guid>https://www.veereshbashetti.com/blog/8-ai-prompts-smart-marketers-2026</guid>
     <pubDate>Tue, 11 Aug 2026 00:00:00 GMT</pubDate>
     <description>Save these 8 AI prompts for marketers in 2026: seven full templates, common mistakes that ruin AI output, and how to turn prompts into a repeatable system.</description>
+  </item>
+
+  <item>
+    <title>GenAI Developer Career in 2026: Hype vs Reality for Students</title>
+    <link>https://www.veereshbashetti.com/blog/genai-developer-2026-hype-reality-pros-cons-students</link>
+    <guid>https://www.veereshbashetti.com/blog/genai-developer-2026-hype-reality-pros-cons-students</guid>
+    <pubDate>Sat, 08 Aug 2026 00:00:00 GMT</pubDate>
+    <description>Is a GenAI developer career real or LinkedIn hype? Honest pros, cons, salary reality and how Indian students can start in 2026, with sources linked.</description>
   </item>
 </channel>
 </rss>

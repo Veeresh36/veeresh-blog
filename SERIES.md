@@ -17,7 +17,7 @@ Each daily scheduled run reads this file + `public/blogs/manifest.json` to publi
 
 | Part | Status | Slug / Planned Topic |
 | :--- | :--- | :--- |
-| 1 | `published` | `nextjs-beginner-to-pro-part-1-2026` — Why Next.js Exists, SSR vs CSR & Your First App in Plain JavaScript |
+| 1 | `pending` | Why Next.js Exists: React vs Next.js, SSR vs CSR & Your First App in Plain JavaScript |
 | 2 | `pending` | File-Based Routing, Nested Layouts, `Link`, `loading.js` & `error.js` |
 | 3 | `pending` | Server Components vs Client Components: `'use client'`, Hydration & Bundle Size |
 | 4 | `pending` | Data Fetching & Caching: Ditching `useEffect` Waterfalls, `Suspense` & `'use cache'` |
