@@ -5,8 +5,16 @@
   <link>https://www.veereshbashetti.com</link>
   <description>Practical Python, Django, React and SQL guides for beginner developers.</description>
   <language>en-in</language>
-  <lastBuildDate>Tue, 22 Dec 2026 00:00:00 GMT</lastBuildDate>
+  <lastBuildDate>Wed, 23 Dec 2026 00:00:00 GMT</lastBuildDate>
   <atom:link href="https://www.veereshbashetti.com/rss.xml" rel="self" type="application/rss+xml"/>
+
+  <item>
+    <title>What .md Files Do You Need to Build Websites &amp; Apps with AI in 2026? (Complete Blueprint)</title>
+    <link>https://www.veereshbashetti.com/blog/markdown-files-needed-to-build-websites-apps-with-ai-2026</link>
+    <guid>https://www.veereshbashetti.com/blog/markdown-files-needed-to-build-websites-apps-with-ai-2026</guid>
+    <pubDate>Wed, 23 Dec 2026 00:00:00 GMT</pubDate>
+    <description>Stop vibe-coding drift. Learn the exact Markdown (.md) files—AGENTS.md, PRD.md, DESIGN.md, ARCHITECTURE.md, SCHEMA.md, and TASKS.md—that AI coding agents need to build websites and web apps accurately in 2026.</description>
+  </item>
 
   <item>
     <title>RAG Architecture for Web Developers in 2026: Chunking, Vector DBs, Hybrid Search &amp; Reranking</title>
@@ -238,14 +246,6 @@
     <guid>https://www.veereshbashetti.com/blog/18-free-websites-that-feel-illegal-to-know</guid>
     <pubDate>Sun, 02 Aug 2026 00:00:00 GMT</pubDate>
     <description>18 genuinely free, 100% legal websites that still work in 2026. No piracy, every entry checked, plus lesser-known tools I use weekly.</description>
-  </item>
-
-  <item>
-    <title>10 AI Prompts for Job Seekers in 2026: Resume to Interview</title>
-    <link>https://www.veereshbashetti.com/blog/10-ai-prompts-to-prepare-for-your-next-job-search</link>
-    <guid>https://www.veereshbashetti.com/blog/10-ai-prompts-to-prepare-for-your-next-job-search</guid>
-    <pubDate>Fri, 31 Jul 2026 00:00:00 GMT</pubDate>
-    <description>10 AI prompts for your job search in 2026: profile photo, resume, LinkedIn and interview prep. Specific enough to give usable results the same day.</description>
   </item>
 </channel>
 </rss>
