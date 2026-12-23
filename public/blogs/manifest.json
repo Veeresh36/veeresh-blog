@@ -1,6 +1,39 @@
 {
   "posts": [
     {
+      "slug": "markdown-files-needed-to-build-websites-apps-with-ai-2026",
+      "title": "What .md Files Do You Need to Build Websites & Apps with AI in 2026? (Complete Blueprint)",
+      "description": "Stop vibe-coding drift. Learn the exact Markdown (.md) files—AGENTS.md, PRD.md, DESIGN.md, ARCHITECTURE.md, SCHEMA.md, and TASKS.md—that AI coding agents need to build websites and web apps accurately in 2026.",
+      "excerpt": "When you build a website or app with AI in a chat window, the first three files look great—and by file ten, the AI forgets your color palette, invents fake API routes, and breaks your folder structure. In 2026, reliable AI-assisted development runs on Spec-Driven Markdown files. Here is every .md file you actually need, what goes inside each one, and ready-to-use templates.",
+      "author": "Veeresh Bashetti",
+      "date": "2026-12-23",
+      "lastModified": "2026-12-23",
+      "category": "tech",
+      "tag": "ai",
+      "emoji": "📝",
+      "gradient": "from-[#09090B] to-[#6B0F1A]",
+      "readingTime": "18 min read",
+      "meta": "18 min read · 23 December 2026 · Tested with Cursor, Claude Code & Google Antigravity",
+      "featured": true,
+      "image": "https://www.veereshbashetti.com/images/markdown-files-needed-to-build-websites-apps-with-ai-2026.webp",
+      "imageAlt": "The .md Files AI Needs to Build Right thumbnail featuring Veeresh Bashetti, AGENTS.md, PRD.md, DESIGN.md, and ARCHITECTURE.md",
+      "tags": [
+        "AI Coding Agents",
+        "AGENTS.md",
+        "Spec-Driven Development",
+        "Cursor",
+        "Claude Code",
+        "Web Development",
+        "Markdown",
+        "Developer Workflow",
+        "2026"
+      ],
+      "seo": {
+        "title": "What .md Files Do You Need to Build Websites & Apps with AI? (2026 Guide)",
+        "description": "The complete 2026 guide to .md files for AI coding: AGENTS.md, CLAUDE.md, PRD.md, DESIGN.md, ARCHITECTURE.md, and TASKS.md with copy-paste templates."
+      }
+    },
+    {
       "slug": "rag-architecture-web-developers-guide-2026",
       "title": "RAG Architecture for Web Developers in 2026: Chunking, Vector DBs, Hybrid Search & Reranking",
       "description": "A production guide to RAG architecture for web developers in 2026: document chunking strategies, pgvector HNSW indexing, BM25 + dense hybrid search with Reciprocal Rank Fusion (RRF), cross-encoder reranking, and preventing \"Lost in the Middle\" hallucinations.",
