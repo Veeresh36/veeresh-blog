@@ -1,6 +1,45 @@
 {
   "posts": [
     {
+      "slug": "nextjs-beginner-to-pro-part-1-2026",
+      "title": "Next.js Beginner to Pro (Part 1): Why Next.js Exists, SSR vs CSR & Your First App in Plain JavaScript",
+      "description": "Start learning Next.js from total scratch in plain JavaScript. Understand why Next.js exists, how Server-Side Rendering (SSR) beats plain React SPAs for SEO and speed, and build your first App Router project.",
+      "excerpt": "If you are starting Next.js from zero—or you already know basic React and wonder why everyone recommends Next.js—this first part of the Beginner to Pro series explains everything clearly without TypeScript bloat or confusing jargon.",
+      "author": "Veeresh Bashetti",
+      "date": "2026-12-23",
+      "lastModified": "2026-12-23",
+      "category": "tech",
+      "tag": "react",
+      "emoji": "⚡",
+      "gradient": "from-[#0B0D10] to-[#3B2F0B]",
+      "readingTime": "14 min read",
+      "meta": "14 min read · 23 December 2026 · Next.js Beginner to Pro (Part 1 of 7) · Plain JavaScript",
+      "featured": true,
+      "image": "https://www.veereshbashetti.com/images/nextjs-beginner-to-pro-part-1-2026.webp",
+      "imageAlt": "Next.js Beginner to Pro Part 1 of 7 thumbnail featuring Veeresh Bashetti, create-next-app --js, App Router, and SSR",
+      "series": {
+        "slug": "nextjs-beginner-to-pro-2026",
+        "title": "Next.js Beginner to Pro (2026)",
+        "part": 1,
+        "total": 7
+      },
+      "tags": [
+        "Next.js",
+        "React",
+        "JavaScript",
+        "Web Development",
+        "App Router",
+        "SSR",
+        "SEO",
+        "Beginner Guide",
+        "2026"
+      ],
+      "seo": {
+        "title": "Next.js Beginner to Pro (Part 1): Setup & Why It Exists",
+        "description": "Learn Next.js from scratch in plain JavaScript. Understand React vs Next.js, Client-Side vs Server-Side Rendering, App Router folder structure, and your first page."
+      }
+    },
+    {
       "slug": "websockets-vs-sse-vs-webtransport-realtime-2026",
       "title": "WebSockets vs Server-Sent Events (SSE) vs WebTransport in 2026: The Modern Real-Time Web Architecture Guide",
       "description": "An architectural guide to choosing real-time protocols in 2026: WebSockets vs Server-Sent Events (SSE) vs WebTransport over HTTP/3. Head-of-line blocking, scaling costs, AI streaming, and production code.",

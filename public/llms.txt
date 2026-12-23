@@ -23,8 +23,9 @@
 - [Privacy Policy](https://www.veereshbashetti.com/privacy-policy)
 - [Terms](https://www.veereshbashetti.com/terms)
 
-## Guides (41)
+## Guides (42)
 
+- [Next.js Beginner to Pro (Part 1): Why Next.js Exists, SSR vs CSR & Your First App in Plain JavaScript](https://www.veereshbashetti.com/blog/nextjs-beginner-to-pro-part-1-2026): Start learning Next.js from total scratch in plain JavaScript. Understand why Next.js exists, how Server-Side Rendering (SSR) beats plain React SPAs for SEO and speed, and build your first App Router project.
 - [WebSockets vs Server-Sent Events (SSE) vs WebTransport in 2026: The Modern Real-Time Web Architecture Guide](https://www.veereshbashetti.com/blog/websockets-vs-sse-vs-webtransport-realtime-2026): An architectural guide to choosing real-time protocols in 2026: WebSockets vs Server-Sent Events (SSE) vs WebTransport over HTTP/3. Head-of-line blocking, scaling costs, AI streaming, and production code.
 - [4 .md Files That Help You Build Websites Using AI (And Save Tokens)](https://www.veereshbashetti.com/blog/4-files-help-you-build-websites-using-ai-2026): Stop burning AI tokens on retry loops and codebase hunting. Learn the 4 Markdown (.md) files—AGENTS.md, DESIGN.md, ARCHITECTURE.md, and TASKS.md—that help Cursor, Claude Code, and Antigravity build websites right the first time using up to 70% fewer tokens.
 - [RAG Architecture for Web Developers in 2026: Chunking, Vector DBs, Hybrid Search & Reranking](https://www.veereshbashetti.com/blog/rag-architecture-web-developers-guide-2026): A production guide to RAG architecture for web developers in 2026: document chunking strategies, pgvector HNSW indexing, BM25 + dense hybrid search with Reciprocal Rank Fusion (RRF), cross-encoder reranking, and preventing "Lost in the Middle" hallucinations.
