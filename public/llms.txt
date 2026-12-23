@@ -23,8 +23,9 @@
 - [Privacy Policy](https://www.veereshbashetti.com/privacy-policy)
 - [Terms](https://www.veereshbashetti.com/terms)
 
-## Guides (39)
+## Guides (40)
 
+- [4 .md Files That Help You Build Websites Using AI (And Save Tokens)](https://www.veereshbashetti.com/blog/4-files-help-you-build-websites-using-ai-2026): Stop burning AI tokens on retry loops and codebase hunting. Learn the 4 Markdown (.md) files—AGENTS.md, DESIGN.md, ARCHITECTURE.md, and TASKS.md—that help Cursor, Claude Code, and Antigravity build websites right the first time using up to 70% fewer tokens.
 - [RAG Architecture for Web Developers in 2026: Chunking, Vector DBs, Hybrid Search & Reranking](https://www.veereshbashetti.com/blog/rag-architecture-web-developers-guide-2026): A production guide to RAG architecture for web developers in 2026: document chunking strategies, pgvector HNSW indexing, BM25 + dense hybrid search with Reciprocal Rank Fusion (RRF), cross-encoder reranking, and preventing "Lost in the Middle" hallucinations.
 - [WebGPU & On-Device AI in 2026: Running LLMs and Transformers in the Browser (Zero Server Costs, 100% Privacy)](https://www.veereshbashetti.com/blog/webgpu-on-device-ai-browser-llm-transformers-2026): How to run LLMs, speech recognition, and embeddings in the browser using WebGPU, WebLLM, and Transformers.js in 2026: architecture, Web Workers, memory limits, and zero-server AI.
 - [Local-First Web Development in 2026: SQLite in the Browser, OPFS & Sync Engines](https://www.veereshbashetti.com/blog/local-first-web-development-sqlite-wasm-opfs-2026): Why modern web apps are moving to Local-First architecture in 2026: run SQLite in the browser via WebAssembly, persist raw disk pages with OPFS, and sync with Zero & PowerSync.
