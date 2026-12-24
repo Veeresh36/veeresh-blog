@@ -60,7 +60,19 @@ function convertYoutubeShortcodesInHtml(html) {
     return result;
 }
 
+function convertImgTagsToAmp(html) {
+    return html.replace(/<img\s+([^>]*?)\s*\/?>/gi, (_full, attrs) => {
+        const src = attrs.match(/\bsrc="([^"]*)"/i)?.[1] || "";
+        if (!src) return "";
+        const alt = attrs.match(/\balt="([^"]*)"/i)?.[1] || "";
+        const width = attrs.match(/\bwidth="(\d+)"/i)?.[1] || "800";
+        const height = attrs.match(/\bheight="(\d+)"/i)?.[1] || "450";
+        return `<amp-img src="${src}" width="${width}" height="${height}" layout="responsive" alt="${alt}"></amp-img>`;
+    });
+}
+
 function ampPageTemplate({ slug, frontmatter, htmlBody }) {
+    const hasYoutube = /<amp-youtube\b/i.test(htmlBody);
     const title = escapeHtml(frontmatter.title || slug);
     const description = escapeHtml(
         frontmatter.excerpt || frontmatter.description || frontmatter.subtitle || ""
@@ -93,8 +105,8 @@ function ampPageTemplate({ slug, frontmatter, htmlBody }) {
   <script async custom-element="amp-img"
     src="https://cdn.ampproject.org/v0/amp-img-0.1.js"></script>
 
-  <script async custom-element="amp-youtube"
-    src="https://cdn.ampproject.org/v0/amp-youtube-0.1.js"></script>
+  ${hasYoutube ? `<script async custom-element="amp-youtube"
+    src="https://cdn.ampproject.org/v0/amp-youtube-0.1.js"></script>` : ""}
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -209,7 +221,7 @@ async function main() {
 
         const strippedContent = stripLeadingH1(content);
         const rawHtml = marked.parse(strippedContent);
-        const htmlBody = convertYoutubeShortcodesInHtml(rawHtml);
+        const htmlBody = convertImgTagsToAmp(convertYoutubeShortcodesInHtml(rawHtml));
 
         const html = ampPageTemplate({ slug, frontmatter, htmlBody });
         const outPath = path.join(OUTPUT_DIR, `${slug}.html`);

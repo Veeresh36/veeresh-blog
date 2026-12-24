@@ -226,7 +226,7 @@ export default function CategoryPage() {
     }, [categorySlug]);
 
     const otherCategories = useMemo(
-        () => Object.entries(CATEGORY_META).filter(([slug]) => slug !== categorySlug),
+        () => Object.entries(CATEGORY_META).filter(([slug]) => slug !== categorySlug && ["tech", "career"].includes(slug)),
         [categorySlug]
     );
 

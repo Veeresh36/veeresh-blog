@@ -254,7 +254,7 @@ Financial stress does not stay in your wallet. It migrates. It slows your thinki
 
 Nobody in the startup world talks honestly about this. The money stress is not just about money — it is about everything the money affects when it simply is not there.
 
-> **Honest note:** If you have ever struggled with impulsive spending to feel better during stressful periods, this is exactly when those habits get expensive. I have written about [how the 30-Day Rule helped me stop impulse buying during hard times](/blog/30-day-rule-impulse-buying) — it is worth reading before your next difficult month.
+> **Honest note:** If you have ever struggled with impulsive spending to feel better during stressful periods, this is exactly when those habits get expensive. Using a 30-day waiting rule before any unplanned purchase is worth trying before your next difficult month.
 
 ---
 
@@ -294,7 +294,7 @@ I went into that job without an emergency fund. That was my most expensive mista
 
 Three to six months of living expenses, sitting in a separate savings account, changes everything about how you handle uncertainty. It transforms "I cannot afford for this to go wrong" into "I can wait and see what happens." That mental shift is worth far more than the hassle of building the fund.
 
-This connects directly to something I learned later about **making rules for yourself before the pressure hits** — not during it. Whether it is building an emergency fund or [using the 30-Day Rule to stop spending money you do not have](/blog/30-day-rule-impulse-buying), the time to set up the system is before you need it.
+This connects directly to something I learned later about **making rules for yourself before the pressure hits** — not during it. Whether it is building an emergency fund or using the 30-Day Rule to stop spending money you do not have, the time to set up the system is before you need it.
 
 If I could give myself one piece of advice before joining any startup, it would be this: **build your financial runway before you accept the offer, not after you start.**
 
@@ -334,7 +334,7 @@ Here is what I have since learned — the hard way:
 
 **Know your exact monthly minimum.** Add up rent, food, transport, and any EMIs. That number — the lowest amount you can genuinely survive on — gives you clarity and control. Once you know it, financial stress loses some of its power over you.
 
-**Pause impulse spending before it starts.** When you are under money pressure, the temptation to spend your way out of a bad feeling is real. I have been there — buying small things to feel better, making purchases I had not planned because the discomfort demanded relief. [The 30-Day Rule](/blog/30-day-rule-impulse-buying) is the single habit that has done the most to stop this cycle for me. Write it down, wait 30 days, and let the emotion clear before deciding.
+**Pause impulse spending before it starts.** When you are under money pressure, the temptation to spend your way out of a bad feeling is real. I have been there — buying small things to feel better, making purchases I had not planned because the discomfort demanded relief. The 30-Day Rule is the single habit that has done the most to stop this cycle for me. Write it down, wait 30 days, and let the emotion clear before deciding.
 
 **Talk honestly to other developers.** The version of startup life you see on LinkedIn is a highlight reel. Real conversations with developers who are being honest about their experience are worth more than ten inspirational posts.
 
@@ -366,7 +366,7 @@ If you are in a similar situation — startup, delayed salary, doubt, -₹400 or
 
 **Know your monthly minimum.** Not what you want to spend — what you truly need to survive. That number gives you power.
 
-**Stop impulse spending when you are stressed.** It feels like relief in the moment and regret within a week. [A simple waiting rule](/blog/30-day-rule-impulse-buying) can save you from making expensive decisions during your most vulnerable months.
+**Stop impulse spending when you are stressed.** It feels like relief in the moment and regret within a week. A simple waiting rule can save you from making expensive decisions during your most vulnerable months.
 
 **Do not confuse financial struggle with career failure.** They are measuring different things on completely different timescales. A month of money difficulty says nothing at all about a decade of career growth.
 
@@ -420,11 +420,8 @@ It depends on the pattern and the communication. A one-time delay with honest co
 
 ## Keep Reading
 
-- **[Working in a Startup But Dreaming of Building My Own — The Developer's Dilemma](/blog/working-for-others-but-born-to-build-my-own-kingdom)** — if the salary delay made you wonder whether you should just build your own thing instead
-- **[The 30-Day Rule: The Only Spending Habit That Actually Changed My Financial Life](/blog/30-day-rule-impulse-buying)** — the system I wish I had before the salary delay started
-- **[Why Suffering Without Generational Wealth Hits Different](/blog/suffering-without-generational-wealth)** — the honest financial reality of starting from zero as an Indian developer
-- **[The Childhood Mistake That Changed My Life Forever](/blog/childhood-mistake-changed-my-life)** — on the small decisions that quietly shape the person you become
-- **The Full Story: MERN Course, Two Interviews, and How I Ended Up Writing Python** *(coming soon)* — the complete journey from joining a reputed course institute to landing my first job in a stack I had not finished learning
+- **[The Developer Setup Trap: Better Gear Won't Make You a Better Developer](/blog/developer-setup-trap)** — why finishing projects matters more than upgrading hardware
+- **[Why My First Project Failed Quietly (Lessons Learned)](/blog/first-project-failure-lessons)** — what silence teaches early-career developers about shipping real work
 
 ---
 

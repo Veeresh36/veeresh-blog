@@ -29,8 +29,8 @@ tags:
   - 2026
 
 seo:
-  title: "15 SQL Queries Every Developer Should Know (2026)"
-  description: "The 15 SQL queries you will use again and again: SELECT, JOINs, GROUP BY, CTEs, window functions and more, with tested examples, output and common traps."
+  title: "15 Essential SQL Queries Every Developer Needs (2026)"
+  description: "Master the 15 most-used SQL queries—SELECT, JOINs, GROUP BY, CTEs, and window functions—with well-structured examples, real outputs, and common traps."
   focusKeyword: "SQL queries every developer should know"
   keywords:
     - SQL queries every developer should know

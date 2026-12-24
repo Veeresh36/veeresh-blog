@@ -26,7 +26,7 @@ tags:
   - 2026
 
 seo:
-  title: "18 Free Websites Tested for 30 Days (100% Legal, Rated 2026)"
+  title: "18 Free Websites That Feel Illegal to Know (Legal, 2026)"
   description: "I tested 18 free legal websites daily for a month. Real ratings, pros, cons for Wayback Machine, Photopea, remove.bg, WolframAlpha, HaveIBeenPwned, and more."
   keywords:
     - free websites nobody tells you about

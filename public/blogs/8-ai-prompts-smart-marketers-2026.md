@@ -435,7 +435,7 @@ Here's a simple structure that works well for a small marketing team, or even a 
 
 For each file, keep three things: the base template, a "filled-in" version with your actual brand's defaults already in place (so you're editing, not rewriting, every time), and a short note on what worked and didn't the last time you used it. That last part matters more than it sounds — prompt quality compounds. The version of your email campaign prompt you're using in month six should be noticeably better than the one you started with in month one, because you've been quietly refining it based on what actually got sent versus what needed heavy rewriting.
 
-This kind of system only survives if the habit behind it does — building and actually returning to a prompt library is really a productivity habit wearing a marketing costume. If keeping any recurring system alive is the part that usually slips for you, [ten habits that actually stuck for me, not the generic 5AM advice](/blog/10-productivity-habits-that-actually-changed-my-work) covers what actually makes habits like this stick versus quietly dying after week two.
+This kind of system only survives if the habit behind it does — building and actually returning to a prompt library is really a productivity habit wearing a marketing costume.
 
 If you're working with a team, this also solves a real coordination problem: instead of every team member reinventing their own version of a launch prompt with wildly different quality, everyone pulls from the same tested starting point and adjusts only what's specific to their campaign.
 
@@ -461,7 +461,7 @@ The seven-part structure works the same regardless of which AI assistant you're 
 - **Voice-matching** (pasting in a sample and asking the AI to match it) works across tools, but some are more literal about copying sentence structure than others. If a matched draft reads too close to your reference sample, ask explicitly for "the same tone, but don't mirror the sentence structure."
 - **Multi-turn refinement** — asking for a sharper hook, then a different angle, then a shorter version — is where the real quality gain happens, and it works in any chat-based tool. Don't judge a prompt template by its first response; judge it by where it gets to after two or three rounds of feedback.
 - **Keep sensitive brand or customer data out of prompts** where you're not certain how the tool handles data retention, especially in team settings. None of the templates above require real customer PII — segment descriptions and aggregate numbers are enough.
-- **Budget matters when you're picking a tool, not just picking a prompt.** If cost is part of why you're comparing assistants in the first place, my breakdown of [what's actually driving AI pricing this year](/blog/why-ai-tools-are-costly-2026) covers what's behind the price differences between them, and my roundup of [free AI tools worth testing first](/blog/9-totally-free-ai-tools-for-developers-2026) is worth a look if you want to test these prompts without committing to a paid plan.
+- **Budget matters when you're picking a tool, not just picking a prompt.** If cost is part of why you're comparing assistants in the first place, my roundup of [free AI tools worth testing first](/blog/9-totally-free-ai-tools-for-developers-2026) is worth a look if you want to test these prompts without committing to a paid plan.
 
 ## A Quick Editing Checklist Before Anything Goes Out
 
@@ -520,5 +520,4 @@ None of these eight prompts are secret — they're just structured properly. The
 - [GenAI Developer in 2026: Real Career Wave or Just LinkedIn Hype?](/blog/genai-developer-2026-hype-reality-pros-cons-students) — a research-backed look at whether "AI fluency" like the prompting discipline in this guide actually translates into hireable skills.
 - [Are AI Jobs in Demand in 2026?](/blog/are-ai-jobs-in-demand-2026) — the hiring data behind roles that increasingly expect exactly this kind of AI-briefing skill.
 - [10 AI Prompts Every Job Seeker Needs in 2026](/blog/10-ai-prompts-to-prepare-for-your-next-job-search) — the same seven-part briefing structure, applied to resumes, LinkedIn, and interview prep instead of campaigns.
-- [Why Are AI Tools So Costly in 2026?](/blog/why-ai-tools-are-costly-2026) — what's actually driving the price tag on the tools you'd run these prompts through.
 - [9 AI Tools That Are Actually 100% Free for Developers in 2026](/blog/9-totally-free-ai-tools-for-developers-2026) — options worth testing these templates on before you commit to a paid plan.

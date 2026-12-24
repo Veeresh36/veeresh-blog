@@ -3,7 +3,7 @@
  * Veeresh Bashetti — 404 Not Found Page (updated)
  * ============================================================
  * Changes from previous version:
- *  - noindex now set with react-helmet-async, so it is written into
+ *  - noindex now set with vite-react-ssg <Head>, so it is written into
  *    the prerendered 404.html at build time (not only in the browser)
  *  - Removed the useEffect head injection and invalid JSON-LD
  *  - Fixed broken "/#blog" links -> real "/blog" route
@@ -14,7 +14,7 @@
  */
 
 import { useState } from "react";
-import { Helmet } from "react-helmet-async";
+import { Head } from "vite-react-ssg";
 import { Link, useNavigate } from "react-router-dom";
 
 // ─── ICONS ──────────────────────────────────────────────────
@@ -91,7 +91,7 @@ export default function NotFound() {
     return (
         <>
             {/* Written into the prerendered HTML at build time */}
-            <Helmet>
+            <Head>
                 <title>Page Not Found — Veeresh Bashetti</title>
                 <meta name="robots" content="noindex, follow" />
                 <meta property="og:title" content="404 — Page Not Found" />
@@ -99,7 +99,7 @@ export default function NotFound() {
                     property="og:description"
                     content="The page you are looking for has moved or no longer exists."
                 />
-            </Helmet>
+            </Head>
 
             <NotFoundStyles />
 
@@ -231,13 +231,14 @@ export default function NotFound() {
                     <span>&copy; {new Date().getFullYear()} Veeresh Bashetti. All rights reserved.</span>
                     <div className="flex gap-6">
                         <Link to="/blog" className="hover:text-[#E60023] transition-colors">Read Blog</Link>
+                        <Link to="/about" className="hover:text-[#E60023] transition-colors">About</Link>
                         <a
-                            href="https://in.pinterest.com/veereshbbashetti/"
+                            href="https://github.com/Veeresh36"
                             target="_blank"
                             rel="noopener noreferrer"
                             className="hover:text-[#E60023] transition-colors"
                         >
-                            Pinterest ↗
+                            GitHub ↗
                         </a>
                     </div>
                 </footer>

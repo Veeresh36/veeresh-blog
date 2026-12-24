@@ -558,7 +558,7 @@ The question "do frontend developers need DSA?" has a boring honest answer: you 
 
 If you remember one thing, make it this: **learn each concept by attaching it to something you can build in a browser.** A data structure you have used to build undo, a comment thread or a route checker stays with you far longer than one you memorised from a list.
 
-You also do not need a new laptop or a perfect setup for any of this. [Better gear won't make you a better developer](/blog/developer-setup-trap), and small, steady habits do more, as in [10 productivity habits for developers that actually work](/blog/10-productivity-habits-that-actually-changed-my-work).
+You also do not need a new laptop or a perfect setup for any of this. [Better gear won't make you a better developer](/blog/developer-setup-trap), and small, steady habits do more.
 
 Pick one concept from the first stage today. Find one place in a project where a nested loop could be a `Map` lookup, make the change, and you have already learned the most valuable lesson in this guide.
 
@@ -594,5 +594,5 @@ Code examples are simplified for teaching. Performance claims depend on data siz
 - [How I Use AI Every Day as a Developer: My Real Workflow](/blog/how-i-actually-use-ai-every-day-as-a-developer-2026)
 - [10 AI Prompts for Job Seekers in 2026: Resume to Interview](/blog/10-ai-prompts-to-prepare-for-your-next-job-search)
 - [GenAI Developer Career in 2026: Hype vs Reality for Students](/blog/genai-developer-2026-hype-reality-pros-cons-students)
-- [10 Productivity Habits for Developers That Actually Work](/blog/10-productivity-habits-that-actually-changed-my-work)
+- [Frontend Developer Roadmap 2026](/blog/frontend-developer-roadmap-2026-learn-in-this-order)
 - [More Tech Articles](/category/tech)

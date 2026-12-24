@@ -236,7 +236,5 @@ But I'm glad I learned it.
 ---
 
 **Related reading:**
-- [I Spent Rs 13,000 of My Scholarship Money on a CPU — Here's What It Taught Me](/blog/13k-second-hand-cpu-mistake-in-20s)
-- [The Developer Setup Trap: Why Better Hardware Won't Make You a Better Developer](/blog/developer-setup-trap)
-- [The Biggest Money Mistakes People Make in Their 20s](/blog/money-mistakes-20s)
-- [Stop Comparing Yourself to People Online. It Is Costing You More Than You Think.](/blog/stop-comparing-yourself-social-media)
+- [The Developer Setup Trap: Better Gear Won't Make You a Better Developer](/blog/developer-setup-trap)
+- [22 Years Old, -₹400 in My Bank: A Startup Developer's Story](/blog/22-year-old-startup-developer-life)

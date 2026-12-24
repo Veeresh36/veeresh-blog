@@ -1,11 +1,12 @@
 /* eslint-disable react-refresh/only-export-components */
 import {
-    useState,
     useCallback,
     useMemo,
     createContext,
     useContext,
     useEffect,
+    useRef,
+    useSyncExternalStore,
 } from "react"
 import { Outlet, useLocation, useNavigation } from "react-router-dom"
 import { HelmetProvider } from "react-helmet-async"
@@ -25,8 +26,12 @@ export const SavedContext = createContext({
 
 export const useSaved = () => useContext(SavedContext)
 
-function getInitialSaved() {
-    if (typeof window === "undefined") return []
+const EMPTY_SAVED = []
+let cachedSavedRaw = null
+let cachedSavedParsed = EMPTY_SAVED
+
+function loadSavedFromStorage() {
+    if (typeof window === "undefined") return EMPTY_SAVED
 
     try {
         const oldBookmarks = localStorage.getItem("saved_posts")
@@ -35,13 +40,33 @@ function getInitialSaved() {
         if (oldBookmarks && (!bookmarks || bookmarks === "[]")) {
             localStorage.setItem("bookmarks", oldBookmarks)
             localStorage.removeItem("saved_posts")
-            return JSON.parse(oldBookmarks)
+            cachedSavedRaw = oldBookmarks
+            cachedSavedParsed = JSON.parse(oldBookmarks)
+            return cachedSavedParsed
         }
 
-        return JSON.parse(bookmarks || "[]")
+        const raw = bookmarks || "[]"
+        if (raw !== cachedSavedRaw) {
+            cachedSavedRaw = raw
+            cachedSavedParsed = JSON.parse(raw)
+        }
+        return cachedSavedParsed
     } catch (error) {
         console.error("Failed to load bookmarks:", error)
-        return []
+        return EMPTY_SAVED
+    }
+}
+
+function subscribeSaved(callback) {
+    if (typeof window === "undefined") return () => {}
+    const onStorage = (e) => {
+        if (!e.key || e.key === "bookmarks" || e.key === "saved_posts") callback()
+    }
+    window.addEventListener("storage", onStorage)
+    window.addEventListener("bookmarks-change", callback)
+    return () => {
+        window.removeEventListener("storage", onStorage)
+        window.removeEventListener("bookmarks-change", callback)
     }
 }
 
@@ -50,7 +75,8 @@ function getInitialSaved() {
 // ─────────────────────────────────────────────
 
 function ScrollToTop() {
-    const { pathname } = useLocation()
+    const { pathname, search } = useLocation()
+    const isFirstView = useRef(true)
 
     useEffect(() => {
         const html = document.documentElement
@@ -59,6 +85,21 @@ function ScrollToTop() {
         window.scrollTo(0, 0)
         html.style.scrollBehavior = prevBehavior
     }, [pathname])
+
+    // Track SPA route changes in GA4 without double-counting the initial page load from index.html.
+    useEffect(() => {
+        if (isFirstView.current) {
+            isFirstView.current = false
+            return
+        }
+        if (typeof window !== "undefined" && typeof window.gtag === "function") {
+            window.gtag("event", "page_view", {
+                page_path: `${pathname}${search}`,
+                page_location: window.location.href,
+                page_title: document.title,
+            })
+        }
+    }, [pathname, search])
 
     return null
 }
@@ -86,7 +127,11 @@ function NavigationProgress() {
 // ─────────────────────────────────────────────
 
 function App() {
-    const [saved, setSaved] = useState(getInitialSaved)
+    const saved = useSyncExternalStore(
+        subscribeSaved,
+        loadSavedFromStorage,
+        () => EMPTY_SAVED
+    )
 
     // Prevent the browser from restoring old scroll positions on client-side
     // navigation — this was fighting with our own scroll-to-top logic and
@@ -98,17 +143,18 @@ function App() {
     }, [])
 
     const toggleSave = useCallback((slug) => {
-        setSaved((prev) => {
-            const next = prev.includes(slug)
-                ? prev.filter((item) => item !== slug)
-                : [...prev, slug]
+        const current = loadSavedFromStorage()
+        const next = current.includes(slug)
+            ? current.filter((item) => item !== slug)
+            : [...current, slug]
 
-            if (typeof window !== "undefined") {
-                localStorage.setItem("bookmarks", JSON.stringify(next))
-            }
-
-            return next
-        })
+        if (typeof window !== "undefined") {
+            const raw = JSON.stringify(next)
+            cachedSavedRaw = raw
+            cachedSavedParsed = next
+            localStorage.setItem("bookmarks", raw)
+            window.dispatchEvent(new Event("bookmarks-change"))
+        }
     }, [])
 
     const contextValue = useMemo(() => ({ saved, toggleSave }), [saved, toggleSave])

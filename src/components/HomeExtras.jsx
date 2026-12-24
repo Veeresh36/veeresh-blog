@@ -111,8 +111,8 @@ const PATHS = [
         slugs: [
             "best-programming-languages-to-learn-for-different-careers",
             "10-ai-prompts-to-prepare-for-your-next-job-search",
-            "10-productivity-habits-that-actually-changed-my-work",
-            "money-mistakes-20s",
+            "22-year-old-startup-developer-life",
+            "first-project-failure-lessons",
         ],
     },
 ];
@@ -526,16 +526,16 @@ export const MoreToRead = ({ posts, onReadAll }) => {
 
 export const ScanYourToolSpotlight = () => {
     const tools = [
-        { name: "Merge & Edit PDF", tag: "PDF", dot: "#FF3B4E" },
-        { name: "Compress Image", tag: "Media", dot: "#F59E0B" },
-        { name: "JSON Formatter", tag: "Dev", dot: "#38BDF8" },
-        { name: "JWT Decoder", tag: "Auth", dot: "#A78BFA" },
-        { name: "Regex Tester", tag: "Code", dot: "#34D399" },
-        { name: "EMI & GST Calc", tag: "Finance", dot: "#FB7185" },
+        { name: "Merge & Edit PDF", tag: "PDF", dot: "#FF3B4E", href: "https://www.scanyourtool.com/tools/merge-pdf" },
+        { name: "Compress Image", tag: "Media", dot: "#F59E0B", href: "https://www.scanyourtool.com/tools/compress-image" },
+        { name: "JSON Formatter", tag: "Dev", dot: "#38BDF8", href: "https://www.scanyourtool.com/tools/json-formatter" },
+        { name: "JWT Decoder", tag: "Auth", dot: "#A78BFA", href: "https://www.scanyourtool.com/tools/jwt-decoder" },
+        { name: "Regex Tester", tag: "Code", dot: "#34D399", href: "https://www.scanyourtool.com/tools/regex-tester" },
+        { name: "EMI & GST Calc", tag: "Finance", dot: "#FB7185", href: "https://www.scanyourtool.com/tools/emi-calculator" },
     ];
 
     const stats = [
-        { value: "74+", label: "Browser tools" },
+        { value: "75+", label: "Browser tools" },
         { value: "0", label: "File uploads" },
         { value: "100%", label: "Free & instant" },
     ];
@@ -565,7 +565,7 @@ export const ScanYourToolSpotlight = () => {
                             id="scanyourtool-heading"
                             className="font-display text-[clamp(1.6rem,2.8vw,2.25rem)] leading-[1.12] text-[#FAF8F4] mb-3"
                         >
-                            ScanYourTool — <span className="text-[#FF4D5E]">74+ Free</span> Browser Tools
+                            ScanYourTool — <span className="text-[#FF4D5E]">75+ Free</span> Browser Tools
                         </h2>
 
                         <p className="text-[0.95rem] leading-relaxed text-[#C2B8AE] mb-5 max-w-xl">
@@ -590,7 +590,7 @@ export const ScanYourToolSpotlight = () => {
                             {tools.map((t) => (
                                 <a
                                     key={t.name}
-                                    href="https://scanyourtool.com"
+                                    href={t.href}
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     className="flex items-center justify-between gap-2 rounded-xl px-3 py-2 text-xs font-medium text-[#E7DFD7] bg-white/[0.04] border border-white/10 hover:border-[#FF4D5E]/50 hover:bg-white/[0.08] hover:-translate-y-0.5 transition-all duration-200"
@@ -613,7 +613,7 @@ export const ScanYourToolSpotlight = () => {
 
                         <div className="flex flex-wrap items-center gap-4">
                             <a
-                                href="https://scanyourtool.com"
+                                href="https://www.scanyourtool.com/"
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className="inline-flex items-center justify-center gap-2 rounded-full text-white text-sm font-semibold px-6 py-3.5 hover:-translate-y-0.5 transition-all duration-200 shadow-lg"

@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef, useCallback, useMemo, memo } from "react";
+import { useState, useEffect, useRef, useCallback, useMemo, memo, useSyncExternalStore } from "react";
 import { useParams, Link, useLoaderData } from "react-router-dom";
 import { Head } from "vite-react-ssg";
 import { parseFrontmatter as sharedParseFrontmatter } from "../utils/blogData.js";
@@ -242,22 +242,35 @@ function useActiveTOC(tocItems) {
   return { activeId, sectionProgress };
 }
 
+const subscribeTheme = (cb) => {
+  window.addEventListener("storage", cb);
+  window.addEventListener("blog-theme-change", cb);
+  return () => {
+    window.removeEventListener("storage", cb);
+    window.removeEventListener("blog-theme-change", cb);
+  };
+};
+
 function useDarkMode() {
-  const [dark, setDark] = useState(() => {
-    if (typeof window !== "undefined") {
-      const stored = localStorage.getItem("blog-theme");
-      if (stored) return stored === "dark";
-      return window.matchMedia("(prefers-color-scheme: dark)").matches;
-    }
-    return false;
-  });
+  const dark = useSyncExternalStore(
+    subscribeTheme,
+    () => {
+      try { return localStorage.getItem("blog-theme") === "dark"; } catch { return false; }
+    },
+    () => false
+  );
 
   useEffect(() => {
     document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
-    localStorage.setItem("blog-theme", dark ? "dark" : "light");
   }, [dark]);
 
-  return [dark, () => setDark(d => !d)];
+  const toggle = useCallback(() => {
+    const next = !dark;
+    try { localStorage.setItem("blog-theme", next ? "dark" : "light"); } catch { /* ignore */ }
+    window.dispatchEvent(new Event("blog-theme-change"));
+  }, [dark]);
+
+  return [dark, toggle];
 }
 
 function useFontSize() {
@@ -383,6 +396,9 @@ function SEOHead({ frontmatter: fm, slug, content = "", morePosts = [] }) {
       <meta name="author" content={fm.author || SITE.name} />
 
       <link rel="canonical" href={url} />
+      {!fm.seo?.robots?.includes("noindex") ? (
+        <link rel="amphtml" href={`${BASE_URL}/amp/blog/${slug}`} />
+      ) : null}
       {fm.seo?.hreflang?.map(h => (
         <link key={h.lang} rel="alternate" hrefLang={h.lang} href={h.href} />
       ))}
@@ -453,27 +469,39 @@ function useSyncedSidebarScroll(containerRef, layoutRef) {
   }, [containerRef, layoutRef]);
 }
 
+const subscribeStreak = (cb) => {
+  window.addEventListener("reading-streak-change", cb);
+  return () => window.removeEventListener("reading-streak-change", cb);
+};
+
+function getStoredStreak() {
+  try {
+    const today = new Date().toDateString();
+    const stored = JSON.parse(localStorage.getItem("reading-streak") || "{}");
+    if (stored.lastDate === today) return stored.count || 0;
+    const yesterday = new Date(Date.now() - 86400000).toDateString();
+    if (stored.lastDate === yesterday) return (stored.count || 0) + 1;
+    return 1;
+  } catch {
+    return 0;
+  }
+}
+
 function useReadingStreak() {
-  const [streak] = useState(() => {
-    if (typeof window === "undefined") return 0;
+  const streak = useSyncExternalStore(subscribeStreak, getStoredStreak, () => 0);
+
+  useEffect(() => {
     try {
       const today = new Date().toDateString();
       const stored = JSON.parse(localStorage.getItem("reading-streak") || "{}");
-      const last = stored.lastDate || "";
-      const count = stored.count || 0;
+      if (stored.lastDate === today) return;
       const yesterday = new Date(Date.now() - 86400000).toDateString();
-      if (last === today) return count;
-      if (last === yesterday) {
-        const next = count + 1;
-        localStorage.setItem("reading-streak", JSON.stringify({ lastDate: today, count: next }));
-        return next;
-      }
-      localStorage.setItem("reading-streak", JSON.stringify({ lastDate: today, count: 1 }));
-      return 1;
-    } catch {
-      return 0;
-    }
-  });
+      const next = stored.lastDate === yesterday ? (stored.count || 0) + 1 : 1;
+      localStorage.setItem("reading-streak", JSON.stringify({ lastDate: today, count: next }));
+      window.dispatchEvent(new Event("reading-streak-change"));
+    } catch { /* ignore */ }
+  }, []);
+
   return streak;
 }
 
@@ -925,10 +953,10 @@ const ScanYourToolBanner = ({ dark }) => (
     `}</style>
 
     <a
-      href="https://scanyourtool.com"
+      href="https://www.scanyourtool.com/"
       target="_blank"
       rel="noopener noreferrer sponsored"
-      aria-label="Ad: ScanYourTool — 74+ Free PDF & File Tools"
+      aria-label="Ad: ScanYourTool — 75+ Free PDF & File Tools"
       className="group relative flex flex-col items-center justify-between rounded-2xl overflow-hidden text-center select-none transition-transform duration-200 hover:-translate-y-0.5"
       style={{
         width: 300,
@@ -990,7 +1018,7 @@ const ScanYourToolBanner = ({ dark }) => (
           className="font-extrabold leading-[1.08] tracking-tight"
           style={{ fontSize: "1.42rem", color: "#FFFFFF" }}
         >
-          <span style={{ color: "#FF3B4E" }}>74+ FREE</span> PDF &amp;
+          <span style={{ color: "#FF3B4E" }}>75+ FREE</span> PDF &amp;
           <br />
           FILE TOOLS
         </div>
@@ -1215,7 +1243,10 @@ const MobileSectionBar = ({ tocItems, activeId, progress, dark }) => {
                 color: active ? "#fff" : (dark ? "rgba(250,248,244,0.7)" : "#5A5046"),
                 borderColor: active ? "#E60023" : (dark ? "rgba(255,255,255,0.12)" : "#DDD7CE"),
               }}>
-              {i + 1}. {t.label.length > 24 ? t.label.slice(0, 24) + "…" : t.label}
+              {i + 1}. {(() => {
+                const cleanLabel = t.label.replace(/^\d+\.\s+/, "");
+                return cleanLabel.length > 24 ? cleanLabel.slice(0, 24) + "…" : cleanLabel;
+              })()}
             </button>
           );
         })}
@@ -1488,7 +1519,7 @@ const AuthorBioBlock = ({
             </div>
 
             <a
-              href="https://scanyourtool.com"
+              href="https://www.scanyourtool.com/"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[0.75rem] font-semibold transition-all duration-200 hover:-translate-y-0.5"
@@ -1499,7 +1530,7 @@ const AuthorBioBlock = ({
                 textDecoration: "none",
               }}
             >
-              <span>Try ScanYourTool (74+ Free Tools)</span>
+              <span>Try ScanYourTool (75+ Free Tools)</span>
               <span aria-hidden="true">↗</span>
             </a>
           </div>
@@ -2202,7 +2233,7 @@ const FloatingShareBar = ({ title, dark }) => {
   ];
 
   return (
-    <div className="fixed left-6 top-1/2 -translate-y-1/2 z-50 flex-col gap-2 hidden lg:flex" data-floating-share style={{ animation: "fadeUp 0.6s ease forwards" }}>
+    <div className="fixed left-6 top-1/2 -translate-y-1/2 z-50 flex-col gap-2 hidden 2xl:flex" data-floating-share style={{ animation: "fadeUp 0.6s ease forwards" }}>
       {buttons.map((btn) => (
         <button key={btn.label} onClick={btn.onClick} title={btn.label}
           className="group relative w-10 h-10 flex items-center justify-center rounded-full shadow-md transition-all duration-200 hover:scale-110 hover:-translate-x-1"
@@ -2328,10 +2359,10 @@ const PrevNextNav = ({ allPosts, currentSlug, dark }) => {
   if (!allPosts?.length) return null;
 
   const currentIdx = allPosts.findIndex(p => p.slug === currentSlug);
-  const prev = currentIdx > 0 ? allPosts[currentIdx - 1] : null;
-  const next = currentIdx < allPosts.length - 1 ? allPosts[currentIdx + 1] : null;
+  const newerPost = currentIdx > 0 ? allPosts[currentIdx - 1] : null;
+  const olderPost = currentIdx < allPosts.length - 1 ? allPosts[currentIdx + 1] : null;
 
-  if (!prev && !next) return null;
+  if (!newerPost && !olderPost) return null;
 
   const border = dark ? "rgba(255,255,255,0.07)" : "#EAE4DC";
   const bg = dark ? "rgba(255,255,255,0.03)" : "#FFFFFF";
@@ -2340,24 +2371,24 @@ const PrevNextNav = ({ allPosts, currentSlug, dark }) => {
     <div className="max-w-[1280px] mx-auto px-6 pb-16">
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4"
         style={{ borderTop: `1px solid ${border}`, paddingTop: "2.5rem" }}>
-        {prev && (
-          <Link to={`/blog/${prev.slug}`}
+        {olderPost && (
+          <Link to={`/blog/${olderPost.slug}`}
             className="group flex flex-col gap-2 p-5 rounded-2xl border transition-all duration-300 hover:-translate-y-1"
             style={{ background: bg, borderColor: border, textDecoration: "none" }}>
             <span className="text-[0.68rem] font-bold uppercase tracking-widest"
               style={{ color: dark ? "rgba(250,248,244,0.6)" : "#9C8E84" }}>← Older Post</span>
             <span className="font-['DM_Serif_Display',serif] text-[1rem] leading-snug group-hover:text-[#E60023] transition-colors"
-              style={{ color: dark ? "#FAF8F4" : "#1A1612" }}>{prev.title}</span>
+              style={{ color: dark ? "#FAF8F4" : "#1A1612" }}>{olderPost.title}</span>
           </Link>
         )}
-        {next && (
-          <Link to={`/blog/${next.slug}`}
+        {newerPost && (
+          <Link to={`/blog/${newerPost.slug}`}
             className="group flex flex-col gap-2 p-5 rounded-2xl border transition-all duration-300 hover:-translate-y-1 sm:text-right sm:items-end"
             style={{ background: bg, borderColor: border, textDecoration: "none" }}>
             <span className="text-[0.68rem] font-bold uppercase tracking-widest"
               style={{ color: dark ? "rgba(250,248,244,0.6)" : "#9C8E84" }}>Newer Post →</span>
             <span className="font-['DM_Serif_Display',serif] text-[1rem] leading-snug group-hover:text-[#E60023] transition-colors"
-              style={{ color: dark ? "#FAF8F4" : "#1A1612" }}>{next.title}</span>
+              style={{ color: dark ? "#FAF8F4" : "#1A1612" }}>{newerPost.title}</span>
           </Link>
         )}
       </div>
@@ -2906,7 +2937,7 @@ export default function ReadBlog() {
                 </Link>
                 <p className="text-[0.82rem] leading-relaxed mb-6"
                   style={{ color: "rgba(250,248,244,0.65)" }}>
-                  Writing about small things that make life better. Based in Hubballi, India.
+                  Practical Python, Django, React, SQL &amp; AI guides for beginner developers. Based in Hubballi, India.
                 </p>
                 <div className="flex items-center gap-3">
                   <a href={SITE.pinterestUrl} target="_blank" rel="noopener noreferrer"
@@ -2939,9 +2970,9 @@ export default function ReadBlog() {
                       { label: "All Posts", to: "/blog" },
                       { label: "Categories", to: "/categories" },
                       { label: "Newsletter", to: "/newsletter" },
-                      { label: "Saved Pins", to: "/saved" },
-                      { label: "ScanYourTool (Free Tools) ↗", href: "https://scanyourtool.com", external: true },
-                      { label: "Pinterest Boards", href: SITE.pinterestUrl, external: true },
+                      { label: "Saved Posts", to: "/saved" },
+                      { label: "ScanYourTool (Free Tools) ↗", href: "https://www.scanyourtool.com/", external: true },
+                      { label: "GitHub ↗", href: AUTHOR_SOCIALS.github, external: true },
                     ].map(link => (
                       <li key={link.label}>
                         {link.external ? (
@@ -2969,10 +3000,10 @@ export default function ReadBlog() {
                   </div>
                   <ul className="space-y-2.5 list-none m-0 p-0">
                     {[
-                      { label: "Career", to: "/category/career" },
-                      { label: "Life Lessons", to: "/category/life-lessons" },
-                      { label: "Pinterest Picks", to: "/category/pinterest-picks" },
-                      { label: "Finance", to: "/category/finance" },
+                      { label: "Tech Guides", to: "/category/tech" },
+                      { label: "Career Advice", to: "/category/career" },
+                      { label: "All Topics", to: "/categories" },
+                      { label: "All Guides", to: "/blog" },
                     ].map(link => (
                       <li key={link.label}>
                         <Link to={link.to}
@@ -3024,17 +3055,17 @@ export default function ReadBlog() {
               <div>
                 <div className="font-['DM_Serif_Display',serif] text-[1.1rem] mb-1"
                   style={{ color: "#FAF8F4" }}>
-                  Follow on Pinterest
+                  Get new developer guides by email
                 </div>
                 <p className="text-[0.78rem]" style={{ color: "rgba(250,248,244,0.65)" }}>
-                  Get visual inspiration and curated finds every day.
+                  Practical Python, Django, React, and SQL tutorials—no spam.
                 </p>
               </div>
-              <a href={SITE.pinterestUrl} target="_blank" rel="noopener noreferrer"
+              <Link to="/newsletter"
                 className="inline-flex items-center gap-2 font-bold text-[0.82rem] px-6 py-3 rounded-full transition-all duration-300 hover:opacity-90 hover:-translate-y-px flex-shrink-0"
-                style={{ background: "#E60023", color: "#fff" }}>
-                <PinterestIcon size={14} /> Follow on Pinterest
-              </a>
+                style={{ background: "#E60023", color: "#fff", textDecoration: "none" }}>
+                Join Newsletter →
+              </Link>
             </div>
 
             <div className="pt-8 flex flex-col md:flex-row items-center justify-between gap-4">

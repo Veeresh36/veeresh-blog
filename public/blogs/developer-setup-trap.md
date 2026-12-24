@@ -356,10 +356,8 @@ Finishing small things repeatedly, debugging deeply instead of finding workaroun
 ---
 
 **Related reading:**
-- [The Biggest Money Mistakes People Make in Their 20s](/blog/money-mistakes-20s)
 - [What My First Freelance Project Failure Taught Me](/blog/first-project-failure-lessons)
-- [The 30-Day Rule: The Only Spending Rule That Has Actually Changed My Habits](/blog/30-day-rule-impulse-buying)
-- [Stop Comparing Yourself to People Online](/blog/stop-comparing-yourself-social-media)
+- [22 Years Old, -₹400 in My Bank: A Startup Developer's Story](/blog/22-year-old-startup-developer-life)
 
 ---
 

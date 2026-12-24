@@ -308,7 +308,6 @@ The nine tools above aren't the flashiest names in AI right now. They're the one
 
 ## Keep Reading
 
-- [Not Saying "No" Is Quietly Making You Poor](/blog/learn-to-say-no-workplace-boundaries) — the same instinct that makes "free trial" feel like "free" is worth questioning everywhere else, too
 - [22 Years Old, -₹400 in My Bank Account, and Still Shipping Code](/blog/22-year-old-startup-developer-life) — what it looks like to build with nothing but genuinely free tools because free tools were all there was
 
 ---

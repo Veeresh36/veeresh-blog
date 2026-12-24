@@ -27,8 +27,8 @@ tags:
   - 2026
 
 seo:
-  title: "Gemini AI Script Writer 2026: Free Access, Pros, Cons & Uses"
-  description: "How Gemini AI actually works as a script writer in 2026 — overlooked features, honest pros and cons, how to get it free, and how it helps developers and videographers."
+  title: "Gemini AI Script Writer (2026): Free Access, Pros & Cons"
+  description: "How to use Gemini AI as a free script writer in 2026: storyboarding, overlooked CLI tools, real pros & cons, and tested prompts for creators and devs."
   keywords:
     - gemini ai script writer
     - how to use gemini for free
@@ -137,7 +137,7 @@ If you're a developer who has automated anything with the original Gemini CLI, t
 - **Generic tone by default.** <cite index="9-1">Gemini's creative nuance is good but sometimes struggles with highly specific or subtle stylistic demands, occasionally defaulting to a more generic tone</cite> unless you actively constrain it.
 - **Video generation is paid-only in practice.** <cite index="34-1">The free tier's video and image generation is capped at a low daily allowance</cite>, so turning a script into an actual video generally means upgrading.
 - **Tooling churn.** The Gemini CLI replacement is a clear example — developers who script around Google's AI tools need to watch for these transitions more closely than with a more stable competitor.
-- **Pricing that keeps moving.** <cite index="33-1">Google restructured and repriced its plans more than once in 2026</cite>, so guides (including this one) need to be checked against the live pricing page rather than trusted at face value months later — the same compute economics driving [why AI tools cost what they do in 2026](/blog/why-ai-tools-are-costly-2026) explain why the free tier stops at text and stalls on video.
+- **Pricing that keeps moving.** <cite index="33-1">Google restructured and repriced its plans more than once in 2026</cite>, so guides (including this one) need to be checked against the live pricing page rather than trusted at face value months later.
 - **Niche technical writing is inconsistent.** <cite index="9-1">For very specialized or newer coding libraries, Gemini's coding assistance can be less accurate than models trained on broader, more diverse codebases</cite> — relevant if your "script" is closer to a build script than a video script.
 
 ## How to Get Gemini AI Free (No Credit Card Needed)
@@ -185,7 +185,6 @@ If your work lives inside Google's ecosystem — Docs, Slides, Drive, or you're 
 - [How I Actually Use AI Every Day as a Developer](/blog/how-i-actually-use-ai-every-day-as-a-developer-2026) — where Gemini and similar tools genuinely save time in a real workday, and where they don't
 - [8 AI Prompts Every Smart Marketer Should Have Saved in 2026](/blog/8-ai-prompts-smart-marketers-2026) — reusable prompt structures that work well with Gemini's scripting workflow, not just one-off tricks
 - [GenAI Developer in 2026: Real Career Wave or Just LinkedIn Hype?](/blog/genai-developer-2026-hype-reality-pros-cons-students) — if tools like Gemini's Code Assist and Apps Script integration have you thinking about a GenAI-focused career path
-- [Why Are AI Tools So Costly in 2026?](/blog/why-ai-tools-are-costly-2026) — the compute economics behind why Gemini's free tier is generous but its video generation isn't
 - [18 Free Websites That Feel Illegal to Know (But Are 100% Legal)](/blog/18-free-websites-that-feel-illegal-to-know) — more genuinely free, no-catch tools in the same spirit as this guide's free-tier breakdown
 
 ---

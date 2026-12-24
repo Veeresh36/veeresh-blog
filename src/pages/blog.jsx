@@ -511,7 +511,7 @@ const SEOHead = ({ posts = [] }) => {
             <meta property="og:title" content={TITLE} />
             <meta property="og:description" content={DESCRIPTION} />
             <meta property="og:type" content="website" />
-            <meta property="og:url" content={SITE_URL} />
+            <meta property="og:url" content={`${SITE_URL}/`} />
             <meta property="og:image" content={OG_IMAGE} />
             <meta property="og:site_name" content={SITE_NAME} />
             <meta property="og:locale" content="en_IN" />
@@ -1932,14 +1932,14 @@ const Footer = () => (
                     <ul className="space-y-2.5 list-none p-0 m-0">
                         <li>
                             <a
-                                href="https://scanyourtool.com"
+                                href="https://www.scanyourtool.com/"
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className="group inline-flex items-center gap-2 text-[0.88rem] text-[#C2B8AE] hover:text-white transition-colors duration-200"
                                 style={{ textDecoration: "none" }}
                             >
                                 <span className="w-1 h-1 rounded-full bg-[#E60023] opacity-0 group-hover:opacity-100 transition-opacity" />
-                                ScanYourTool (74+ Tools) ↗
+                                ScanYourTool (75+ Tools) ↗
                             </a>
                         </li>
                         <li>
