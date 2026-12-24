@@ -1,6 +1,45 @@
 {
   "posts": [
     {
+      "slug": "html-beginner-to-pro-part-1-2026",
+      "title": "What Is HTML? How Browsers Read Web Pages, Document Structure & Your First Page (Beginner to Pro · Part 1)",
+      "description": "Learn HTML from scratch in 2026: what HTML actually is, how web browsers parse it into the DOM, why <!DOCTYPE html> matters, and how to build your first real web page.",
+      "excerpt": "Every website on the internet—from Google to React apps and AI-generated pages—starts as HTML. In Part 1 of our HTML Beginner to Pro series, learn how browsers read HTML, master the core document skeleton, and write your first page in minutes.",
+      "author": "Veeresh Bashetti",
+      "date": "2026-12-24",
+      "lastModified": "2026-12-24",
+      "category": "tech",
+      "tag": "html",
+      "emoji": "🌐",
+      "gradient": "from-[#0B0D12] to-[#2A1208]",
+      "readingTime": "14 min read",
+      "meta": "14 min read · 24 December 2026 · HTML Beginner to Pro (Part 1 of 7) · Zero Prerequisites",
+      "featured": true,
+      "image": "https://www.veereshbashetti.com/images/html-beginner-to-pro-part-1-2026.webp",
+      "imageAlt": "What Is HTML — How Browsers Read Web Pages and Document Structure thumbnail featuring Veeresh Bashetti and HTML5",
+      "series": {
+        "slug": "html-beginner-to-pro-2026",
+        "title": "HTML Beginner to Pro (2026)",
+        "part": 1,
+        "total": 7
+      },
+      "tags": [
+        "HTML",
+        "HTML5",
+        "Web Development",
+        "Frontend",
+        "DOM",
+        "Beginner Guide",
+        "Web Standards",
+        "SEO",
+        "2026"
+      ],
+      "seo": {
+        "title": "What Is HTML? Document Structure & First Page (2026 Guide)",
+        "description": "Learn what HTML is, how browsers turn HTML into the DOM, what DOCTYPE, head, and body do, and how to build your first HTML5 page step by step."
+      }
+    },
+    {
       "slug": "websockets-vs-sse-vs-webtransport-realtime-2026",
       "title": "WebSockets vs Server-Sent Events (SSE) vs WebTransport in 2026: The Modern Real-Time Web Architecture Guide",
       "description": "An architectural guide to choosing real-time protocols in 2026: WebSockets vs Server-Sent Events (SSE) vs WebTransport over HTTP/3. Head-of-line blocking, scaling costs, AI streaming, and production code.",

@@ -7,27 +7,43 @@ Each daily scheduled run reads this file + `public/blogs/manifest.json` to publi
 
 ## Active Series
 
-### Series 1: Next.js Beginner to Pro (2026)
+### Series 1: HTML Beginner to Pro (2026)
+- **seriesSlug:** `html-beginner-to-pro-2026`
+- **seriesTitle:** `HTML Beginner to Pro (2026)`
+- **seriesTotal:** `7`
+- **category:** `tech`
+- **targetAudience:** Complete beginners starting from zero—learning modern HTML5, document structure, semantic markup, forms, accessibility, SEO metadata, and 2026 native HTML features with zero frameworks required.
+- **status:** `active` (Started Dec 24, 2026 — Modern HTML5, Semantic Web, Accessibility & Native 2026 Features)
+
+| Part | Status | Slug / Planned Topic |
+| :--- | :--- | :--- |
+| 1 | `published` | `html-beginner-to-pro-part-1-2026` — What Is HTML? How Browsers Read Web Pages, Document Structure & Your First Page |
+| 2 | `pending` | Essential HTML Tags: Headings, Paragraphs, Links, Lists, Images & File Paths |
+| 3 | `pending` | Semantic HTML5 Explained: `<header>`, `<nav>`, `<main>`, `<article>`, `<section>` & Why `<div>` Soup Hurts SEO |
+| 4 | `pending` | HTML Forms & Input Validation: `<form>`, `<label>`, Input Types, Native Validation & Accessibility |
+| 5 | `pending` | HTML Tables, Media & Embeds: `<table>`, `<video>`, `<audio>`, `<picture>` & Responsive Images |
+| 6 | `pending` | HTML Head, Meta Tags & Technical SEO: Open Graph, Canonical URLs, Favicons & Structured Data |
+| 7 | `pending` | Modern Native HTML in 2026: `<dialog>`, `popover`, `<details>`, `inert`, ARIA & Accessibility Best Practices |
+
+---
+
+## Upcoming Series Queue (Planned)
+
+### Next.js Beginner to Pro (2026)
 - **seriesSlug:** `nextjs-beginner-to-pro-2026`
 - **seriesTitle:** `Next.js Beginner to Pro (2026)`
 - **seriesTotal:** `7`
 - **category:** `tech`
 - **targetAudience:** Complete Next.js beginners starting from zero—explained in plain JavaScript (`.js`/`.jsx`) with clear mental models and simple comparisons for anyone who has seen basic React.
-- **status:** `active` (Started Dec 23, 2026 — Next.js 16.5+ LTS, App Router, Plain JavaScript)
-
-| Part | Status | Slug / Planned Topic |
-| :--- | :--- | :--- |
-| 1 | `pending` | What Is Next.js? Why the Industry Uses It & Step-by-Step Setup Guide |
-| 2 | `pending` | File-Based Routing, Nested Layouts, `Link`, `loading.js` & `error.js` |
-| 3 | `pending` | Server Components vs Client Components: `'use client'`, Hydration & Bundle Size |
-| 4 | `pending` | Data Fetching & Caching: Ditching `useEffect` Waterfalls, `Suspense` & `'use cache'` |
-| 5 | `pending` | Forms, Server Actions & Route Handlers: Full-Stack Mutations Without Express |
-| 6 | `pending` | Performance & SEO Built-In: `next/image`, `next/font`, Dynamic `metadata` & Sitemaps |
-| 7 | `pending` | Production Next.js: Auth Checks, `proxy.js` (Middleware), Deployment & Common Mistakes |
-
----
-
-## Upcoming Series Queue (Planned)
+- **status:** `planned`
+- **Topics:**
+  1. What Is Next.js? Why the Industry Uses It & Step-by-Step Setup Guide
+  2. File-Based Routing, Nested Layouts, `Link`, `loading.js` & `error.js`
+  3. Server Components vs Client Components: `'use client'`, Hydration & Bundle Size
+  4. Data Fetching & Caching: Ditching `useEffect` Waterfalls, `Suspense` & `'use cache'`
+  5. Forms, Server Actions & Route Handlers: Full-Stack Mutations Without Express
+  6. Performance & SEO Built-In: `next/image`, `next/font`, Dynamic `metadata` & Sitemaps
+  7. Production Next.js: Auth Checks, `proxy.js` (Middleware), Deployment & Common Mistakes
 
 ### Series 2: AI Engineering for Web Developers (2026)
 - **seriesSlug:** `ai-engineering-web-devs-2026`
