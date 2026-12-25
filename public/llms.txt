@@ -23,8 +23,9 @@
 - [Privacy Policy](https://www.veereshbashetti.com/privacy-policy)
 - [Terms](https://www.veereshbashetti.com/terms)
 
-## Guides (42)
+## Guides (43)
 
+- [Essential HTML Tags: Headings, Paragraphs, Links, Lists, Images & File Paths (Beginner to Pro · Part 2)](https://www.veereshbashetti.com/blog/html-beginner-to-pro-part-2-2026): Master the essential HTML tags every developer uses: heading hierarchies for SEO, text semantics, modern <a> links (target, rel security), lists, <img> optimization for Core Web Vitals, and how file paths actually work.
 - [What Is HTML? How Browsers Read Web Pages, Document Structure & Your First Page (Beginner to Pro · Part 1)](https://www.veereshbashetti.com/blog/html-beginner-to-pro-part-1-2026): Learn HTML from scratch in 2026: what HTML actually is, how web browsers parse it into the DOM, why <!DOCTYPE html> matters, and how to build your first real web page.
 - [WebSockets vs Server-Sent Events (SSE) vs WebTransport in 2026: The Modern Real-Time Web Architecture Guide](https://www.veereshbashetti.com/blog/websockets-vs-sse-vs-webtransport-realtime-2026): An architectural guide to choosing real-time protocols in 2026: WebSockets vs Server-Sent Events (SSE) vs WebTransport over HTTP/3. Head-of-line blocking, scaling costs, AI streaming, and production code.
 - [4 .md Files That Help You Build Websites Using AI (And Save Tokens)](https://www.veereshbashetti.com/blog/4-files-help-you-build-websites-using-ai-2026): Stop burning AI tokens on retry loops and codebase hunting. Learn the 4 Markdown (.md) files—AGENTS.md, DESIGN.md, ARCHITECTURE.md, and TASKS.md—that help Cursor, Claude Code, and Antigravity build websites right the first time using up to 70% fewer tokens.

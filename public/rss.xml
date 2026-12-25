@@ -5,8 +5,16 @@
   <link>https://www.veereshbashetti.com</link>
   <description>Practical Python, Django, React and SQL guides for beginner developers.</description>
   <language>en-in</language>
-  <lastBuildDate>Thu, 24 Dec 2026 00:00:00 GMT</lastBuildDate>
+  <lastBuildDate>Fri, 25 Dec 2026 00:00:00 GMT</lastBuildDate>
   <atom:link href="https://www.veereshbashetti.com/rss.xml" rel="self" type="application/rss+xml"/>
+
+  <item>
+    <title>Essential HTML Tags: Headings, Paragraphs, Links, Lists, Images &amp; File Paths (Beginner to Pro · Part 2)</title>
+    <link>https://www.veereshbashetti.com/blog/html-beginner-to-pro-part-2-2026</link>
+    <guid>https://www.veereshbashetti.com/blog/html-beginner-to-pro-part-2-2026</guid>
+    <pubDate>Fri, 25 Dec 2026 00:00:00 GMT</pubDate>
+    <description>Master the essential HTML tags every developer uses: heading hierarchies for SEO, text semantics, modern &lt;a&gt; links (target, rel security), lists, &lt;img&gt; optimization for Core Web Vitals, and how file paths actually work.</description>
+  </item>
 
   <item>
     <title>What Is HTML? How Browsers Read Web Pages, Document Structure &amp; Your First Page (Beginner to Pro · Part 1)</title>
@@ -238,14 +246,6 @@
     <guid>https://www.veereshbashetti.com/blog/2026-tech-sector-layoffs-explained</guid>
     <pubDate>Sat, 15 Aug 2026 00:00:00 GMT</pubDate>
     <description>Trackers show 126,000 to 205,000+ tech jobs cut in 2026. See which companies cut most, the India IT angle, whether AI is to blame, and a playbook if affected.</description>
-  </item>
-
-  <item>
-    <title>8 AI Prompts for Marketers in 2026 (Copy-Paste Templates)</title>
-    <link>https://www.veereshbashetti.com/blog/8-ai-prompts-smart-marketers-2026</link>
-    <guid>https://www.veereshbashetti.com/blog/8-ai-prompts-smart-marketers-2026</guid>
-    <pubDate>Tue, 11 Aug 2026 00:00:00 GMT</pubDate>
-    <description>Save these 8 AI prompts for marketers in 2026: seven full templates, common mistakes that ruin AI output, and how to turn prompts into a repeatable system.</description>
   </item>
 </channel>
 </rss>
