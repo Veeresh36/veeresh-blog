@@ -445,7 +445,7 @@ Here are the four golden rules of alt text:
    - *Good:* `alt="Bar chart showing a 42% reduction in LCP after enabling AVIF compression"`
 2. **Never write "Photo of..." or "Image of...":** Screen readers already announce the element as an image before reading the alt text. Writing "Image of a logo" causes the screen reader to say: *"Graphic, image of a logo"*.
 3. **Decorative images require `alt=""`:** If an image is purely decorative (a subtle background flourish, an icon next to text that already has a label), set an empty alt attribute (`alt=""`). This tells assistive software: *"This is visual polish, skip it"*.
-4. **Never omit the alt attribute completely:** If you leave off `alt` entirely, screen readers will read out the raw filename or full image URL, resulting in a horrible experience: *"Image: https://cdn.example.com/assets/2026/04/banner_final_v2_compressed.webp"*.
+4. **Never omit the alt attribute completely:** If you leave off `alt` entirely, screen readers will read out the raw filename or full image URL, resulting in a horrible experience: *"Image: `https://cdn.example.com/assets/2026/04/banner_final_v2_compressed.webp`"*.
 
 ### 2. Preventing Cumulative Layout Shift (CLS): Explicit `width` & `height`
 
