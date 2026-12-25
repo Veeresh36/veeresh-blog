@@ -2601,8 +2601,10 @@ export default function ReadBlog() {
 
         const { data, content: body } = sharedParseFrontmatter(raw);
 
-        // Strip HTML comments like <!-- ... -->
-        const cleanBody = body.replace(/<!--[\s\S]*?-->/g, "").trim();
+        // Strip HTML comments like <!-- ... --> outside fenced/inline code
+        const cleanBody = body
+          .replace(/(```[\s\S]*?```|~~~[\s\S]*?~~~|`[^`\n]*`)|<!--[\s\S]*?-->/g, (m, code) => code || "")
+          .trim();
 
         setFm(data);
         setContent(cleanBody);
@@ -2725,7 +2727,7 @@ export default function ReadBlog() {
         .prose h4 { font-size: 1rem; font-weight: 700; color: ${dark ? "#FAF8F4" : "#1A1612"}; margin: 1.5rem 0 0.5rem; }
         .prose strong { color: ${dark ? "#FAF8F4" : "#1A1612"}; font-weight: 700; }
         .prose em { font-style: italic; }
-        .prose a { color: #E60023; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+        .prose a { color: #E60023; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; overflow-wrap: anywhere; }
         .prose a:hover { opacity: 0.7; }
         .prose hr { border: none; border-top: 1px solid ${border}; margin: 2.5rem 0; }
         .prose blockquote {
@@ -2752,8 +2754,8 @@ export default function ReadBlog() {
         .prose th { font-weight: 700; padding: 0.75rem 1rem; border-bottom: 2px solid ${border}; color: ${dark ? "#FAF8F4" : "#1A1612"}; }
         .prose td { padding: 0.75rem 1rem; border-bottom: 1px solid ${border}; color: ${dark ? "rgba(250,248,244,0.7)" : "#5A5046"}; }
         .prose ol { counter-reset: step; list-style: none; margin: 1.5rem 0; }
-        .prose ol li { counter-increment: step; position: relative; padding-left: 2.75rem; margin-bottom: 1rem; }
-        .prose ol li::before {
+        .prose ol > li { counter-increment: step; position: relative; padding-left: 2.75rem; margin-bottom: 1rem; }
+        .prose ol > li::before {
           content: counter(step);
           position: absolute; left: 0; top: 0.05em;
           width: 1.75rem; height: 1.75rem;
@@ -2762,8 +2764,8 @@ export default function ReadBlog() {
           font-size: 0.7rem; font-weight: 700;
         }
         .prose ul { list-style: none; margin: 1.5rem 0; padding-left: 0; }
-        .prose ul li { padding-left: 1.5rem; margin-bottom: 0.65rem; position: relative; font-weight: 300; }
-        .prose ul li::before { content: '—'; position: absolute; left: 0; color: #E60023; font-weight: 700; }
+        .prose ul > li { padding-left: 1.5rem; margin-bottom: 0.65rem; position: relative; font-weight: 300; }
+        .prose ul > li::before { content: '—'; position: absolute; left: 0; color: #E60023; font-weight: 700; }
         .prose img { width: 100%; border-radius: 1rem; margin: 2rem 0; border: 1px solid ${border}; }
 
         /* Callouts (blockquotes that start with ⚠️ 🛠️ 💡 ℹ️) */

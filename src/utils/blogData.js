@@ -95,7 +95,7 @@ export async function loadPost(slug) {
             if (!fs.existsSync(filePath)) return null;
             const raw = fs.readFileSync(filePath, "utf-8");
             const { data, content } = parseFrontmatter(raw);
-            const cleanBody = content.replace(/<!--[\s\S]*?-->/g, "").trim();
+            const cleanBody = content.replace(/(```[\s\S]*?```|~~~[\s\S]*?~~~|`[^`\n]*`)|<!--[\s\S]*?-->/g, (m, code) => code || "").trim();
             return { frontmatter: data, content: cleanBody };
         } catch (err) {
             console.error("loadPost (node) failed:", err);
@@ -115,7 +115,7 @@ export async function loadPost(slug) {
         if (raw.trimStart().startsWith("<!doctype") || raw.trimStart().startsWith("<html")) return null;
 
         const { data, content } = parseFrontmatter(raw);
-        const cleanBody = content.replace(/<!--[\s\S]*?-->/g, "").trim();
+        const cleanBody = content.replace(/(```[\s\S]*?```|~~~[\s\S]*?~~~|`[^`\n]*`)|<!--[\s\S]*?-->/g, (m, code) => code || "").trim();
         return { frontmatter: data, content: cleanBody };
     } catch {
         return null;
