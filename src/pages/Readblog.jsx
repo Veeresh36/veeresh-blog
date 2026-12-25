@@ -1849,7 +1849,12 @@ const LoadingSkeleton = ({ dark }) => (
   </div>
 );
 
+const PLACEHOLDER_HOST_RE = /^https?:\/\/(?:[a-z0-9-]+\.)?(?:example\.com|example\.org|example\.net|mysite\.com|yourdomain\.com|localhost)(?:[:/]|$)/i;
+
 const SmartLink = ({ href = "", children }) => {
+  if (PLACEHOLDER_HOST_RE.test(href)) {
+    return <code>{children}</code>;
+  }
   const isInternal = href.startsWith("/") || href.startsWith("#");
   if (!isAffiliateLink(href)) {
     return <a href={href} target={isInternal ? undefined : "_blank"} rel={isInternal ? undefined : "noopener noreferrer"}>{children}</a>;
