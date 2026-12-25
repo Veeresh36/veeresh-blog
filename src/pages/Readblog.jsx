@@ -2771,6 +2771,14 @@ export default function ReadBlog() {
         .prose .callout-body p:last-child { margin-bottom: 0; }
         .prose .callout-body ul, .prose .callout-body ol { margin: 0.6rem 0 0; }
 
+        /* Prevent .prose list/counter rules from leaking into .not-prose components (e.g., SeriesBox) */
+        .prose .not-prose ol { counter-reset: none; margin: 0; padding: 0; list-style: none; }
+        .prose .not-prose ol li { counter-increment: none; padding-left: 0; margin-bottom: 0; }
+        .prose .not-prose ol li::before { content: none; display: none; }
+        .prose .not-prose ul { margin: 0; padding: 0; list-style: none; }
+        .prose .not-prose ul li { padding-left: 0; margin-bottom: 0; font-weight: inherit; }
+        .prose .not-prose ul li::before { content: none; display: none; }
+
         .affiliate-chip { transition: transform .15s ease, box-shadow .15s ease, filter .15s ease; }
         .affiliate-chip:hover { transform: translateY(-2px); box-shadow: 0 3px 10px rgba(0,0,0,.15); filter: brightness(1.04); }
         .affiliate-chip:active { transform: translateY(0); }

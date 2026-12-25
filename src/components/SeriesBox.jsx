@@ -48,7 +48,7 @@ export default function SeriesBox({ fm, allPosts = [], currentSlug, dark = false
   return (
     <section
       aria-label={`Series: ${seriesTitle}`}
-      className="not-prose my-7 rounded-2xl border p-5 sm:p-6 transition-colors"
+      className="not-prose my-7 rounded-2xl border p-4 sm:p-6 transition-colors"
       style={{
         background: cardBg,
         borderColor: borderCol,
@@ -109,7 +109,7 @@ export default function SeriesBox({ fm, allPosts = [], currentSlug, dark = false
             <li key={item.slug}>
               {isCurrent ? (
                 <div
-                  className="flex items-center gap-3 px-3.5 py-2.5 rounded-xl border text-[0.86rem] font-semibold"
+                  className="flex items-start sm:items-center gap-2.5 sm:gap-3 px-3 sm:px-3.5 py-2.5 rounded-xl border text-[0.84rem] sm:text-[0.86rem] font-semibold"
                   style={{
                     background: activeBg,
                     borderColor: "rgba(230, 0, 35, 0.35)",
@@ -117,14 +117,14 @@ export default function SeriesBox({ fm, allPosts = [], currentSlug, dark = false
                   }}
                 >
                   <span
-                    className="w-6 h-6 rounded-full flex items-center justify-center text-[0.72rem] font-bold shrink-0"
+                    className="w-6 h-6 mt-0.5 sm:mt-0 rounded-full flex items-center justify-center text-[0.72rem] font-bold shrink-0"
                     style={{ background: "#E60023", color: "#FFFFFF" }}
                   >
                     {item.part}
                   </span>
                   <span className="flex-1 min-w-0 leading-snug">{item.title}</span>
                   <span
-                    className="text-[0.66rem] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full shrink-0"
+                    className="mt-0.5 sm:mt-0 text-[0.66rem] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full shrink-0"
                     style={{ background: "#E60023", color: "#FFFFFF" }}
                   >
                     Reading
@@ -133,7 +133,7 @@ export default function SeriesBox({ fm, allPosts = [], currentSlug, dark = false
               ) : (
                 <Link
                   to={`/blog/${item.slug}`}
-                  className="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-[0.86rem] transition-colors"
+                  className="flex items-start sm:items-center gap-2.5 sm:gap-3 px-3 sm:px-3.5 py-2.5 rounded-xl text-[0.84rem] sm:text-[0.86rem] transition-colors"
                   style={{
                     color: textMuted,
                     textDecoration: "none",
@@ -148,7 +148,7 @@ export default function SeriesBox({ fm, allPosts = [], currentSlug, dark = false
                   }}
                 >
                   <span
-                    className="w-6 h-6 rounded-full flex items-center justify-center text-[0.72rem] font-bold shrink-0 border"
+                    className="w-6 h-6 mt-0.5 sm:mt-0 rounded-full flex items-center justify-center text-[0.72rem] font-bold shrink-0 border"
                     style={{
                       borderColor: borderCol,
                       color: textMuted,
@@ -157,7 +157,7 @@ export default function SeriesBox({ fm, allPosts = [], currentSlug, dark = false
                     {item.part}
                   </span>
                   <span className="flex-1 min-w-0 leading-snug">{item.title}</span>
-                  <span className="text-[0.75rem] shrink-0 opacity-70">Read &rarr;</span>
+                  <span className="mt-0.5 sm:mt-0 text-[0.75rem] shrink-0 opacity-70 whitespace-nowrap">Read &rarr;</span>
                 </Link>
               )}
             </li>
