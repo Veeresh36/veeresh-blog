@@ -1,6 +1,46 @@
 {
   "posts": [
     {
+      "slug": "html-beginner-to-pro-part-2-2026",
+      "title": "Essential HTML Tags: Headings, Paragraphs, Links, Lists, Images & File Paths (Beginner to Pro · Part 2)",
+      "description": "Master the essential HTML tags every developer uses: heading hierarchies for SEO, text semantics, modern <a> links (target, rel security), lists, <img> optimization for Core Web Vitals, and how file paths actually work.",
+      "excerpt": "A website is only as strong as the elements that build it. In Part 2 of our HTML Beginner to Pro series, explore the core HTML tags used on 99% of web pages—from heading hierarchy and secure links to high-performance images and relative file paths.",
+      "author": "Veeresh Bashetti",
+      "date": "2026-12-25",
+      "lastModified": "2026-12-25",
+      "category": "tech",
+      "tag": "html",
+      "emoji": "🏷️",
+      "gradient": "from-[#061826] to-[#0B2545]",
+      "readingTime": "16 min read",
+      "meta": "16 min read · 25 December 2026 · HTML Beginner to Pro (Part 2 of 7) · Zero Prerequisites",
+      "featured": true,
+      "image": "https://www.veereshbashetti.com/images/html-beginner-to-pro-part-2-2026.gif",
+      "imageAlt": "Essential HTML Tags — Headings, Paragraphs, Links, Lists, Images and File Paths thumbnail featuring Veeresh Bashetti",
+      "series": {
+        "slug": "html-beginner-to-pro-2026",
+        "title": "HTML Beginner to Pro (2026)",
+        "part": 2,
+        "total": 7
+      },
+      "tags": [
+        "HTML",
+        "HTML5",
+        "Web Development",
+        "Frontend",
+        "Web Performance",
+        "SEO",
+        "Accessibility",
+        "Core Web Vitals",
+        "Beginner Guide",
+        "2026"
+      ],
+      "seo": {
+        "title": "Essential HTML Tags: Headings, Links, Images & Paths (2026 Guide)",
+        "description": "Learn the core HTML elements that power every website: H1-H6 heading hierarchy, text semantics, <a> tag rel attributes, lists, <img> Core Web Vitals rules, and relative paths."
+      }
+    },
+    {
       "slug": "html-beginner-to-pro-part-1-2026",
       "title": "What Is HTML? How Browsers Read Web Pages, Document Structure & Your First Page (Beginner to Pro · Part 1)",
       "description": "Learn HTML from scratch in 2026: what HTML actually is, how web browsers parse it into the DOM, why <!DOCTYPE html> matters, and how to build your first real web page.",
