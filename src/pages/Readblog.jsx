@@ -2706,6 +2706,8 @@ export default function ReadBlog() {
           font-size: ${fontSize}px;
           line-height: 1.85;
           color: ${dark ? "rgba(250,248,244,0.78)" : "#3D3530"};
+          min-width: 0;
+          max-width: 100%;
         }
         .prose p { margin-bottom: 1.55rem; font-weight: 300; }
         .prose h1, .prose h2 {
@@ -2742,14 +2744,16 @@ export default function ReadBlog() {
           background: ${dark ? "rgba(255,255,255,0.07)" : "#F0EBE3"};
           padding: 0.15em 0.45em; border-radius: 5px; font-size: 0.87em;
           color: ${dark ? "#F2BFBE" : "#1A1612"};
+          overflow-wrap: anywhere;
+          word-break: break-word;
         }
         .prose pre {
           background: #1A1612; color: #FAF8F4;
           padding: 1.5rem; border-radius: 1rem;
-          overflow-x: auto; margin: 2rem 0;
+          overflow-x: auto; max-width: 100%; margin: 2rem 0;
           font-size: 0.87rem; line-height: 1.6;
         }
-        .prose pre code { background: transparent; padding: 0; color: inherit; font-size: inherit; }
+        .prose pre code { background: transparent; padding: 0; color: inherit; font-size: inherit; overflow-wrap: normal; word-break: normal; }
         .prose table { width: 100%; margin: 2rem 0; border-collapse: collapse; text-align: left; font-size: 0.9rem; }
         .prose th { font-weight: 700; padding: 0.75rem 1rem; border-bottom: 2px solid ${border}; color: ${dark ? "#FAF8F4" : "#1A1612"}; }
         .prose td { padding: 0.75rem 1rem; border-bottom: 1px solid ${border}; color: ${dark ? "rgba(250,248,244,0.7)" : "#5A5046"}; }
