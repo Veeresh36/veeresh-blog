@@ -1574,7 +1574,7 @@ const ArticleTags = ({ tags, dark }) => {
 const KeyTakeawaysBox = ({ takeaways, dark }) => {
   if (!takeaways?.length) return null;
   return (
-    <div className="rounded-2xl p-6 mb-8"
+    <div className="not-prose rounded-2xl p-6 mb-8"
       style={{ background: dark ? "rgba(230,0,35,0.06)" : "#FFF5F6", border: "1.5px solid rgba(230,0,35,0.2)" }}>
       <div className="flex items-center gap-2 mb-4">
         <span style={{ fontSize: "1.1rem" }}>🎯</span>
