@@ -451,6 +451,8 @@ Here are the four golden rules of alt text:
 
 In web performance, few metrics irritate users more than Cumulative Layout Shift (CLS). You start reading an article on your phone, an image finishes loading, and the entire paragraph jumps down three inches.
 
+![Diagram comparing <img> without width and height (Poor CLS) versus with width and height (0.00 CLS)](/images/html-img-cls-alt-guide-2026.webp)
+
 ```html
 <!-- WRONG: Causes layout shift as the browser learns dimensions late -->
 <img src="/images/diagram.webp" alt="Architecture" />
