@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env node
+#!/usr/bin/env node
 /**
  * generate-amp.mjs
  * Generates real, valid AMP HTML documents from your existing
@@ -71,6 +71,20 @@ function convertImgTagsToAmp(html) {
     });
 }
 
+function sanitizeAmpHtml(html) {
+    // Strip disallowed AMP attributes (align on table cells, inline style on any tag)
+    // without touching escaped code examples inside <pre> or <code>.
+    const parts = html.split(/(<pre[\s\S]*?<\/pre>|<code[\s\S]*?<\/code>)/gi);
+    return parts
+        .map((part, idx) => {
+            if (idx % 2 === 1) return part; // inside <pre> or <code>
+            return part
+                .replace(/(<(?:th|td)\b[^>]*?)\s+align="[^"]*"/gi, "$1")
+                .replace(/(<[a-z0-9-]+\b[^>]*?)\s+style="[^"]*"/gi, "$1");
+        })
+        .join("");
+}
+
 function ampPageTemplate({ slug, frontmatter, htmlBody }) {
     const hasYoutube = /<amp-youtube\b/i.test(htmlBody);
     const title = escapeHtml(frontmatter.title || slug);
@@ -101,9 +115,6 @@ function ampPageTemplate({ slug, frontmatter, htmlBody }) {
   <script async custom-element="amp-auto-ads"
     src="https://cdn.ampproject.org/v0/amp-auto-ads-0.1.js">
   </script>
-
-  <script async custom-element="amp-img"
-    src="https://cdn.ampproject.org/v0/amp-img-0.1.js"></script>
 
   ${hasYoutube ? `<script async custom-element="amp-youtube"
     src="https://cdn.ampproject.org/v0/amp-youtube-0.1.js"></script>` : ""}
@@ -221,7 +232,9 @@ async function main() {
 
         const strippedContent = stripLeadingH1(content);
         const rawHtml = marked.parse(strippedContent);
-        const htmlBody = convertImgTagsToAmp(convertYoutubeShortcodesInHtml(rawHtml));
+        const htmlBody = sanitizeAmpHtml(
+            convertImgTagsToAmp(convertYoutubeShortcodesInHtml(rawHtml))
+        );
 
         const html = ampPageTemplate({ slug, frontmatter, htmlBody });
         const outPath = path.join(OUTPUT_DIR, `${slug}.html`);
