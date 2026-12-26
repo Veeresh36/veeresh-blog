@@ -1,6 +1,46 @@
 {
   "posts": [
     {
+      "slug": "html-beginner-to-pro-part-3-2026",
+      "title": "Semantic HTML5 Explained: Header, Nav, Main, Article, Section & Why Div Soup Hurts SEO (Beginner to Pro · Part 3)",
+      "description": "Master modern semantic HTML5: learn when to use <header>, <nav>, <main>, <article>, <section>, <aside>, and <footer>. Replace generic <div> soup with accessible landmarks, boost SEO crawling, and improve screen reader usability.",
+      "excerpt": "Stop building websites with endless nested <div> containers. In Part 3 of our HTML Beginner to Pro series, master modern semantic HTML5 elements—from <main> and <article> vs <section> to screen reader accessibility landmarks and search engine crawler indexing.",
+      "author": "Veeresh Bashetti",
+      "date": "2026-12-26",
+      "lastModified": "2026-12-26",
+      "category": "tech",
+      "tag": "html",
+      "emoji": "🏛️",
+      "gradient": "from-[#041C32] to-[#042940]",
+      "readingTime": "18 min read",
+      "meta": "18 min read · 26 December 2026 · HTML Beginner to Pro (Part 3 of 7) · Zero Prerequisites",
+      "featured": true,
+      "image": "https://www.veereshbashetti.com/images/html-beginner-to-pro-part-3-2026.webp",
+      "imageAlt": "Semantic HTML5 Explained — Header, Nav, Main, Article, Section, Aside and Footer thumbnail featuring Veeresh Bashetti",
+      "series": {
+        "slug": "html-beginner-to-pro-2026",
+        "title": "HTML Beginner to Pro (2026)",
+        "part": 3,
+        "total": 7
+      },
+      "tags": [
+        "HTML",
+        "HTML5",
+        "Semantic HTML",
+        "Web Development",
+        "Frontend",
+        "Accessibility",
+        "A11y",
+        "SEO",
+        "Web Standards",
+        "2026"
+      ],
+      "seo": {
+        "title": "Semantic HTML5 Explained: Header, Nav, Main, Article & SEO (2026)",
+        "description": "Learn how to structure modern web pages using semantic HTML5 elements: <header>, <nav>, <main>, <article>, <section>, <aside>, and <footer>. Understand landmark roles and fix <div> soup."
+      }
+    },
+    {
       "slug": "html-beginner-to-pro-part-2-2026",
       "title": "Essential HTML Tags: Headings, Paragraphs, Links, Lists, Images & File Paths (Beginner to Pro · Part 2)",
       "description": "Master the essential HTML tags every developer uses: heading hierarchies for SEO, text semantics, modern <a> links (target, rel security), lists, <img> optimization for Core Web Vitals, and how file paths actually work.",

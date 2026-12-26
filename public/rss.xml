@@ -5,8 +5,16 @@
   <link>https://www.veereshbashetti.com</link>
   <description>Practical Python, Django, React and SQL guides for beginner developers.</description>
   <language>en-in</language>
-  <lastBuildDate>Fri, 25 Dec 2026 00:00:00 GMT</lastBuildDate>
+  <lastBuildDate>Sat, 26 Dec 2026 00:00:00 GMT</lastBuildDate>
   <atom:link href="https://www.veereshbashetti.com/rss.xml" rel="self" type="application/rss+xml"/>
+
+  <item>
+    <title>Semantic HTML5 Explained: Header, Nav, Main, Article, Section &amp; Why Div Soup Hurts SEO (Beginner to Pro · Part 3)</title>
+    <link>https://www.veereshbashetti.com/blog/html-beginner-to-pro-part-3-2026</link>
+    <guid>https://www.veereshbashetti.com/blog/html-beginner-to-pro-part-3-2026</guid>
+    <pubDate>Sat, 26 Dec 2026 00:00:00 GMT</pubDate>
+    <description>Master modern semantic HTML5: learn when to use &lt;header&gt;, &lt;nav&gt;, &lt;main&gt;, &lt;article&gt;, &lt;section&gt;, &lt;aside&gt;, and &lt;footer&gt;. Replace generic &lt;div&gt; soup with accessible landmarks, boost SEO crawling, and improve screen reader usability.</description>
+  </item>
 
   <item>
     <title>Essential HTML Tags: Headings, Paragraphs, Links, Lists, Images &amp; File Paths (Beginner to Pro · Part 2)</title>
@@ -238,14 +246,6 @@
     <guid>https://www.veereshbashetti.com/blog/gemini-ai-script-writer-guide-2026</guid>
     <pubDate>Sat, 22 Aug 2026 00:00:00 GMT</pubDate>
     <description>Use Gemini AI as a script writer in 2026: lesser-known features like storyboarding, honest pros and cons, the CLI change for developers, and how to use it free.</description>
-  </item>
-
-  <item>
-    <title>2026 Tech Layoffs: Data-Backed Breakdown by Company</title>
-    <link>https://www.veereshbashetti.com/blog/2026-tech-sector-layoffs-explained</link>
-    <guid>https://www.veereshbashetti.com/blog/2026-tech-sector-layoffs-explained</guid>
-    <pubDate>Sat, 15 Aug 2026 00:00:00 GMT</pubDate>
-    <description>Trackers show 126,000 to 205,000+ tech jobs cut in 2026. See which companies cut most, the India IT angle, whether AI is to blame, and a playbook if affected.</description>
   </item>
 </channel>
 </rss>
