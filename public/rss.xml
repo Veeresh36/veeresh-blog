@@ -5,8 +5,16 @@
   <link>https://www.veereshbashetti.com</link>
   <description>Practical Python, Django, React and SQL guides for beginner developers.</description>
   <language>en-in</language>
-  <lastBuildDate>Sat, 26 Dec 2026 00:00:00 GMT</lastBuildDate>
+  <lastBuildDate>Sun, 27 Dec 2026 00:00:00 GMT</lastBuildDate>
   <atom:link href="https://www.veereshbashetti.com/rss.xml" rel="self" type="application/rss+xml"/>
+
+  <item>
+    <title>HTML Forms &amp; Input Validation Explained: Controls, Native Constraints &amp; Accessible UX (Beginner to Pro · Part 4)</title>
+    <link>https://www.veereshbashetti.com/blog/html-beginner-to-pro-part-4-2026</link>
+    <guid>https://www.veereshbashetti.com/blog/html-beginner-to-pro-part-4-2026</guid>
+    <pubDate>Sun, 27 Dec 2026 00:00:00 GMT</pubDate>
+    <description>Master modern HTML forms and zero-JavaScript input validation: learn input types, &lt;label&gt;, &lt;fieldset&gt;, native constraint validation, CSS :user-invalid, FormData, and WCAG accessibility standards.</description>
+  </item>
 
   <item>
     <title>Semantic HTML5 Explained: Header, Nav, Main, Article, Section &amp; Why Div Soup Hurts SEO (Beginner to Pro · Part 3)</title>
@@ -238,14 +246,6 @@
     <guid>https://www.veereshbashetti.com/blog/indian-govt-websites-no-structure</guid>
     <pubDate>Sun, 30 Aug 2026 00:00:00 GMT</pubDate>
     <description>Indian government websites face deeper structural issues than UI: missing design systems, outdated data models and post-launch neglect—plus how to fix them.</description>
-  </item>
-
-  <item>
-    <title>Gemini AI Script Writer Guide 2026: Features, Pros, Cons</title>
-    <link>https://www.veereshbashetti.com/blog/gemini-ai-script-writer-guide-2026</link>
-    <guid>https://www.veereshbashetti.com/blog/gemini-ai-script-writer-guide-2026</guid>
-    <pubDate>Sat, 22 Aug 2026 00:00:00 GMT</pubDate>
-    <description>Use Gemini AI as a script writer in 2026: lesser-known features like storyboarding, honest pros and cons, the CLI change for developers, and how to use it free.</description>
   </item>
 </channel>
 </rss>
