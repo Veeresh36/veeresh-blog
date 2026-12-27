@@ -10,6 +10,7 @@ import NotFound from "./NotFound";
 import NewsletterSubscribe from "../components/NewsletterSubscribe.jsx";
 import SeriesBox from "../components/SeriesBox.jsx";
 import InteractiveCodeBlock from "../components/InteractiveCodeBlock.jsx";
+import GeminiListenButton from "../components/GeminiListenButton.jsx";
 
 // ═══════════════════════════════════════════════
 // CONFIG
@@ -285,37 +286,6 @@ function useFontFamily() {
   const [family, setFamily] = useState("sans");
   const cycle = () => setFamily(f => (f === "sans" ? "serif" : f === "serif" ? "mono" : "sans"));
   return [family, cycle];
-}
-
-function useSpeechReader(content) {
-  const [speaking, setSpeaking] = useState(false);
-  useEffect(() => () => {
-    if (typeof window !== "undefined" && window.speechSynthesis) {
-      window.speechSynthesis.cancel();
-    }
-  }, []);
-  const toggle = useCallback(() => {
-    if (typeof window === "undefined" || !window.speechSynthesis || !content) return;
-    if (speaking) {
-      window.speechSynthesis.cancel();
-      setSpeaking(false);
-      return;
-    }
-    const plain = content
-      .replace(/```[\s\S]*?```/g, " ")
-      .replace(/[#>*_`~[\]()-]/g, " ")
-      .replace(/\s+/g, " ")
-      .trim()
-      .slice(0, 12000);
-    const utter = new SpeechSynthesisUtterance(plain);
-    utter.rate = 1.0;
-    utter.onend = () => setSpeaking(false);
-    utter.onerror = () => setSpeaking(false);
-    window.speechSynthesis.cancel();
-    window.speechSynthesis.speak(utter);
-    setSpeaking(true);
-  }, [speaking, content]);
-  return [speaking, toggle];
 }
 
 function useSelectionToolbar() {
@@ -658,7 +628,7 @@ const ProgressBar = ({ progress }) => (
   </div>
 );
 
-const Navbar = ({ dark, toggleDark, incFont, decFont, fontFamily, cycleFontFamily, speaking, toggleSpeech, readingMode, toggleReadingMode, timeLeft }) => {
+const Navbar = ({ dark, toggleDark, incFont, decFont, fontFamily, cycleFontFamily, readingMode, toggleReadingMode, timeLeft, content }) => {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -706,17 +676,7 @@ const Navbar = ({ dark, toggleDark, incFont, decFont, fontFamily, cycleFontFamil
             </button>
           </div>
 
-          <button onClick={toggleSpeech}
-            className="hidden lg:flex items-center gap-1 text-[0.74rem] font-semibold px-2.5 py-2 rounded-lg border transition-all duration-200 hover:opacity-70"
-            style={{
-              borderColor: speaking ? "#E60023" : (dark ? "rgba(255,255,255,0.1)" : "rgba(26,22,18,0.12)"),
-              color: speaking ? "#E60023" : (dark ? "#FAF8F4" : "#3D3530"),
-              background: speaking ? (dark ? "rgba(230,0,35,0.1)" : "#FFF5F6") : "transparent",
-            }}
-            aria-label={speaking ? "Stop listening" : "Listen to article"}
-            title="Listen to article">
-            {speaking ? "⏸ Stop" : "🔊 Listen"}
-          </button>
+          <GeminiListenButton content={content} dark={dark} />
 
           {timeLeft !== null && (
             <span className="hidden xl:inline-flex items-center text-[0.72rem] font-semibold px-2.5 py-1.5 rounded-lg"
@@ -2598,7 +2558,6 @@ export default function ReadBlog() {
   const [dark, toggleDark] = useDarkMode();
   const [fontSize, incFont, decFont] = useFontSize();
   const [fontFamily, cycleFontFamily] = useFontFamily();
-  const [speaking, toggleSpeech] = useSpeechReader(content);
   const progress = useReadingProgress();
   const { activeId, sectionProgress } = useActiveTOC(tocItems);
   const showScrollTop = useScrollToTop();
@@ -2881,7 +2840,6 @@ export default function ReadBlog() {
           dark={dark} toggleDark={toggleDark}
           fontSize={fontSize} incFont={incFont} decFont={decFont}
           fontFamily={fontFamily} cycleFontFamily={cycleFontFamily}
-          speaking={speaking} toggleSpeech={toggleSpeech}
           readingMode={readingMode} toggleReadingMode={toggleReadingMode}
           timeLeft={readTime ? Math.max(1, Math.round(readTime * (1 - progress / 100))) : null}
           content={content}
