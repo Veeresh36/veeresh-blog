@@ -1,6 +1,46 @@
 {
   "posts": [
     {
+      "slug": "html-beginner-to-pro-part-4-2026",
+      "title": "HTML Forms & Input Validation Explained: Controls, Native Constraints & Accessible UX (Beginner to Pro · Part 4)",
+      "description": "Master modern HTML forms and zero-JavaScript input validation: learn input types, <label>, <fieldset>, native constraint validation, CSS :user-invalid, FormData, and WCAG accessibility standards.",
+      "excerpt": "Forms are the interactive backbone of the web. In Part 4 of our HTML Beginner to Pro series, discover how to build fast, accessible, zero-JS validated forms with native HTML5 constraints, modern CSS :user-invalid, and robust submission patterns.",
+      "author": "Veeresh Bashetti",
+      "date": "2026-12-27",
+      "lastModified": "2026-12-27",
+      "category": "tech",
+      "tag": "html",
+      "emoji": "📝",
+      "gradient": "from-[#0a192f] to-[#172a45]",
+      "readingTime": "20 min read",
+      "meta": "20 min read · 27 December 2026 · HTML Beginner to Pro (Part 4 of 7) · Zero Prerequisites",
+      "featured": true,
+      "image": "https://www.veereshbashetti.com/images/html-beginner-to-pro-part-4-2026.webp",
+      "imageAlt": "HTML Forms & Input Validation Explained thumbnail featuring Veeresh Bashetti",
+      "series": {
+        "slug": "html-beginner-to-pro-2026",
+        "title": "HTML Beginner to Pro (2026)",
+        "part": 4,
+        "total": 7
+      },
+      "tags": [
+        "HTML",
+        "HTML5",
+        "HTML Forms",
+        "Form Validation",
+        "Web Development",
+        "Frontend",
+        "Accessibility",
+        "CSS",
+        "Web Standards",
+        "2026"
+      ],
+      "seo": {
+        "title": "HTML Forms & Input Validation Explained: Controls & Constraints (2026)",
+        "description": "Learn how to build accessible HTML forms with native validation: input types, <label>, <fieldset>, Constraint Validation API, and CSS :user-invalid."
+      }
+    },
+    {
       "slug": "html-beginner-to-pro-part-3-2026",
       "title": "Semantic HTML5 Explained: Header, Nav, Main, Article, Section & Why Div Soup Hurts SEO (Beginner to Pro · Part 3)",
       "description": "Master modern semantic HTML5: learn when to use <header>, <nav>, <main>, <article>, <section>, <aside>, and <footer>. Replace generic <div> soup with accessible landmarks, boost SEO crawling, and improve screen reader usability.",

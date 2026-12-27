@@ -20,7 +20,7 @@ Each daily scheduled run reads this file + `public/blogs/manifest.json` to publi
 | 1 | `published` | `html-beginner-to-pro-part-1-2026` — What Is HTML? How Browsers Read Web Pages, Document Structure & Your First Page |
 | 2 | `published` | `html-beginner-to-pro-part-2-2026` — Essential HTML Tags: Headings, Paragraphs, Links, Lists, Images & File Paths |
 | 3 | `published` | `html-beginner-to-pro-part-3-2026` — Semantic HTML5 Explained: Header, Nav, Main, Article, Section & Why Div Soup Hurts SEO |
-| 4 | `pending` | HTML Forms & Input Validation: `<form>`, `<label>`, Input Types, Native Validation & Accessibility |
+| 4 | `published` | `html-beginner-to-pro-part-4-2026` — HTML Forms & Input Validation Explained: Controls, Native Constraints & Accessible UX |
 | 5 | `pending` | HTML Tables, Media & Embeds: `<table>`, `<video>`, `<audio>`, `<picture>` & Responsive Images |
 | 6 | `pending` | HTML Head, Meta Tags & Technical SEO: Open Graph, Canonical URLs, Favicons & Structured Data |
 | 7 | `pending` | Modern Native HTML in 2026: `<dialog>`, `popover`, `<details>`, `inert`, ARIA & Accessibility Best Practices |
