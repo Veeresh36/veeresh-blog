@@ -9,6 +9,7 @@ import rehypeHighlight from "rehype-highlight";
 import NotFound from "./NotFound";
 import NewsletterSubscribe from "../components/NewsletterSubscribe.jsx";
 import SeriesBox from "../components/SeriesBox.jsx";
+import InteractiveCodeBlock from "../components/InteractiveCodeBlock.jsx";
 
 // ═══════════════════════════════════════════════
 // CONFIG
@@ -278,6 +279,43 @@ function useFontSize() {
   const increase = () => setSize(s => Math.min(s + 1, 21));
   const decrease = () => setSize(s => Math.max(s - 1, 14));
   return [size, increase, decrease];
+}
+
+function useFontFamily() {
+  const [family, setFamily] = useState("sans");
+  const cycle = () => setFamily(f => (f === "sans" ? "serif" : f === "serif" ? "mono" : "sans"));
+  return [family, cycle];
+}
+
+function useSpeechReader(content) {
+  const [speaking, setSpeaking] = useState(false);
+  useEffect(() => () => {
+    if (typeof window !== "undefined" && window.speechSynthesis) {
+      window.speechSynthesis.cancel();
+    }
+  }, []);
+  const toggle = useCallback(() => {
+    if (typeof window === "undefined" || !window.speechSynthesis || !content) return;
+    if (speaking) {
+      window.speechSynthesis.cancel();
+      setSpeaking(false);
+      return;
+    }
+    const plain = content
+      .replace(/```[\s\S]*?```/g, " ")
+      .replace(/[#>*_`~[\]()-]/g, " ")
+      .replace(/\s+/g, " ")
+      .trim()
+      .slice(0, 12000);
+    const utter = new SpeechSynthesisUtterance(plain);
+    utter.rate = 1.0;
+    utter.onend = () => setSpeaking(false);
+    utter.onerror = () => setSpeaking(false);
+    window.speechSynthesis.cancel();
+    window.speechSynthesis.speak(utter);
+    setSpeaking(true);
+  }, [speaking, content]);
+  return [speaking, toggle];
 }
 
 function useSelectionToolbar() {
@@ -620,7 +658,7 @@ const ProgressBar = ({ progress }) => (
   </div>
 );
 
-const Navbar = ({ dark, toggleDark, incFont, decFont, readingMode, toggleReadingMode }) => {
+const Navbar = ({ dark, toggleDark, incFont, decFont, fontFamily, cycleFontFamily, speaking, toggleSpeech, readingMode, toggleReadingMode, timeLeft }) => {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -662,7 +700,30 @@ const Navbar = ({ dark, toggleDark, incFont, decFont, readingMode, toggleReading
             <button onClick={decFont} className="w-7 h-7 flex items-center justify-center text-[0.68rem] font-bold rounded-md transition-all hover:opacity-60" style={{ color: dark ? "#FAF8F4" : "#3D3530" }} aria-label="Decrease font size">A−</button>
             <div className="w-px h-3 mx-0.5" style={{ background: dark ? "rgba(255,255,255,0.15)" : "rgba(26,22,18,0.15)" }} />
             <button onClick={incFont} className="w-7 h-7 flex items-center justify-center text-[0.82rem] font-bold rounded-md transition-all hover:opacity-60" style={{ color: dark ? "#FAF8F4" : "#3D3530" }} aria-label="Increase font size">A+</button>
+            <div className="w-px h-3 mx-0.5" style={{ background: dark ? "rgba(255,255,255,0.15)" : "rgba(26,22,18,0.15)" }} />
+            <button onClick={cycleFontFamily} className="px-2 h-7 flex items-center justify-center text-[0.7rem] font-bold uppercase rounded-md transition-all hover:opacity-60" style={{ color: "#E60023" }} aria-label="Switch reading font" title="Switch font (Sans / Serif / Mono)">
+              {fontFamily}
+            </button>
           </div>
+
+          <button onClick={toggleSpeech}
+            className="hidden lg:flex items-center gap-1 text-[0.74rem] font-semibold px-2.5 py-2 rounded-lg border transition-all duration-200 hover:opacity-70"
+            style={{
+              borderColor: speaking ? "#E60023" : (dark ? "rgba(255,255,255,0.1)" : "rgba(26,22,18,0.12)"),
+              color: speaking ? "#E60023" : (dark ? "#FAF8F4" : "#3D3530"),
+              background: speaking ? (dark ? "rgba(230,0,35,0.1)" : "#FFF5F6") : "transparent",
+            }}
+            aria-label={speaking ? "Stop listening" : "Listen to article"}
+            title="Listen to article">
+            {speaking ? "⏸ Stop" : "🔊 Listen"}
+          </button>
+
+          {timeLeft !== null && (
+            <span className="hidden xl:inline-flex items-center text-[0.72rem] font-semibold px-2.5 py-1.5 rounded-lg"
+              style={{ background: dark ? "rgba(255,255,255,0.05)" : "#F0EBE3", color: dark ? "rgba(250,248,244,0.65)" : "#7A6E64" }}>
+              {timeLeft}m left
+            </span>
+          )}
 
           <button onClick={toggleDark}
             className="w-9 h-9 flex items-center justify-center rounded-lg border transition-all duration-200 hover:opacity-70"
@@ -2019,6 +2080,7 @@ function buildMdComponents(dark) {
     ),
     a: ({ href, children }) => <SmartLink href={href}>{children}</SmartLink>,
     blockquote: ({ children }) => <Callout dark={dark}>{children}</Callout>,
+    pre: ({ children }) => <InteractiveCodeBlock dark={dark}>{children}</InteractiveCodeBlock>,
     // wrap tables so wide ones scroll instead of breaking the page
     table: ({ children }) => <div style={{ overflowX: "auto" }}><table>{children}</table></div>,
     p: ({ children }) => {
@@ -2535,6 +2597,8 @@ export default function ReadBlog() {
   const [bookmarked, setBookmarked] = useState(false);
   const [dark, toggleDark] = useDarkMode();
   const [fontSize, incFont, decFont] = useFontSize();
+  const [fontFamily, cycleFontFamily] = useFontFamily();
+  const [speaking, toggleSpeech] = useSpeechReader(content);
   const progress = useReadingProgress();
   const { activeId, sectionProgress } = useActiveTOC(tocItems);
   const showScrollTop = useScrollToTop();
@@ -2709,6 +2773,7 @@ export default function ReadBlog() {
 
         .prose {
           font-size: ${fontSize}px;
+          font-family: ${fontFamily === "serif" ? "Georgia, 'Times New Roman', serif" : fontFamily === "mono" ? "'Fira Code', monospace" : "inherit"};
           line-height: 1.85;
           color: ${dark ? "rgba(250,248,244,0.78)" : "#3D3530"};
           min-width: 0;
@@ -2815,7 +2880,10 @@ export default function ReadBlog() {
         <Navbar
           dark={dark} toggleDark={toggleDark}
           fontSize={fontSize} incFont={incFont} decFont={decFont}
+          fontFamily={fontFamily} cycleFontFamily={cycleFontFamily}
+          speaking={speaking} toggleSpeech={toggleSpeech}
           readingMode={readingMode} toggleReadingMode={toggleReadingMode}
+          timeLeft={readTime ? Math.max(1, Math.round(readTime * (1 - progress / 100))) : null}
           content={content}
         />
 
