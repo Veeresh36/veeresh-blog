@@ -1421,42 +1421,220 @@ const BlogSection = ({ posts, loading, error }) => {
 const SeriesPlaylistSection = ({ posts }) => {
     const [headerRef, headerVisible] = useScrollReveal();
     const seriesList = useMemo(() => groupSeriesFromPosts(posts), [posts]);
+    const [activeIdx, setActiveIdx] = useState(0);
+    const reelRef = useRef(null);
+    const [scrollPct, setScrollPct] = useState(18);
 
-    if (seriesList.length === 0) return null;
+    const activeSeries = seriesList[activeIdx] || seriesList[0] || null;
+
+    useEffect(() => {
+        const el = reelRef.current;
+        if (!el) return;
+        const onScroll = () => {
+            const max = el.scrollWidth - el.clientWidth;
+            const pct = max > 0 ? Math.max(18, (el.scrollLeft / max) * 100) : 100;
+            setScrollPct(pct);
+        };
+        el.addEventListener("scroll", onScroll, { passive: true });
+        onScroll();
+        return () => el.removeEventListener("scroll", onScroll);
+    }, [activeIdx, activeSeries?.slug]);
+
+    const scrollReel = (dir) => {
+        const el = reelRef.current;
+        if (!el) return;
+        el.scrollBy({ left: dir * 320, behavior: "smooth" });
+    };
+
+    if (!activeSeries) return null;
 
     return (
-        <section id="series" aria-labelledby="series-heading" className="py-20 px-6 bg-[#F5F1E8]/60 border-y border-[#E8E0D5]">
-            <div className="max-w-6xl mx-auto">
+        <section id="series" aria-labelledby="series-heading" className="py-20 px-6 bg-[#F5F1E8]/65 border-y border-[#E8E0D5]">
+            <div className="max-w-[1320px] mx-auto">
+                {/* Section Header */}
                 <div
                     ref={headerRef}
-                    className={`flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 transition-all duration-700 ${headerVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"}`}
+                    className={`flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 transition-all duration-700 ${headerVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"}`}
                 >
                     <div>
-                        <p className="text-xs font-semibold uppercase tracking-widest text-[#E60023] mb-2">
+                        <p className="text-xs font-bold tracking-[0.12em] uppercase text-[#E60023] mb-2">
                             Series Playlists
                         </p>
-                        <h2 id="series-heading" className="font-display text-3xl sm:text-4xl text-[#1A1612] tracking-tight">
-                            Multi-Part Learning Tracks
+                        <h2 id="series-heading" className="font-display text-[clamp(2.1rem,3.6vw,3rem)] text-[#1A1612] tracking-tight leading-[1.1]">
+                            Multi-Part <em className="text-[#8C7E74]">Learning</em> Tracks
                         </h2>
                         <p className="mt-2 text-sm text-[#7A6E65] max-w-xl">
-                            Follow complete, step-by-step series from Part 1 to finish—organized like playlists so you never lose your place.
+                            Watch-list style learning tracks—browse the playlist card or scroll through every published part in order.
                         </p>
                     </div>
 
-                    <Link
-                        to="/series"
-                        className="flex-shrink-0 inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#1A1612] hover:bg-[#E60023] text-[#FAF8F4] text-xs font-semibold transition-colors duration-200 self-start sm:self-auto"
-                        style={{ textDecoration: "none" }}
-                    >
-                        <span>All Series Playlists ({seriesList.length})</span>
-                        <span aria-hidden="true">→</span>
-                    </Link>
+                    <div className="flex flex-wrap items-center gap-3">
+                        {seriesList.length > 1 && (
+                            <div className="flex items-center gap-2 flex-wrap">
+                                {seriesList.map((s, idx) => (
+                                    <button
+                                        key={s.slug}
+                                        type="button"
+                                        onClick={() => {
+                                            setActiveIdx(idx);
+                                            if (reelRef.current) reelRef.current.scrollTo({ left: 0, behavior: "smooth" });
+                                        }}
+                                        className="px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-all duration-200 cursor-pointer"
+                                        style={{
+                                            background: idx === activeIdx ? "#1A1612" : "#FFFFFF",
+                                            color: idx === activeIdx ? "#FAF8F4" : "#5A5046",
+                                            borderColor: idx === activeIdx ? "#1A1612" : "#E8E0D5",
+                                        }}
+                                    >
+                                        {s.title}
+                                    </button>
+                                ))}
+                            </div>
+                        )}
+
+                        <Link
+                            to="/series"
+                            className="flex-shrink-0 inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#1A1612] hover:bg-[#E60023] text-[#FAF8F4] text-xs font-semibold transition-colors duration-200"
+                            style={{ textDecoration: "none" }}
+                        >
+                            <span>All Series Playlists ({seriesList.length})</span>
+                            <span aria-hidden="true">→</span>
+                        </Link>
+                    </div>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                    {seriesList.slice(0, 3).map((series) => (
-                        <SeriesPlaylistCard key={series.slug} series={series} />
-                    ))}
+                {/* Split Showcase: Stacked Playlist Card (left) + Horizontal Scrolling Episode Reel (right) */}
+                <div className="flex flex-col lg:flex-row gap-8 items-stretch">
+                    {/* Left: Stacked YouTube-style Playlist Card */}
+                    <div className="w-full lg:w-[340px] flex-shrink-0">
+                        <SeriesPlaylistCard series={activeSeries} />
+                    </div>
+
+                    {/* Right: Horizontal Scrolling Episode Reel */}
+                    <div className="flex-1 min-w-0 flex flex-col justify-between bg-white/80 rounded-3xl border border-[#EAE3D2] p-5 sm:p-6">
+                        <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
+                            <div className="flex items-center gap-2.5">
+                                <span className="inline-flex items-center justify-center w-7 h-7 rounded-full bg-[#E60023]/10 text-[#E60023] text-xs font-bold">
+                                    ▶
+                                </span>
+                                <div>
+                                    <p className="text-xs font-bold uppercase tracking-wider text-[#1A1612]">
+                                        Episodes in {activeSeries.title}
+                                    </p>
+                                    <p className="text-[0.72rem] text-[#8A7D73]">
+                                        Scroll horizontally to jump to any part ({activeSeries.publishedCount} of {activeSeries.total} published)
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div className="flex items-center gap-2">
+                                <button
+                                    type="button"
+                                    onClick={() => scrollReel(-1)}
+                                    aria-label="Scroll episodes left"
+                                    className="w-9 h-9 rounded-full border border-[#E8E0D5] bg-white hover:border-[#1A1612] hover:bg-[#1A1612] hover:text-white text-[#1A1612] flex items-center justify-center transition-colors cursor-pointer"
+                                >
+                                    ←
+                                </button>
+                                <button
+                                    type="button"
+                                    onClick={() => scrollReel(1)}
+                                    aria-label="Scroll episodes right"
+                                    className="w-9 h-9 rounded-full border border-[#E8E0D5] bg-white hover:border-[#1A1612] hover:bg-[#1A1612] hover:text-white text-[#1A1612] flex items-center justify-center transition-colors cursor-pointer"
+                                >
+                                    →
+                                </button>
+                            </div>
+                        </div>
+
+                        {/* Horizontal Scroll Track */}
+                        <div
+                            ref={reelRef}
+                            tabIndex={0}
+                            aria-label="Series episodes horizontal reel"
+                            className="flex gap-4 overflow-x-auto pb-2 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
+                            style={{ scrollSnapType: "x mandatory" }}
+                        >
+                            {activeSeries.parts.map((part, idx) => {
+                                const partNum = part.series?.part || idx + 1;
+                                const isLatest = part.slug === activeSeries.latestPart?.slug;
+
+                                return (
+                                    <Link
+                                        key={part.slug}
+                                        to={`/blog/${part.slug}`}
+                                        className="group flex-shrink-0 w-[250px] sm:w-[270px] bg-[#FAF9F5] rounded-2xl border border-[#EAE3D2] overflow-hidden flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 hover:border-[#1A1612] hover:shadow-md"
+                                        style={{ scrollSnapAlign: "start", textDecoration: "none" }}
+                                    >
+                                        <div>
+                                            <div className="relative aspect-video w-full overflow-hidden bg-[#1A1612]">
+                                                {part.image ? (
+                                                    <img
+                                                        src={part.image}
+                                                        alt={part.title}
+                                                        width={320}
+                                                        height={180}
+                                                        loading="lazy"
+                                                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.05]"
+                                                    />
+                                                ) : (
+                                                    <div className="w-full h-full flex items-center justify-center text-2xl">
+                                                        {part.emoji || "📝"}
+                                                    </div>
+                                                )}
+                                                <span className="absolute top-2 left-2 px-2 py-0.5 rounded-md bg-[#1A1612]/85 text-[#FAF8F4] text-[0.65rem] font-bold">
+                                                    Part {String(partNum).padStart(2, "0")}
+                                                </span>
+                                                {isLatest && (
+                                                    <span className="absolute top-2 right-2 px-2 py-0.5 rounded-full bg-[#E60023] text-white text-[0.6rem] font-bold uppercase tracking-wider">
+                                                        Latest
+                                                    </span>
+                                                )}
+                                            </div>
+
+                                            <div className="p-3.5 space-y-1.5">
+                                                <p className="text-[0.68rem] font-semibold text-[#8A7D73]">
+                                                    {part.readingTime || "15 min read"}
+                                                </p>
+                                                <h3 className="font-display text-[1rem] leading-snug font-bold text-[#1A1612] line-clamp-2 group-hover:text-[#E60023] transition-colors">
+                                                    {part.title}
+                                                </h3>
+                                            </div>
+                                        </div>
+
+                                        <div className="px-3.5 pb-3.5 pt-2 flex items-center justify-between border-t border-[#EFE8DA]">
+                                            <span className="text-[0.7rem] font-medium text-[#8A7D73]">
+                                                Part {partNum} of {activeSeries.total}
+                                            </span>
+                                            <span className="text-[0.74rem] font-bold text-[#E60023] inline-flex items-center gap-1">
+                                                Read <span className="transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true">→</span>
+                                            </span>
+                                        </div>
+                                    </Link>
+                                );
+                            })}
+                        </div>
+
+                        {/* Progress Bar + Full Playlist Link */}
+                        <div className="mt-4 pt-3 border-t border-[#EFE8DA] flex items-center gap-4">
+                            <div className="flex-1 h-[3px] rounded-full bg-[#E8E0D5] overflow-hidden">
+                                <div
+                                    className="h-full rounded-full transition-[width] duration-200 ease-out"
+                                    style={{
+                                        width: `${scrollPct}%`,
+                                        background: "linear-gradient(90deg, #E60023, #FF6B81)",
+                                    }}
+                                />
+                            </div>
+                            <Link
+                                to={`/series/${activeSeries.slug}`}
+                                className="flex-shrink-0 text-xs font-bold text-[#1A1612] hover:text-[#E60023] transition-colors whitespace-nowrap"
+                                style={{ textDecoration: "none" }}
+                            >
+                                Open full playlist →
+                            </Link>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
