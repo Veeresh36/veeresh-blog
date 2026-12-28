@@ -3046,7 +3046,7 @@ export default function ReadBlog() {
                   <ul className="space-y-2.5 list-none m-0 p-0">
                     {[
                       { label: "Tech Guides", to: "/category/tech" },
-                      { label: "Series", to: "/category/series" },
+                      { label: "Series Playlists", to: "/series" },
                       { label: "Career Advice", to: "/category/career" },
                       { label: "All Topics", to: "/categories" },
                       { label: "All Guides", to: "/blog" },

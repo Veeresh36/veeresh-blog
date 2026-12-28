@@ -8,6 +8,8 @@ const Blog = lazy(() => import("../pages/blog"))
 const AllBlogs = lazy(() => import("../pages/AllBlogs"))
 const ReadBlog = lazy(() => import("../pages/Readblog"))
 const CategoryPage = lazy(() => import("../pages/CategoryPage"))
+const SeriesIndex = lazy(() => import("../pages/SeriesIndex"))
+const SeriesDetail = lazy(() => import("../pages/SeriesDetail"))
 const SavedPins = lazy(() => import("../pages/SavedPins"))
 const NotFound = lazy(() => import("../pages/NotFound"))
 const PrivacyPolicy = lazy(() => import("../pages/PrivacyPolicy"))
@@ -90,6 +92,16 @@ export const routes = [
                         },
                     };
                 },
+            },
+            {
+                path: "series",
+                element: withSuspense(SeriesIndex),
+                loader: async () => await loadManifest(),
+            },
+            {
+                path: "series/:seriesSlug",
+                element: withSuspense(SeriesDetail),
+                loader: async () => await loadManifest(),
             },
             {
                 path: "category/:categorySlug",

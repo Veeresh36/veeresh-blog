@@ -22,6 +22,7 @@ const STATIC_SECTIONS = [
         pages: [
             { label: "Home", path: "/", description: "The homepage — latest posts and about section" },
             { label: "Blog", path: "/blog", description: "All articles, sorted by date" },
+            { label: "Series Playlists", path: "/series", description: "Multi-part learning tracks organized like playlists" },
             { label: "Newsletter", path: "/newsletter", description: "Subscribe for developer guides via Buttondown" },
         ],
     },
@@ -31,7 +32,6 @@ const STATIC_SECTIONS = [
         icon: "M7 20l4-16m2 16l4-16M6 9h14M4 15h14",
         pages: [
             { label: "Tech", path: "/category/tech", description: "Python, Django, React, SQL and developer tools" },
-            { label: "Series", path: "/category/series", description: "Step-by-step multi-part learning series" },
             { label: "Career", path: "/category/career", description: "Career advice for beginner developers" },
         ],
     },

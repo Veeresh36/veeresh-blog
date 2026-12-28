@@ -31,6 +31,8 @@
 import { useState, useEffect, useRef, useCallback, useMemo } from "react";
 import { Link } from "react-router-dom";
 import { ReadingProgress, LearningPaths, AIWebSpotlight, StayUpdated, MoreToRead, ScanYourToolSpotlight } from "../components/HomeExtras.jsx";
+import SeriesPlaylistCard from "../components/SeriesPlaylistCard.jsx";
+import { groupSeriesFromPosts } from "../utils/seriesData.js";
 import manifestData from "../../public/blogs/manifest.json"; // adjust path to your folder
 
 // ─── ICONS ──────────────────────────────────────────────────
@@ -628,6 +630,13 @@ const Navbar = ({ onSearchOpen }) => {
                     ))}
 
                     <li>
+                        <Link to="/series" className="font-body text-sm font-medium tracking-wide text-[#3D3530] hover:text-[#E60023] transition-colors duration-300 inline-flex items-center gap-1.5">
+                            <span>Series</span>
+                            <span className="text-[0.58rem] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded-full bg-[#E60023]/10 text-[#E60023]">Playlists</span>
+                        </Link>
+                    </li>
+
+                    <li>
                         <Link to="/about" className="font-body text-sm font-medium tracking-wide text-[#3D3530] hover:text-[#E60023] transition-colors duration-300">
                             About Me
                         </Link>
@@ -714,6 +723,14 @@ const Navbar = ({ onSearchOpen }) => {
                                 </button>
                             </li>
                         ))}
+                        <li>
+                            <Link to="/series" onClick={() => setMobileOpen(false)}
+                                className="font-body text-base font-medium text-[#3D3530] inline-flex items-center gap-2"
+                                style={{ textDecoration: "none" }}>
+                                <span>Series</span>
+                                <span className="text-[0.6rem] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#E60023]/10 text-[#E60023]">Playlists</span>
+                            </Link>
+                        </li>
                         <li>
                             <Link to="/about" onClick={() => setMobileOpen(false)}
                                 className="font-body text-base font-medium text-[#3D3530]"
@@ -1401,6 +1418,51 @@ const BlogSection = ({ posts, loading, error }) => {
 // ════════════════════════════════════════════════════════════
 //  TOPICS SECTION
 // ════════════════════════════════════════════════════════════
+const SeriesPlaylistSection = ({ posts }) => {
+    const [headerRef, headerVisible] = useScrollReveal();
+    const seriesList = useMemo(() => groupSeriesFromPosts(posts), [posts]);
+
+    if (seriesList.length === 0) return null;
+
+    return (
+        <section id="series" aria-labelledby="series-heading" className="py-20 px-6 bg-[#F5F1E8]/60 border-y border-[#E8E0D5]">
+            <div className="max-w-6xl mx-auto">
+                <div
+                    ref={headerRef}
+                    className={`flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 transition-all duration-700 ${headerVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"}`}
+                >
+                    <div>
+                        <p className="text-xs font-semibold uppercase tracking-widest text-[#E60023] mb-2">
+                            Series Playlists
+                        </p>
+                        <h2 id="series-heading" className="font-display text-3xl sm:text-4xl text-[#1A1612] tracking-tight">
+                            Multi-Part Learning Tracks
+                        </h2>
+                        <p className="mt-2 text-sm text-[#7A6E65] max-w-xl">
+                            Follow complete, step-by-step series from Part 1 to finish—organized like playlists so you never lose your place.
+                        </p>
+                    </div>
+
+                    <Link
+                        to="/series"
+                        className="flex-shrink-0 inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#1A1612] hover:bg-[#E60023] text-[#FAF8F4] text-xs font-semibold transition-colors duration-200 self-start sm:self-auto"
+                        style={{ textDecoration: "none" }}
+                    >
+                        <span>All Series Playlists ({seriesList.length})</span>
+                        <span aria-hidden="true">→</span>
+                    </Link>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    {seriesList.slice(0, 3).map((series) => (
+                        <SeriesPlaylistCard key={series.slug} series={series} />
+                    ))}
+                </div>
+            </div>
+        </section>
+    );
+};
+
 const TopicsSection = ({ posts }) => {
     const [headerRef, headerVisible] = useScrollReveal();
     const trackRef = useRef(null);
@@ -1433,11 +1495,6 @@ const TopicsSection = ({ posts }) => {
                 result.push({ icon: "📖", name: cat, count });
             }
         });
-
-        const seriesCount = posts.filter((p) => Boolean(p.series)).length;
-        if (seriesCount > 0 && !result.some((t) => normalize(t.name) === "series")) {
-            result.push({ icon: "📚", name: "Series", count: seriesCount });
-        }
 
         return result.sort((a, b) => b.count - a.count);
     }, [posts]);
@@ -2459,6 +2516,8 @@ export default function Blog() {
                         loading={loading}
                         error={error}
                     />
+
+                    <SeriesPlaylistSection posts={posts} />
 
                     <AIWebSpotlight posts={posts} />
 

@@ -12,7 +12,7 @@ const OUTPUT = path.join(__dirname, "public", "sitemap.xml");
 
 // Keep this in sync with the staticCategorySlugs list in vite.config.js and
 // with any new categories introduced in post frontmatter.
-const CATEGORY_SLUGS = ["tech", "career", "series"];
+const CATEGORY_SLUGS = ["tech", "career"];
 
 // Only these categories are indexable (see CategoryPage.jsx). Thin or off-niche
 // categories are noindex and kept out of the sitemap.
@@ -29,6 +29,12 @@ const staticRoutes = [
     },
     {
         url: "/blog",
+        lastmod: TODAY,
+        priority: "0.9",
+        changefreq: "daily",
+    },
+    {
+        url: "/series",
         lastmod: TODAY,
         priority: "0.9",
         changefreq: "daily",
@@ -200,6 +206,26 @@ for (const slug of categorySlugs) {
         <changefreq>weekly</changefreq>
         <priority>0.6</priority>
     </url>`);
+}
+
+// Generate Series Playlist URLs
+if (fs.existsSync(MANIFEST_PATH)) {
+    const manifest = JSON.parse(fs.readFileSync(MANIFEST_PATH, "utf8"));
+    const seriesSlugs = [...new Set(
+        (manifest.posts || [])
+            .filter((post) => !post.noindex && post.series?.slug)
+            .map((post) => String(post.series.slug).trim())
+            .filter(Boolean)
+    )];
+    for (const sSlug of seriesSlugs) {
+        urls.push(`
+    <url>
+        <loc>${DOMAIN}/series/${escapeXml(sSlug)}</loc>
+        <lastmod>${TODAY}</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.8</priority>
+    </url>`);
+    }
 }
 
 // Generate blog URLs

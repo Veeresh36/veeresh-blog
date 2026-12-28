@@ -163,7 +163,7 @@ export default defineConfig({
             // and the /category/:slug links generated from each post's category field).
             // Keep this in sync with the CATEGORY_SLUGS list in generate-sitemap.js and
             // with any new categories introduced in post frontmatter.
-            const staticCategorySlugs = ["tech", "career", "series"];
+            const staticCategorySlugs = ["tech", "career"];
 
             const postCategorySlugs = manifest.posts
                 .filter((post) => !post.noindex)
@@ -174,7 +174,15 @@ export default defineConfig({
             const categorySlugs = [...new Set([...staticCategorySlugs, ...postCategorySlugs])];
             const categoryPaths = categorySlugs.map((slug) => `/category/${slug}`);
 
-            return [...new Set([...paths, "/contact", "/newsletter", ...blogPaths, ...categoryPaths])];
+            const seriesSlugs = [...new Set(
+                manifest.posts
+                    .filter((post) => !post.noindex && post.series?.slug)
+                    .map((post) => String(post.series.slug).trim())
+                    .filter(Boolean)
+            )];
+            const seriesPaths = ["/series", ...seriesSlugs.map((slug) => `/series/${slug}`)];
+
+            return [...new Set([...paths, "/contact", "/newsletter", ...blogPaths, ...categoryPaths, ...seriesPaths])];
         },
     },
 });
