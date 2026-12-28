@@ -5,8 +5,16 @@
   <link>https://www.veereshbashetti.com</link>
   <description>Practical Python, Django, React and SQL guides for beginner developers.</description>
   <language>en-in</language>
-  <lastBuildDate>Sun, 27 Dec 2026 00:00:00 GMT</lastBuildDate>
+  <lastBuildDate>Mon, 28 Dec 2026 00:00:00 GMT</lastBuildDate>
   <atom:link href="https://www.veereshbashetti.com/rss.xml" rel="self" type="application/rss+xml"/>
+
+  <item>
+    <title>Prompt Engineering for Developers in 2026: Structured Outputs, Reasoning Budgets &amp; Production Patterns</title>
+    <link>https://www.veereshbashetti.com/blog/prompt-engineering-for-developers-guide-2026</link>
+    <guid>https://www.veereshbashetti.com/blog/prompt-engineering-for-developers-guide-2026</guid>
+    <pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
+    <description>A software engineer&apos;s guide to prompt engineering in 2026: strict JSON schemas, constrained decoding, reasoning budgets over &apos;think step by step&apos;, prompt injection defense, and automated evals.</description>
+  </item>
 
   <item>
     <title>HTML Forms &amp; Input Validation Explained: Controls, Native Constraints &amp; Accessible UX (Beginner to Pro · Part 4)</title>
@@ -238,14 +246,6 @@
     <guid>https://www.veereshbashetti.com/blog/frontend-developer-roadmap-2026-learn-in-this-order</guid>
     <pubDate>Wed, 30 Sep 2026 00:00:00 GMT</pubDate>
     <description>A 12-step frontend developer roadmap for 2026: what to learn in order, what to skip, realistic timelines, projects to build, free courses and salary data.</description>
-  </item>
-
-  <item>
-    <title>Why Indian Government Websites Have a Structure Problem</title>
-    <link>https://www.veereshbashetti.com/blog/indian-govt-websites-no-structure</link>
-    <guid>https://www.veereshbashetti.com/blog/indian-govt-websites-no-structure</guid>
-    <pubDate>Sun, 30 Aug 2026 00:00:00 GMT</pubDate>
-    <description>Indian government websites face deeper structural issues than UI: missing design systems, outdated data models and post-launch neglect—plus how to fix them.</description>
   </item>
 </channel>
 </rss>
