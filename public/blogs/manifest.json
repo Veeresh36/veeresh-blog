@@ -1,6 +1,40 @@
 {
   "posts": [
     {
+      "slug": "prompt-engineering-for-developers-guide-2026",
+      "title": "Prompt Engineering for Developers in 2026: Structured Outputs, Reasoning Budgets & Production Patterns",
+      "description": "A software engineer's guide to prompt engineering in 2026: strict JSON schemas, constrained decoding, reasoning budgets over 'think step by step', prompt injection defense, and automated evals.",
+      "excerpt": "Vague instructions and 'pretend you are an expert' are dead. In 2026, prompt engineering is software engineering: defining rigid JSON schemas, managing reasoning budgets, sandboxing untrusted input with delimiter boundaries, and writing automated evals before shipping to production. Here is how modern full-stack developers build deterministic LLM workflows without the fluff.",
+      "author": "Veeresh Bashetti",
+      "date": "2026-12-28",
+      "lastModified": "2026-12-28",
+      "category": "tech",
+      "tag": "ai",
+      "emoji": "🧠",
+      "gradient": "from-[#0a1128] to-[#1c1954]",
+      "readingTime": "22 min read",
+      "meta": "22 min read · 28 December 2026 · Tested on OpenAI o3/GPT-4o, Claude 3.7 Sonnet & Gemini 2.5",
+      "featured": true,
+      "image": "https://www.veereshbashetti.com/images/prompt-engineering-for-developers-guide-2026.webp",
+      "imageAlt": "Prompt Engineering for Developers in 2026 thumbnail featuring Veeresh Bashetti, JSON schemas, reasoning budgets, and production eval patterns",
+      "tags": [
+        "Prompt Engineering",
+        "LLM",
+        "Artificial Intelligence",
+        "Structured Outputs",
+        "JSON Schema",
+        "AI Development",
+        "Web Development",
+        "Node.js",
+        "Python",
+        "2026"
+      ],
+      "seo": {
+        "title": "Prompt Engineering for Developers in 2026: Schemas & Evals",
+        "description": "Master production prompt engineering in 2026: guaranteed structured JSON outputs, reasoning token budgets, prompt injection defenses, few-shot patterns, and CI evals."
+      }
+    },
+    {
       "slug": "html-beginner-to-pro-part-4-2026",
       "title": "HTML Forms & Input Validation Explained: Controls, Native Constraints & Accessible UX (Beginner to Pro · Part 4)",
       "description": "Master modern HTML forms and zero-JavaScript input validation: learn input types, <label>, <fieldset>, native constraint validation, CSS :user-invalid, FormData, and WCAG accessibility standards.",
