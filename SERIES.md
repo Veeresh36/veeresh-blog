@@ -25,6 +25,11 @@ Each daily scheduled run reads this file + `public/blogs/manifest.json` to publi
 | 6 | `pending` | HTML Head, Meta Tags & Technical SEO: Open Graph, Canonical URLs, Favicons & Structured Data |
 | 7 | `pending` | Modern Native HTML in 2026: `<dialog>`, `popover`, `<details>`, `inert`, ARIA & Accessibility Best Practices |
 
+### Queued Post (Publish Immediately After Series 1 — All 7 Parts Completed)
+- **Slug:** `prompt-engineering-for-developers-guide-2026`
+- **Title:** `Prompt Engineering for Developers in 2026: Structured Outputs, Reasoning Budgets & Production Patterns`
+- **Status:** `queued` (Removed from live site on Dec 28, 2026; saved in `.github/queued-posts/` — move `.md` back to `public/blogs/` and `.webp` to `public/images/`, update its `date`/`lastModified` to publish date, prepend to `public/blogs/manifest.json`, and regenerate sitemap/RSS once Part 7 is published.)
+
 ---
 
 ## Upcoming Series Queue (Planned)

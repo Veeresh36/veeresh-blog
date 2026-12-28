@@ -17,14 +17,6 @@
   </item>
 
   <item>
-    <title>Prompt Engineering for Developers in 2026: Structured Outputs, Reasoning Budgets &amp; Production Patterns</title>
-    <link>https://www.veereshbashetti.com/blog/prompt-engineering-for-developers-guide-2026</link>
-    <guid>https://www.veereshbashetti.com/blog/prompt-engineering-for-developers-guide-2026</guid>
-    <pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
-    <description>A software engineer&apos;s guide to prompt engineering in 2026: strict JSON schemas, constrained decoding, reasoning budgets over &apos;think step by step&apos;, prompt injection defense, and automated evals.</description>
-  </item>
-
-  <item>
     <title>HTML Forms &amp; Input Validation Explained: Controls, Native Constraints &amp; Accessible UX (Beginner to Pro · Part 4)</title>
     <link>https://www.veereshbashetti.com/blog/html-beginner-to-pro-part-4-2026</link>
     <guid>https://www.veereshbashetti.com/blog/html-beginner-to-pro-part-4-2026</guid>
@@ -246,6 +238,14 @@
     <guid>https://www.veereshbashetti.com/blog/react-state-12-things-every-developer-should-know</guid>
     <pubDate>Thu, 01 Oct 2026 00:00:00 GMT</pubDate>
     <description>React state explained in 12 rules: keep state local, derive instead of store, treat updates as immutable, and know when to use useReducer or Context.</description>
+  </item>
+
+  <item>
+    <title>Frontend Developer Roadmap 2026: 12 Steps, in Order</title>
+    <link>https://www.veereshbashetti.com/blog/frontend-developer-roadmap-2026-learn-in-this-order</link>
+    <guid>https://www.veereshbashetti.com/blog/frontend-developer-roadmap-2026-learn-in-this-order</guid>
+    <pubDate>Wed, 30 Sep 2026 00:00:00 GMT</pubDate>
+    <description>A 12-step frontend developer roadmap for 2026: what to learn in order, what to skip, realistic timelines, projects to build, free courses and salary data.</description>
   </item>
 </channel>
 </rss>
