@@ -303,7 +303,7 @@ ${items}
 - URL: ${DOMAIN}
 - Author: Veeresh Bashetti
 - Topics: Python, Django, React, JavaScript, SQL, APIs, developer tools, career advice for beginner developers
-- Free Browser Tools: https://scanyourtool.com (74+ client-side PDF, image, and developer tools)
+- Free Browser Tools: https://scanyourtool.com (75+ client-side PDF, image, and developer tools)
 
 ## Pages
 

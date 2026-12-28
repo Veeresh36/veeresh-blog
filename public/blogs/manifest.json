@@ -75,7 +75,7 @@
         "2026"
       ],
       "seo": {
-        "title": "HTML Forms & Input Validation Explained: Controls & Constraints (2026)",
+        "title": "HTML Forms & Input Validation Guide (2026)",
         "description": "Learn how to build accessible HTML forms with native validation: input types, <label>, <fieldset>, Constraint Validation API, and CSS :user-invalid."
       }
     },
@@ -116,7 +116,7 @@
       ],
       "seo": {
         "title": "Semantic HTML5 Explained: Header, Nav, Main, Article & SEO (2026)",
-        "description": "Learn how to structure modern web pages using semantic HTML5 elements: <header>, <nav>, <main>, <article>, <section>, <aside>, and <footer>. Understand landmark roles and fix <div> soup."
+        "description": "Master semantic HTML5 elements—header, nav, main, article, section, aside, and footer—to replace div soup and improve accessibility."
       }
     },
     {
@@ -156,7 +156,7 @@
       ],
       "seo": {
         "title": "Essential HTML Tags: Headings, Links, Images & Paths (2026 Guide)",
-        "description": "Learn the core HTML elements that power every website: H1-H6 heading hierarchy, text semantics, <a> tag rel attributes, lists, <img> Core Web Vitals rules, and relative paths."
+        "description": "Learn essential HTML tags: H1-H6 heading hierarchy, text semantics, secure links, lists, img Core Web Vitals rules, and file paths."
       }
     },
     {
@@ -295,7 +295,7 @@
         "2026"
       ],
       "seo": {
-        "title": "RAG Architecture for Web Developers (2026): Chunking, pgvector & Hybrid Search",
+        "title": "RAG Architecture for Web Devs (2026): pgvector & Search",
         "description": "Master production RAG architecture in 2026: document chunking strategies, pgvector HNSW indexing, BM25 hybrid search with RRF, and cross-encoder reranking."
       }
     },
@@ -768,7 +768,7 @@
       "excerpt": "Most 'best extensions for developers' lists are copy-pasted since 2021, with half the tools abandoned since Manifest V3. These are the 15 extensions I use daily building Django and React apps, with anything outdated cut.",
       "emoji": "🛠️",
       "gradient": "from-[#0D1321] to-[#1D2D50]",
-      "meta": "10 min read · 3 August 2026 · Verified for Manifest V3",
+      "meta": "13 min read · Updated 24 October 2026 · Manifest V3",
       "image": "https://cdn.jsdelivr.net/gh/Veeresh36/bog_images@main/best-chrome-extensions-for-developers-2026.webp",
       "imageAlt": "Best Chrome extensions for developers in 2026 compatible with Manifest V3",
       "tags": [
@@ -782,7 +782,11 @@
       ],
       "date": "2026-10-24",
       "lastModified": "2026-10-24",
-      "featured": true
+      "featured": true,
+      "seo": {
+        "title": "15 Best Chrome Extensions for Developers (2026)",
+        "description": "15 Manifest V3 Chrome extensions for Django & React developers: DOM inspection, API testing, CSS debugging, Lighthouse, and GitHub tools."
+      }
     },
     {
       "slug": "12-ways-to-build-faster-react-apps",
@@ -1147,7 +1151,11 @@
       ],
       "date": "2026-08-15",
       "lastModified": "2026-08-15",
-      "featured": false
+      "featured": false,
+      "seo": {
+        "title": "2026 Tech Layoffs: Complete Data-Backed Breakdown",
+        "description": "Data-backed look at 2026 tech layoffs: total cuts, top companies, India IT impact, the AI factor, and what laid-off workers should do next."
+      }
     },
     {
       "slug": "8-ai-prompts-smart-marketers-2026",
@@ -1172,7 +1180,10 @@
       ],
       "date": "2026-08-11",
       "lastModified": "2026-08-11",
-      "featured": false
+      "featured": false,
+      "seo": {
+        "description": "Eight tested AI prompts for marketers covering SEO, product launches, email, social media, customer research, and brand storytelling."
+      }
     },
     {
       "slug": "genai-developer-2026-hype-reality-pros-cons-students",
@@ -1198,7 +1209,10 @@
       ],
       "date": "2026-08-08",
       "lastModified": "2026-08-09",
-      "featured": false
+      "featured": false,
+      "seo": {
+        "description": "GenAI Developer in 2026: real India salary data, hype vs reality, pros and cons for students, and a step-by-step roadmap with free resources."
+      }
     },
     {
       "slug": "18-free-websites-that-feel-illegal-to-know",
@@ -1247,7 +1261,11 @@
       ],
       "date": "2026-07-31",
       "lastModified": "2026-07-31",
-      "featured": false
+      "featured": false,
+      "seo": {
+        "title": "10 AI Prompts for Job Search Prep (2026 Guide)",
+        "description": "10 AI prompts for job search prep in 2026: ATS resume, cover letter, LinkedIn optimization, mock interviews, and salary negotiation."
+      }
     },
     {
       "slug": "every-http-status-code-explained-with-real-examples",
@@ -1272,7 +1290,10 @@
       ],
       "date": "2026-07-28",
       "lastModified": "2026-07-28",
-      "featured": false
+      "featured": false,
+      "seo": {
+        "description": "1xx–5xx HTTP status codes explained simply with real Django and API examples, plus when servers return each code and a cheat sheet."
+      }
     },
     {
       "slug": "10-productivity-habits-that-actually-changed-my-work",
@@ -1321,7 +1342,11 @@
       ],
       "date": "2026-07-26",
       "lastModified": "2026-07-26",
-      "featured": false
+      "featured": false,
+      "seo": {
+        "title": "5 Django Beginner Mistakes & How to Fix Them (2026)",
+        "description": "Fix the 5 most common Django beginner mistakes—migrations, SECRET_KEY leaks, DEBUG=True, project structure, and N+1 queries—with code."
+      }
     },
     {
       "slug": "how-i-actually-use-ai-every-day-as-a-developer-2026",
@@ -1345,7 +1370,11 @@
       ],
       "date": "2026-07-23",
       "lastModified": "2026-07-23",
-      "featured": false
+      "featured": false,
+      "seo": {
+        "title": "How I Use AI Every Day as a Developer (2026)",
+        "description": "How a full-stack Django and React developer uses AI tools daily in 2026—the real workflow, common mistakes, and what still needs a human."
+      }
     },
     {
       "slug": "why-ai-tools-are-costly-2026",
@@ -1396,7 +1425,10 @@
       ],
       "date": "2026-07-20",
       "lastModified": "2026-07-20",
-      "featured": false
+      "featured": false,
+      "seo": {
+        "description": "AI job demand in 2026 with real numbers: global postings growth, India's AI hiring boom, top AI roles, key skills, and how to break in."
+      }
     },
     {
       "slug": "9-totally-free-ai-tools-for-developers-2026",
@@ -1420,7 +1452,11 @@
       ],
       "date": "2026-07-19",
       "lastModified": "2026-07-19",
-      "featured": false
+      "featured": false,
+      "seo": {
+        "title": "9 Free AI Tools for Developers in 2026 (Verified)",
+        "description": "9 genuinely free AI tools for developers in 2026 (no credit card): Ollama, LM Studio, Continue.dev, Groq, Gemini API, Hugging Face & more."
+      }
     },
     {
       "slug": "learn-to-say-no-workplace-boundaries",
@@ -1500,7 +1536,10 @@
       ],
       "date": "2026-07-05",
       "lastModified": "2026-07-05",
-      "featured": false
+      "featured": false,
+      "seo": {
+        "title": "HTTP QUERY Method Explained (2026 Python & Node)"
+      }
     },
     {
       "slug": "salary-is-a-drug",
@@ -1627,7 +1666,11 @@
       ],
       "date": "2026-05-27",
       "lastModified": "2026-05-27",
-      "featured": false
+      "featured": false,
+      "seo": {
+        "title": "Startup Salary Delayed 28 Days at 22 | Veeresh Bashetti",
+        "description": "An honest account of working as a 22-year-old developer at an Indian startup with a 28-day salary delay and hard lessons learned."
+      }
     },
     {
       "slug": "13k-second-hand-cpu-mistake-in-20s",
@@ -1751,7 +1794,10 @@
       ],
       "date": "2026-04-01",
       "lastModified": "2026-07-08",
-      "featured": false
+      "featured": false,
+      "seo": {
+        "description": "Why spending Rs 13,000 on a setup upgrade won't fix stalled projects—and what budget gear is actually worth it for developers in India."
+      }
     },
     {
       "slug": "stop-comparing-yourself-social-media",
@@ -1800,7 +1846,11 @@
       ],
       "date": "2026-03-10",
       "lastModified": "2026-06-28",
-      "featured": false
+      "featured": false,
+      "seo": {
+        "title": "First Freelance Project Failure Lessons | Veeresh Bashetti",
+        "description": "Lessons from my first freelance project failure in India: scope creep, wrong hosting quotes, and what junior developers should know."
+      }
     },
     {
       "slug": "suffering-without-generational-wealth",

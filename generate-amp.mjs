@@ -93,7 +93,7 @@ function ampPageTemplate({ slug, frontmatter, htmlBody }) {
     );
     const author = frontmatter.author || AUTHOR_DEFAULT;
     const category = frontmatter.category || "Blog";
-    const image = frontmatter.image || `${SITE_URL}/og-image.png`;
+    const image = frontmatter.image || `${SITE_URL}/images/veeresh-about.webp`;
     const dateISO = frontmatter.date ? new Date(frontmatter.date).toISOString() : new Date().toISOString();
     const canonical = `${SITE_URL}/blog/${slug}`;
 
