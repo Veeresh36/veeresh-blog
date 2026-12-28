@@ -1434,6 +1434,11 @@ const TopicsSection = ({ posts }) => {
             }
         });
 
+        const seriesCount = posts.filter((p) => Boolean(p.series)).length;
+        if (seriesCount > 0 && !result.some((t) => normalize(t.name) === "series")) {
+            result.push({ icon: "📚", name: "Series", count: seriesCount });
+        }
+
         return result.sort((a, b) => b.count - a.count);
     }, [posts]);
 
@@ -1879,6 +1884,7 @@ const Footer = () => (
                     <ul className="space-y-2.5 list-none p-0 m-0">
                         {[
                             { label: "Tech Guides", to: "/category/tech" },
+                            { label: "Series", to: "/category/series" },
                             { label: "Career Advice", to: "/category/career" },
                             { label: "All Categories", to: "/categories" },
                             { label: "HTML Sitemap", to: "/sitemap" },

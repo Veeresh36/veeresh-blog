@@ -163,7 +163,7 @@ export default defineConfig({
             // and the /category/:slug links generated from each post's category field).
             // Keep this in sync with the CATEGORY_SLUGS list in generate-sitemap.js and
             // with any new categories introduced in post frontmatter.
-            const staticCategorySlugs = ["tech", "career"];
+            const staticCategorySlugs = ["tech", "career", "series"];
 
             const postCategorySlugs = manifest.posts
                 .filter((post) => !post.noindex)

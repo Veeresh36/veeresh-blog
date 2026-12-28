@@ -12,7 +12,7 @@ const OUTPUT = path.join(__dirname, "public", "sitemap.xml");
 
 // Keep this in sync with the staticCategorySlugs list in vite.config.js and
 // with any new categories introduced in post frontmatter.
-const CATEGORY_SLUGS = ["tech", "career"];
+const CATEGORY_SLUGS = ["tech", "career", "series"];
 
 // Only these categories are indexable (see CategoryPage.jsx). Thin or off-niche
 // categories are noindex and kept out of the sitemap.

@@ -15,6 +15,7 @@ const REAL_POSTS = (manifestData.posts || [])
     slug: p.slug,
     title: p.title,
     tag: p.tag || p.category,
+    series: p.series || null,
     emoji: p.emoji || "📝",
     meta: p.meta || p.readingTime || "",
     image: p.image,
@@ -29,6 +30,14 @@ const CATEGORY_META = {
     accentBorder: "rgba(230,0,35,0.22)",
     description: "Python, Django, React, SQL and developer tool guides with tested code and real examples.",
     tagLabel: "Code & Tools",
+  },
+  "Series": {
+    emoji: "📚",
+    accent: "#0F766E",
+    accentLight: "rgba(15,118,110,0.08)",
+    accentBorder: "rgba(15,118,110,0.24)",
+    description: "Structured, multi-part learning tracks taking you step by step from beginner to pro.",
+    tagLabel: "Multi-Part Tracks",
   },
   "Career": {
     emoji: "💻",
@@ -71,6 +80,10 @@ function groupByTag(posts) {
     const t = p.tag || "Other";
     if (!map[t]) map[t] = [];
     map[t].push(p);
+    if (p.series) {
+      if (!map["Series"]) map["Series"] = [];
+      map["Series"].push(p);
+    }
   });
   // preserve order of first appearance
   return Object.entries(map).map(([tag, posts]) => ({

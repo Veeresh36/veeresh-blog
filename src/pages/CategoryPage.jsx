@@ -38,6 +38,11 @@ const CATEGORY_META = {
         subtitle: "Python, Django, React, SQL and developer tool guides with tested code and real examples.",
         icon: "📱",
     },
+    "series": {
+        title: "Multi-Part Series",
+        subtitle: "Step-by-step multi-part learning tracks—from HTML Beginner to Pro to full-stack web and AI deep dives.",
+        icon: "📚",
+    },
     "lifestyle": {
         title: "Lifestyle",
         subtitle: "Small everyday habits and choices that quietly add up to something bigger.",
@@ -198,6 +203,9 @@ const CardSkeleton = () => (
 const filterManifestPosts = (data, categorySlug) => {
     const manifestPosts = (Array.isArray(data) ? data : data?.posts || []).filter((post) => !post.noindex);
     const target = (categorySlug || "").toLowerCase().trim();
+    if (target === "series") {
+        return manifestPosts.filter((post) => Boolean(post.series));
+    }
     return manifestPosts.filter((post) => {
         if (slugify(post.category) === target) return true;
         const tags = Array.isArray(post.tags) ? post.tags : [];
@@ -226,7 +234,7 @@ export default function CategoryPage() {
     }, [categorySlug]);
 
     const otherCategories = useMemo(
-        () => Object.entries(CATEGORY_META).filter(([slug]) => slug !== categorySlug && ["tech", "career"].includes(slug)),
+        () => Object.entries(CATEGORY_META).filter(([slug]) => slug !== categorySlug && ["tech", "career", "series"].includes(slug)),
         [categorySlug]
     );
 
@@ -289,7 +297,7 @@ export default function CategoryPage() {
 
     const postCountLabel = loading ? "" : `${posts.length} ${posts.length === 1 ? "post" : "posts"}`;
 
-    const isCoreCategory = ["tech", "career"].includes(categorySlug);
+    const isCoreCategory = ["tech", "career", "series"].includes(categorySlug);
 
     return (
         <div className="min-h-screen font-body antialiased" style={{ background: "#FAF9F5", color: "#1A1612" }}>

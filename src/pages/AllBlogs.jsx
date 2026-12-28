@@ -510,12 +510,15 @@ export default function AllBlogs() {
   const categories = useMemo(() => {
     const counts = new Map();
     posts.forEach((p) => counts.set(p.category || "General", (counts.get(p.category || "General") || 0) + 1));
+    const seriesCount = posts.filter((p) => Boolean(p.series)).length;
+    if (seriesCount > 0 && !counts.has("Series")) counts.set("Series", seriesCount);
     return [["All", posts.length], ...[...counts.entries()].sort((a, b) => b[1] - a[1])];
   }, [posts]);
 
   const filtered = useMemo(() => {
     let result = [...posts];
-    if (activeCategory !== "All") result = result.filter((p) => p.category === activeCategory);
+    if (activeCategory === "Series") result = result.filter((p) => Boolean(p.series));
+    else if (activeCategory !== "All") result = result.filter((p) => p.category === activeCategory);
     const q = deferredQuery.trim().toLowerCase();
     if (q) {
       result = result.filter((p) =>
