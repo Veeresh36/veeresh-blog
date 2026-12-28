@@ -1,6 +1,45 @@
 {
   "posts": [
     {
+      "slug": "html-beginner-to-pro-part-5-2026",
+      "title": "HTML Tables, Media & Embeds Explained: <table>, <video>, <audio>, <picture> & Responsive Images (Beginner to Pro · Part 5)",
+      "description": "Master HTML tables, responsive images with <picture> and srcset, native <video> and <audio> with captions, and secure <iframe> embeds without hurting Core Web Vitals.",
+      "excerpt": "In Part 5 of our HTML Beginner to Pro series, learn how to build accessible data tables with <table>, serve next-gen AVIF/WebP responsive images with <picture>, embed native <video> and <audio> with captions, and optimize <iframe> performance.",
+      "author": "Veeresh Bashetti",
+      "date": "2026-12-28",
+      "lastModified": "2026-12-28",
+      "category": "tech",
+      "tag": "html",
+      "emoji": "🎬",
+      "gradient": "from-[#071A18] to-[#0E1117]",
+      "readingTime": "18 min read",
+      "meta": "18 min read · 28 December 2026 · HTML Beginner to Pro (Part 5 of 7) · Zero Prerequisites",
+      "featured": true,
+      "image": "https://www.veereshbashetti.com/images/html-beginner-to-pro-part-5-2026.webp",
+      "imageAlt": "HTML Tables, Media & Embeds Explained thumbnail featuring Veeresh Bashetti",
+      "series": {
+        "slug": "html-beginner-to-pro-2026",
+        "title": "HTML Beginner to Pro (2026)",
+        "part": 5,
+        "total": 7
+      },
+      "tags": [
+        "HTML",
+        "HTML5",
+        "HTML Tables",
+        "Responsive Images",
+        "Web Performance",
+        "Accessibility",
+        "Core Web Vitals",
+        "Web Standards",
+        "2026"
+      ],
+      "seo": {
+        "title": "HTML Tables, Video, Audio & Responsive Images (<picture>) Guide (2026)",
+        "description": "Complete 2026 guide to HTML tables (<thead>, scope, colspan), responsive images (<picture>, srcset, sizes), native <video>/<audio> with WebVTT captions, and lazy <iframe> embeds."
+      }
+    },
+    {
       "slug": "prompt-engineering-for-developers-guide-2026",
       "title": "Prompt Engineering for Developers in 2026: Structured Outputs, Reasoning Budgets & Production Patterns",
       "description": "A software engineer's guide to prompt engineering in 2026: strict JSON schemas, constrained decoding, reasoning budgets over 'think step by step', prompt injection defense, and automated evals.",
