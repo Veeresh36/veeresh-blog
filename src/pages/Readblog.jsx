@@ -2544,11 +2544,26 @@ export default function ReadBlog() {
     }
   }
 
+  const [readToast, setReadToast] = useState(false);
+
   useEffect(() => {
     if (slug && post && progress >= 80) {
       markSlugRead(slug);
+      try {
+        const key = `read-toast:${slug}`;
+        if (!sessionStorage.getItem(key)) {
+          sessionStorage.setItem(key, "1");
+          setReadToast(true);
+        }
+      } catch { /* ignore */ }
     }
   }, [slug, post, progress]);
+
+  useEffect(() => {
+    if (!readToast) return;
+    const t = setTimeout(() => setReadToast(false), 6000);
+    return () => clearTimeout(t);
+  }, [readToast]);
 
   useEffect(() => {
     if (!slug) return;
@@ -2877,6 +2892,36 @@ export default function ReadBlog() {
         <div className="max-w-[1280px] mx-auto px-6">
           <SeriesUpNextBanner fm={fm} allPosts={allPosts} currentSlug={slug} dark={dark} />
         </div>
+
+        {readToast && (
+          <aside
+            aria-label="Article completed"
+            className="fixed top-20 left-4 sm:left-6 z-40 max-w-[300px] w-[calc(100vw-2rem)] rounded-2xl border p-3.5 shadow-lg backdrop-blur-md flex items-center justify-between gap-3"
+            style={{
+              background: dark ? "rgba(22,20,18,0.95)" : "rgba(255,255,255,0.95)",
+              borderColor: dark ? "rgba(255,255,255,0.1)" : "#EAE3D2",
+              color: dark ? "#FAF8F4" : "#1A1612",
+            }}
+          >
+            <div className="min-w-0">
+              <div className="text-[0.68rem] font-bold uppercase tracking-wider text-[#059669]">
+                ✓ Marked as read
+              </div>
+              <div className="text-[0.78rem] font-medium truncate opacity-80">
+                {fm.seriesTitle ? `${fm.seriesTitle} · Part ${fm.seriesPart || ""}` : fm.title}
+              </div>
+            </div>
+            <button
+              type="button"
+              onClick={() => setReadToast(false)}
+              aria-label="Dismiss notification"
+              className="w-6 h-6 rounded-full flex items-center justify-center opacity-60 hover:opacity-100 border-none bg-transparent cursor-pointer text-xs"
+              style={{ color: "inherit" }}
+            >
+              ✕
+            </button>
+          </aside>
+        )}
 
         <PrevNextNav allPosts={allPosts} currentSlug={slug} dark={dark} />
 

@@ -32,6 +32,7 @@ import { useState, useEffect, useRef, useCallback, useMemo } from "react";
 import { Link } from "react-router-dom";
 import { ReadingProgress, LearningPaths, AIWebSpotlight, StayUpdated, MoreToRead, ScanYourToolSpotlight } from "../components/HomeExtras.jsx";
 import SeriesPlaylistCard from "../components/SeriesPlaylistCard.jsx";
+import SeriesContinueToast from "../components/SeriesContinueToast.jsx";
 import { groupSeriesFromPosts } from "../utils/seriesData.js";
 import manifestData from "../../public/blogs/manifest.json"; // adjust path to your folder
 
@@ -2668,6 +2669,7 @@ export default function Blog() {
         <>
             <GlobalStyles />
             <SEOHead posts={posts} />
+            <SeriesContinueToast posts={posts} />
             <CommandPalette
                 open={paletteOpen}
                 onClose={() => setPaletteOpen(false)}
