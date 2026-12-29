@@ -25,20 +25,69 @@ const REASONS = [
 export default function Contact() {
     const [form, setForm] = useState({ name: "", email: "", topic: "Correction", message: "" });
     const [status, setStatus] = useState({ type: "", text: "" });
+    const [sending, setSending] = useState(false);
 
-    const handleSubmit = (e) => {
+    const openMailtoFallback = () => {
+        const subject = encodeURIComponent(`[veereshbashetti.com] ${form.topic} from ${form.name.trim()}`);
+        const body = encodeURIComponent(`Name: ${form.name.trim()}\nEmail: ${form.email.trim()}\nTopic: ${form.topic}\n\n${form.message.trim()}`);
+        window.location.href = `mailto:${EMAIL}?subject=${subject}&body=${body}`;
+    };
+
+    const handleSubmit = async (e) => {
         e.preventDefault();
         if (!form.name.trim() || !form.email.trim() || !form.message.trim()) {
             setStatus({ type: "error", text: "Please fill in your name, email address, and message." });
             return;
         }
-        const subject = encodeURIComponent(`[veereshbashetti.com] ${form.topic} from ${form.name.trim()}`);
-        const body = encodeURIComponent(`Name: ${form.name.trim()}\nEmail: ${form.email.trim()}\nTopic: ${form.topic}\n\n${form.message.trim()}`);
-        window.location.href = `mailto:${EMAIL}?subject=${subject}&body=${body}`;
-        setStatus({
-            type: "success",
-            text: `Opening your email client to send this message to ${EMAIL}. If it didn't open automatically, you can email me directly below.`,
-        });
+
+        setSending(true);
+        setStatus({ type: "", text: "" });
+
+        try {
+            const res = await fetch("/api/contact", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    name: form.name.trim(),
+                    email: form.email.trim(),
+                    topic: form.topic,
+                    message: form.message.trim(),
+                }),
+            });
+
+            const data = await res.json().catch(() => ({}));
+
+            if (res.ok && data.ok) {
+                setForm({ name: "", email: "", topic: "Correction", message: "" });
+                setStatus({
+                    type: "success",
+                    text: "Message sent! I've received your note and will reply within 2 to 3 working days.",
+                });
+                return;
+            }
+
+            if (data.fallback || res.status === 501) {
+                openMailtoFallback();
+                setStatus({
+                    type: "success",
+                    text: `Opening your email client to send this message to ${EMAIL}.`,
+                });
+                return;
+            }
+
+            setStatus({
+                type: "error",
+                text: data.error || `Could not send right now. Please email ${EMAIL} directly.`,
+            });
+        } catch {
+            openMailtoFallback();
+            setStatus({
+                type: "success",
+                text: `Opening your email client to send this message to ${EMAIL}.`,
+            });
+        } finally {
+            setSending(false);
+        }
     };
 
     const graph = {
@@ -178,19 +227,21 @@ export default function Contact() {
 
                     <button
                         type="submit"
+                        disabled={sending}
                         style={{
                             justifySelf: "start",
-                            background: "#1A1612",
+                            background: sending ? "#5D534E" : "#1A1612",
                             color: "#FAF8F4",
                             border: "none",
                             borderRadius: 999,
                             padding: "12px 24px",
                             fontSize: 14,
                             fontWeight: 600,
-                            cursor: "pointer",
+                            cursor: sending ? "not-allowed" : "pointer",
+                            opacity: sending ? 0.75 : 1,
                         }}
                     >
-                        Send Message →
+                        {sending ? "Sending..." : "Send Message →"}
                     </button>
                 </form>
 
