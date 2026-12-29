@@ -2147,9 +2147,6 @@ const ArticleBody = memo(function ArticleBody({ content, dark, roadmap, roadmapT
       {md(intro)}
       <RoadmapGlance items={roadmapItems} tocItems={tocItems} dark={dark} title={roadmapTitle} />
       {md(first)}
-      {second.trim() && (
-
-      )}
       {md(second)}
     </>
   );
