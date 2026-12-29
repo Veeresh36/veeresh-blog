@@ -7,11 +7,11 @@ import { Link } from "react-router-dom";
 const SITE = {
     name: "Veeresh Bashetti",
     email: "veeresh.b.bashetti@gmail.com",
-    pinterestUrl: "https://in.pinterest.com/veereshbbashetti/",
+    githubUrl: "https://github.com/Veeresh36",
     baseUrl: "https://www.veereshbashetti.com",
 };
 
-const LAST_UPDATED = "May 31, 2025";
+const LAST_UPDATED = "December 29, 2026";
 
 // ═══════════════════════════════════════════════
 // ICONS
@@ -33,9 +33,9 @@ const Icon = ({ d, size = 18, className = "" }) => (
     </svg>
 );
 
-const PinterestIcon = ({ size = 16 }) => (
+const GitHubIcon = ({ size = 16 }) => (
     <svg viewBox="0 0 24 24" fill="currentColor" width={size} height={size} aria-hidden="true">
-        <path d="M12 0C5.373 0 0 5.373 0 12c0 5.084 3.163 9.426 7.627 11.174-.105-.949-.2-2.405.042-3.441.218-.937 1.407-5.965 1.407-5.965s-.359-.719-.359-1.782c0-1.668.967-2.914 2.171-2.914 1.023 0 1.518.769 1.518 1.69 0 1.029-.655 2.568-.994 3.995-.283 1.194.599 2.169 1.777 2.169 2.133 0 3.772-2.249 3.772-5.495 0-2.873-2.064-4.882-5.012-4.882-3.414 0-5.418 2.561-5.418 5.207 0 1.031.397 2.138.893 2.738a.36.36 0 0 1 .083.345l-.333 1.36c-.053.22-.174.267-.402.161-1.499-.698-2.436-2.889-2.436-4.649 0-3.785 2.75-7.262 7.929-7.262 4.163 0 7.398 2.967 7.398 6.931 0 4.136-2.607 7.464-6.227 7.464-1.216 0-2.359-.632-2.75-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146C9.57 23.812 10.763 24 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0z" />
+        <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12Z" />
     </svg>
 );
 
@@ -123,7 +123,7 @@ const sections = [
                 type: "list",
                 items: [
                     "Page views — which articles you read (anonymized, via Google Analytics).",
-                    "Referral source — how you found the site (e.g. search, Pinterest, direct).",
+                    "Referral source — how you found the site (e.g. search, social links, direct).",
                     "Device & browser type — for ensuring the site renders correctly.",
                     "Approximate location — country/city level only, never precise GPS.",
                 ],
@@ -196,11 +196,6 @@ const sections = [
                         name: "Buttondown",
                         description: "Delivers the email newsletter and manages subscriber opt-in and one-click unsubscription.",
                         link: "https://buttondown.com/legal/privacy",
-                    },
-                    {
-                        name: "Pinterest",
-                        description: "The Follow button links to my Pinterest profile. Pinterest may set their own cookies.",
-                        link: "https://policy.pinterest.com/en/privacy-policy",
                     },
                 ],
             },
@@ -374,13 +369,13 @@ const Navbar = ({ dark, toggleDark }) => {
                         {dark ? <SunIcon /> : <MoonIcon />}
                     </button>
                     <a
-                        href={SITE.pinterestUrl}
+                        href={SITE.githubUrl}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="hidden sm:inline-flex items-center gap-1.5 text-[0.78rem] font-bold px-4 py-2 rounded-full transition-all duration-300 hover:-translate-y-px hover:opacity-90"
                         style={{ background: "#E60023", color: "#fff" }}
                     >
-                        <PinterestIcon size={13} /> Follow
+                        <GitHubIcon size={13} /> GitHub
                     </a>
                 </div>
             </div>
@@ -800,15 +795,15 @@ export default function PrivacyPolicy() {
                         <div className="flex items-center gap-4 text-[0.78rem]" style={{ color: "rgba(250,248,244,0.4)" }}>
                             <Link to="/blog" className="hover:text-white transition-colors">Blog</Link>
                             <span style={{ color: "rgba(250,248,244,0.15)" }}>·</span>
-                            <a href={`mailto:${SITE.email}`} className="hover:text-white transition-colors">Contact</a>
+                            <Link to="/contact" className="hover:text-white transition-colors">Contact</Link>
                             <span style={{ color: "rgba(250,248,244,0.15)" }}>·</span>
                             <a
-                                href={SITE.pinterestUrl}
+                                href={SITE.githubUrl}
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className="hover:text-white transition-colors"
                             >
-                                Pinterest
+                                GitHub
                             </a>
                         </div>
                     </div>

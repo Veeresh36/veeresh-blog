@@ -19,7 +19,6 @@ import GeminiListenButton from "../components/GeminiListenButton.jsx";
 const SITE = {
   name: "Veeresh Bashetti",
   tagline: "Writer & Curator",
-  pinterestUrl: "https://in.pinterest.com/veereshbbashetti/",
   email: "veeresh.b.bashetti@gmail.com",
   baseUrl: "https://www.veereshbashetti.com",
   locale: "en_IN",
@@ -27,11 +26,9 @@ const SITE = {
 
 const BASE_URL = "https://www.veereshbashetti.com"; // match sitemap — use www consistently
 
-// TODO: update these to match your real GitHub repo path/branch and profile URLs
 const AUTHOR_SOCIALS = {
   github: "https://github.com/Veeresh36",
   linkedin: "https://www.linkedin.com/in/veeresh-bashetti",
-  pinterest: SITE.pinterestUrl,
 };
 
 const TOC_EMOJIS = ["📌", "💡", "📊", "🔥", "🧠", "✨", "🚀", "🎯", "📝", "⚡"];
@@ -711,10 +708,10 @@ const Navbar = ({ dark, toggleDark, incFont, decFont, fontFamily, cycleFontFamil
             {copied ? <><CheckIcon /> Copied!</> : <><ShareIcon /> Share</>}
           </button>
 
-          <a href={SITE.pinterestUrl} target="_blank" rel="noopener noreferrer"
+          <a href={AUTHOR_SOCIALS.github} target="_blank" rel="noopener noreferrer"
             className="hidden sm:inline-flex items-center gap-1.5 text-[0.78rem] font-bold px-4 py-2 rounded-full transition-all duration-300 hover:-translate-y-px hover:opacity-90"
             style={{ background: "#E60023", color: "#fff" }}>
-            <PinterestIcon size={13} /> Follow
+            <GitHubIcon size={13} /> GitHub
           </a>
 
           <button className="lg:hidden flex flex-col gap-1.5 p-2" onClick={() => setOpen(o => !o)} aria-label={open ? "Close menu" : "Open menu"}>
@@ -728,7 +725,7 @@ const Navbar = ({ dark, toggleDark, incFont, decFont, fontFamily, cycleFontFamil
       {open && (
         <div className="lg:hidden px-6 pb-6 pt-2 flex flex-col gap-4 border-t"
           style={{ borderColor: dark ? "rgba(255,255,255,0.06)" : "rgba(26,22,18,0.08)", background: dark ? "#0F0E0D" : "#FAF8F4" }}>
-          <Link to="/" onClick={() => setOpen(false)} className="text-[0.88rem] font-semibold py-1" style={{ color: dark ? "rgba(250,248,244,0.7)" : "#3D3530" }}>← All Posts</Link>
+          <Link to="/blog" onClick={() => setOpen(false)} className="text-[0.88rem] font-semibold py-1" style={{ color: dark ? "rgba(250,248,244,0.7)" : "#3D3530" }}>← All Posts</Link>
           <div className="flex items-center gap-3 pt-2">
             <button onClick={decFont} className="text-xs font-bold px-3 py-1.5 rounded border" style={{ color: dark ? "#FAF8F4" : "#3D3530", borderColor: dark ? "rgba(255,255,255,0.15)" : "rgba(26,22,18,0.15)" }}>A−</button>
             <button onClick={incFont} className="text-sm font-bold px-3 py-1.5 rounded border" style={{ color: dark ? "#FAF8F4" : "#3D3530", borderColor: dark ? "rgba(255,255,255,0.15)" : "rgba(26,22,18,0.15)" }}>A+</button>
@@ -736,10 +733,10 @@ const Navbar = ({ dark, toggleDark, incFont, decFont, fontFamily, cycleFontFamil
               {readingMode ? "Exit Focus" : "Focus"}
             </button>
           </div>
-          <a href={SITE.pinterestUrl} target="_blank" rel="noopener noreferrer"
+          <a href={AUTHOR_SOCIALS.github} target="_blank" rel="noopener noreferrer"
             className="inline-flex items-center gap-1.5 text-xs font-bold px-4 py-2 rounded-full w-fit"
             style={{ background: "#E60023", color: "#fff" }}>
-            <PinterestIcon size={12} /> Follow on Pinterest
+            <GitHubIcon size={12} /> Follow on GitHub
           </a>
         </div>
       )}
@@ -1310,7 +1307,7 @@ const AuthorCard = ({ author, dark }) => {
       </p>
       <div className="flex gap-2 flex-wrap">
         {[
-          { href: SITE.pinterestUrl, label: "Pinterest", external: true, icon: <PinterestIcon size={11} /> },
+          { href: AUTHOR_SOCIALS.github, label: "GitHub", external: true, icon: <GitHubIcon size={11} /> },
           { href: `mailto:${SITE.email}`, label: "Email", external: false, icon: <Icon d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2zM22 6l-10 7L2 6" size={11} /> },
         ].map(l => (
           <a key={l.label} href={l.href} target={l.external ? "_blank" : undefined} rel={l.external ? "noopener noreferrer" : undefined}
@@ -1355,7 +1352,6 @@ const AuthorBioBlock = ({
   const socialLinks = [
     { key: "github", href: AUTHOR_SOCIALS.github, icon: <GitHubIcon />, label: "GitHub" },
     { key: "linkedin", href: AUTHOR_SOCIALS.linkedin, icon: <LinkedInIcon />, label: "LinkedIn" },
-    { key: "pinterest", href: AUTHOR_SOCIALS.pinterest, icon: <PinterestIcon size={15} />, label: "Pinterest" },
   ].filter(s => s.href);
 
   const stats = [
@@ -2179,65 +2175,7 @@ const EndCTA = ({ fm }) => {
   );
 };
 
-const PinterestPostLayout = ({ fm, content, dark, border, layoutRef, tocItems, activeId, sectionProgress, progress, readTime }) => (
-  <div ref={layoutRef} className="max-w-[1280px] mx-auto px-6 pb-24 flex flex-col lg:flex-row gap-16 items-start justify-between relative">
-    <main id="main-content" className="w-full lg:max-w-[calc(100%-446px)] min-w-0 flex-1">
-      <article className="prose w-full">
-        <ArticleBody content={content} dark={dark} tocItems={tocItems}
-          roadmap={fm.roadmap} roadmapTitle={fm.roadmapTitle} />
-        <EndCTA fm={fm} />
-        <ArticleTags tags={fm.tags} dark={dark} />
-        <AuthorBioBlock author={fm.author} dark={dark} border={border} />
-        <NewsletterSubscribe
-          variant="compact"
-          dark={dark}
-          className="mt-10"
-          title="Enjoyed this guide? Get the next one by email"
-        />
-      </article>
-    </main>
-    <aside className="w-full lg:w-[380px] lg:shrink-0 z-20 self-start lg:sticky lg:top-[96px] flex flex-col gap-4" aria-label="Article actions panel">
-      {fm.pinterest && (
-        <a href={fm.pinterest} target="_blank" rel="noopener noreferrer"
-          className="flex items-center justify-center gap-2 py-3.5 rounded-2xl font-bold text-sm transition-all hover:opacity-90 shadow-sm"
-          style={{ background: "#E60023", color: "#fff" }}>
-          <PinterestIcon size={18} /> View on Pinterest
-        </a>
-      )}
 
-      <SidebarCard header="In This Post" dark={dark} delay={0}>
-        <SmartTOC tocItems={tocItems} activeId={activeId} sectionProgress={sectionProgress} overallProgress={progress} dark={dark} readTime={readTime} />
-      </SidebarCard>
-
-      <AffiliateLinksSidebar content={content} dark={dark} border={border} fallbackIcon={fm.emoji} />
-
-      {Array.isArray(fm.products) && fm.products.length > 0 && (
-        <div className="rounded-2xl overflow-hidden" style={{ background: dark ? "rgba(255,255,255,0.03)" : "#FFFFFF", border: `1px solid ${border}` }}>
-
-          <div className="px-5 py-3 text-[0.65rem] font-bold tracking-[0.13em] uppercase" style={{ color: dark ? "rgba(250,248,244,0.6)" : "#9C8E84", borderBottom: `1px solid ${border}` }}>Products in this post</div>
-          <div className="p-4 flex flex-col gap-3">
-            {fm.products.map((p, i) => <ProductCard key={i} product={p} dark={dark} />)}
-          </div>
-        </div>
-      )}
-      {Array.isArray(fm.products) && fm.products.length > 0 && (
-        <p className="text-[0.68rem] leading-relaxed px-1 font-light" style={{ color: dark ? "rgba(250,248,244,0.6)" : "#9C8E84" }}>
-          🔗 Some links are affiliate links. You pay the same price — I earn a small commission. Thank you for your support!
-        </p>
-      )}
-      {Array.isArray(fm.tags) && fm.tags.length > 0 && (
-        <div className="flex flex-wrap gap-2 pt-2">
-          {normalizeTags(fm.tags).map(tag => (
-            <span key={tag} className="text-[0.72rem] font-semibold px-3.5 py-1.5 rounded-full border"
-              style={{ background: dark ? "rgba(255,255,255,0.05)" : "#F5F1EB", color: dark ? "rgba(250,248,244,0.7)" : "#3D3530", borderColor: dark ? "rgba(255,255,255,0.09)" : "#DDD7CE" }}>
-              {tag}
-            </span>
-          ))}
-        </div>
-      )}
-    </aside>
-  </div>
-);
 
 const FloatingShareBar = ({ title, dark }) => {
   const [copied, setCopied] = useState(false);
@@ -2866,14 +2804,7 @@ export default function ReadBlog() {
 
         </div>
 
-        {fm.type === "pinterest" ? (
-          <PinterestPostLayout
-            fm={fm} content={content} dark={dark} fontSize={fontSize} border={border} layoutRef={layoutRef}
-            tocItems={tocItems} activeId={activeId} sectionProgress={sectionProgress} progress={progress} slug={slug}
-            readTime={readTime}
-          />
-        ) : (
-          <div ref={layoutRef} className="max-w-[1280px] mx-auto px-6 pb-24 flex flex-col lg:flex-row gap-16 items-start justify-between relative">
+        <div ref={layoutRef} className="max-w-[1280px] mx-auto px-6 pb-24 flex flex-col lg:flex-row gap-16 items-start justify-between relative">
 
             {/* ARTICLE */}
             <main id="main-content" className="w-full lg:max-w-[calc(100%-386px)] min-w-0 flex-1">
@@ -2935,7 +2866,6 @@ export default function ReadBlog() {
               </div>
             </aside>
           </div>
-        )}
 
         <PrevNextNav allPosts={allPosts} currentSlug={slug} dark={dark} />
 

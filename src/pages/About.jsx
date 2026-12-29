@@ -8,7 +8,7 @@ import { Head } from "vite-react-ssg";
 const SITE = {
     name: "Veeresh Bashetti",
     email: "veeresh.b.bashetti@gmail.com",
-    pinterestUrl: "https://github.com/Veeresh36", // GitHub profile (name kept so the rest of the file is unchanged)
+    githubUrl: "https://github.com/Veeresh36", // GitHub profile (name kept so the rest of the file is unchanged)
     linkedinUrl: "https://www.linkedin.com/in/veeresh-bashetti",
     baseUrl: "https://www.veereshbashetti.com",
     location: "Hubballi, Karnataka, India",
@@ -107,7 +107,7 @@ const profileJsonLd = {
             "addressCountry": "IN",
         },
         "knowsAbout": ["Python", "Django", "React", "JavaScript", "SQL", "Web Development"],
-        "sameAs": [SITE.pinterestUrl, SITE.linkedinUrl],
+        "sameAs": [SITE.githubUrl, SITE.linkedinUrl],
     },
 };
 
@@ -210,7 +210,7 @@ const Navbar = ({ dark, toggleDark }) => {
                         aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}>
                         {dark ? <SunIcon /> : <MoonIcon />}
                     </button>
-                    <a href={SITE.pinterestUrl} target="_blank" rel="noopener noreferrer me"
+                    <a href={SITE.githubUrl} target="_blank" rel="noopener noreferrer me"
                         className="hidden sm:inline-flex items-center gap-1.5 text-[0.78rem] font-bold px-4 py-2 rounded-full transition-all duration-300 hover:-translate-y-px hover:opacity-90"
                         style={{ background: "#E60023", color: "#fff" }}>
                         Follow
@@ -672,7 +672,7 @@ export default function About() {
 
                                 <div className="w-px h-4" style={{ background: border }} />
 
-                                <a href={SITE.pinterestUrl} target="_blank" rel="noopener noreferrer me"
+                                <a href={SITE.githubUrl} target="_blank" rel="noopener noreferrer me"
                                     className="inline-flex items-center gap-1.5 text-[0.78rem] font-bold px-4 py-2 rounded-full transition-all duration-300 hover:-translate-y-px hover:opacity-90"
                                     style={{ background: "#E60023", color: "#fff" }}>
                                     GitHub
@@ -821,7 +821,7 @@ export default function About() {
                         </div>
 
                         {/* GitHub CTA */}
-                        <a href={SITE.pinterestUrl} target="_blank" rel="noopener noreferrer me"
+                        <a href={SITE.githubUrl} target="_blank" rel="noopener noreferrer me"
                             className="flex items-center gap-4 p-5 rounded-2xl border transition-all duration-300 hover:-translate-y-0.5 hover:opacity-90"
                             style={{ background: "#E60023", borderColor: "#E60023", textDecoration: "none" }}>
                             <div className="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center flex-shrink-0">
@@ -907,7 +907,7 @@ export default function About() {
                                 style={{ background: "#E60023", color: "#fff" }}>
                                 Join Newsletter
                             </Link>
-                            <a href={SITE.pinterestUrl} target="_blank" rel="noopener noreferrer me"
+                            <a href={SITE.githubUrl} target="_blank" rel="noopener noreferrer me"
                                 className="inline-flex items-center gap-2 font-bold text-[0.85rem] px-6 py-3 rounded-full border transition-all duration-300 hover:-translate-y-px hover:opacity-90"
                                 style={{ borderColor: border, color: dark ? "#FAF8F4" : "#1A1612" }}>
                                 Follow on GitHub

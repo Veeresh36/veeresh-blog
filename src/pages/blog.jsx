@@ -461,7 +461,6 @@ const SEOHead = ({ posts = [] }) => {
                 "sameAs": [
                     "https://github.com/Veeresh36",
                     "https://www.linkedin.com/in/veeresh-bashetti",
-                    "https://in.pinterest.com/veereshbbashetti/",
                 ],
             },
             {
@@ -2094,7 +2093,7 @@ const Footer = () => (
                     <div className="mt-5 flex flex-wrap gap-2">
                         {[
                             { label: "GitHub ↗", href: "https://github.com/Veeresh36", external: true },
-                            { label: "Pinterest ↗", href: "https://in.pinterest.com/veereshbbashetti/", external: true },
+                            { label: "LinkedIn ↗", href: "https://www.linkedin.com/in/veeresh-bashetti", external: true },
                             { label: "RSS", href: "/rss.xml", external: false },
                         ].map((s) => (
                             <a

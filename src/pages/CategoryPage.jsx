@@ -23,11 +23,6 @@ const CATEGORY_META = {
         subtitle: "Honest retrospectives and the mental frameworks that came out of getting things wrong first.",
         icon: "🌱",
     },
-    "pinterest-picks": {
-        title: "Pinterest Picks",
-        subtitle: "Products, room ideas, and finds worth saving — curated the way a good Pinterest board should be.",
-        icon: "📌",
-    },
     "finance": {
         title: "Finance",
         subtitle: "Money, budgeting, and investing basics explained the way I wish someone had explained them to me.",

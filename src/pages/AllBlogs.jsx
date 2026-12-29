@@ -320,10 +320,10 @@ const Navbar = () => {
             )}
           </Link>
 
-          <a href="https://in.pinterest.com/veereshbbashetti/" target="_blank" rel="noopener noreferrer"
+          <a href="https://github.com/Veeresh36" target="_blank" rel="noopener noreferrer"
             className="hidden sm:inline-flex items-center gap-1.5 bg-[#1A1612] text-[#FAF8F4] px-4 py-2 rounded-full text-xs font-semibold hover:bg-[#E60023] transition-all duration-300"
-            aria-label="Follow on Pinterest">
-            <PinIcon size={13} /> Follow
+            aria-label="Follow on GitHub">
+            GitHub ↗
           </a>
         </div>
       </div>

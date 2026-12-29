@@ -7,7 +7,7 @@ import { Link, useLoaderData } from "react-router-dom";
 const SITE = {
     name: "Veeresh Bashetti",
     email: "veeresh.b.bashetti@gmail.com",
-    pinterestUrl: "https://in.pinterest.com/veereshbbashetti/",
+    githubUrl: "https://github.com/Veeresh36",
     baseUrl: "https://www.veereshbashetti.com",
 };
 
@@ -183,13 +183,13 @@ const Navbar = ({ dark, toggleDark }) => {
                         {dark ? <SunIcon /> : <MoonIcon />}
                     </button>
                     <a
-                        href={SITE.pinterestUrl}
+                        href={SITE.githubUrl}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="hidden sm:inline-flex items-center gap-1.5 text-[0.78rem] font-bold px-4 py-2 rounded-full transition-all duration-300 hover:-translate-y-px hover:opacity-90"
                         style={{ background: "#E60023", color: "#fff" }}
                     >
-                        <PinterestIcon size={13} /> Follow
+                        GitHub ↗
                     </a>
                 </div>
             </div>
