@@ -20,26 +20,23 @@ const CloseIcon = () => (
 
 export default function SeriesIndex() {
     const loaderData = useLoaderData();
-    const [manifest, setManifest] = useState(() => loaderData || null);
+    const [fetchedManifest, setFetchedManifest] = useState(null);
     const [loading, setLoading] = useState(() => !loaderData);
     const [query, setQuery] = useState("");
+    const manifest = loaderData || fetchedManifest;
 
     useEffect(() => {
         window.scrollTo({ top: 0, left: 0, behavior: "instant" });
     }, []);
 
     useEffect(() => {
-        if (loaderData) {
-            setManifest(loaderData);
-            setLoading(false);
-            return;
-        }
+        if (loaderData) return;
         let active = true;
         fetch("/blogs/manifest.json")
             .then((r) => (r.ok ? r.json() : { posts: [] }))
             .then((data) => {
                 if (active) {
-                    setManifest(data);
+                    setFetchedManifest(data);
                     setLoading(false);
                 }
             })

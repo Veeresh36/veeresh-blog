@@ -34,29 +34,28 @@ function formatDate(dateStr) {
 export default function SeriesDetail() {
     const { seriesSlug } = useParams();
     const loaderData = useLoaderData();
-    const [manifest, setManifest] = useState(() => loaderData || null);
+    const [fetchedManifest, setFetchedManifest] = useState(null);
     const [loading, setLoading] = useState(() => !loaderData);
     const [order, setOrder] = useState("asc"); // "asc" = Part 1 -> N (playlist order)
     const [readSet, setReadSet] = useState(() => new Set());
+    const manifest = loaderData || fetchedManifest;
 
     useEffect(() => {
         window.scrollTo({ top: 0, left: 0, behavior: "instant" });
-        setOrder("asc");
-        setReadSet(getReadSlugs());
+        queueMicrotask(() => {
+            setOrder("asc");
+            setReadSet(getReadSlugs());
+        });
     }, [seriesSlug]);
 
     useEffect(() => {
-        if (loaderData) {
-            setManifest(loaderData);
-            setLoading(false);
-            return;
-        }
+        if (loaderData) return;
         let active = true;
         fetch("/blogs/manifest.json")
             .then((r) => (r.ok ? r.json() : { posts: [] }))
             .then((data) => {
                 if (active) {
-                    setManifest(data);
+                    setFetchedManifest(data);
                     setLoading(false);
                 }
             })
@@ -129,7 +128,6 @@ export default function SeriesDetail() {
     }
 
     const isComplete = series.publishedCount >= series.total;
-    const remainingParts = Math.max(0, series.total - series.publishedCount);
 
     return (
         <div className="min-h-screen font-body antialiased" style={{ background: "#FAF9F5", color: "#1A1612" }}>

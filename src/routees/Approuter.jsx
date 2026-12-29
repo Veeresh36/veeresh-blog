@@ -1,4 +1,3 @@
-/* eslint-disable react-refresh/only-export-components */
 import App from "../App.jsx"
 import SEO from "../components/SEO.jsx"
 import { loadPost, loadManifest } from "../utils/blogData.js"

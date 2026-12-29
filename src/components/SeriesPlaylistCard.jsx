@@ -17,7 +17,7 @@ export default function SeriesPlaylistCard({ series }) {
     const [readSet, setReadSet] = useState(() => new Set());
 
     useEffect(() => {
-        setReadSet(getReadSlugs());
+        queueMicrotask(() => setReadSet(getReadSlugs()));
     }, []);
 
     if (!series) return null;
