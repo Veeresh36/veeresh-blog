@@ -4,6 +4,7 @@ import SEO from "../components/SEO.jsx";
 import SeriesPlaylistCard from "../components/SeriesPlaylistCard.jsx";
 import { groupSeriesFromPosts } from "../utils/seriesData.js";
 import { getReadSlugs, getSeriesProgress } from "../utils/seriesProgress.js";
+import { prefetchPost } from "../utils/blogData.js";
 
 const ACCENT = "#E60023";
 
@@ -299,6 +300,9 @@ export default function SeriesDetail() {
                                     <li key={part.slug}>
                                         <Link
                                             to={`/blog/${part.slug}`}
+                                            onMouseEnter={() => prefetchPost(part.slug)}
+                                            onFocus={() => prefetchPost(part.slug)}
+                                            onTouchStart={() => prefetchPost(part.slug)}
                                             className="group flex flex-col sm:flex-row items-stretch gap-4 p-3.5 sm:p-4 bg-white rounded-2xl border transition-all duration-200 hover:-translate-y-0.5 hover:border-[#1A1612] hover:shadow-[0_14px_30px_-18px_rgba(26,22,18,0.18)]"
                                             style={{ borderColor: "#EAE3D2", textDecoration: "none" }}
                                         >

@@ -2,6 +2,7 @@ import { useState, useEffect, useMemo } from "react";
 import { Link } from "react-router-dom";
 import { groupSeriesFromPosts } from "../utils/seriesData.js";
 import { getReadSlugs, getSeriesProgress } from "../utils/seriesProgress.js";
+import { prefetchPost } from "../utils/blogData.js";
 
 /**
  * Non-intrusive top-left toast shown ONLY to returning readers who have
@@ -26,6 +27,7 @@ export default function SeriesContinueToast({ posts = [] }) {
         for (const s of seriesList) {
             const { readCount, nextPart } = getSeriesProgress(s, readSet);
             if (readCount > 0 && readCount < s.publishedCount && nextPart) {
+                prefetchPost(nextPart.slug);
                 const target = {
                     seriesTitle: s.title,
                     seriesSlug: s.slug,

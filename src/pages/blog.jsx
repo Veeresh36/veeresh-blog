@@ -34,6 +34,7 @@ import { ReadingProgress, LearningPaths, AIWebSpotlight, StayUpdated, MoreToRead
 import SeriesPlaylistCard from "../components/SeriesPlaylistCard.jsx";
 import SeriesContinueToast from "../components/SeriesContinueToast.jsx";
 import { groupSeriesFromPosts } from "../utils/seriesData.js";
+import { prefetchPost } from "../utils/blogData.js";
 import manifestData from "../../public/blogs/manifest.json"; // adjust path to your folder
 
 // ─── ICONS ──────────────────────────────────────────────────
@@ -1122,6 +1123,9 @@ const BlogCard = ({ post, featured = false, index = 0 }) => {
             style={{ textDecoration: "none" }}
             onMouseMove={handleMouseMove}
             onMouseLeave={handleMouseLeave}
+            onMouseEnter={() => prefetchPost(post.slug)}
+            onFocus={() => prefetchPost(post.slug)}
+            onTouchStart={() => prefetchPost(post.slug)}
         >
             <div ref={cardRef} className="flex flex-col flex-1">
                 {/* Thumbnail */}
@@ -1563,6 +1567,9 @@ const SeriesPlaylistSection = ({ posts }) => {
                                     <Link
                                         key={part.slug}
                                         to={`/blog/${part.slug}`}
+                                        onMouseEnter={() => prefetchPost(part.slug)}
+                                        onFocus={() => prefetchPost(part.slug)}
+                                        onTouchStart={() => prefetchPost(part.slug)}
                                         className="group flex-shrink-0 w-[250px] sm:w-[270px] bg-[#FAF9F5] rounded-2xl border border-[#EAE3D2] overflow-hidden flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 hover:border-[#1A1612] hover:shadow-md"
                                         style={{ scrollSnapAlign: "start", textDecoration: "none" }}
                                     >

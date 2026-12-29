@@ -86,6 +86,15 @@ export function parseFrontmatter(raw) {
     return { data, content };
 }
 
+const _postCache = new Map();
+let _manifestPromise = null;
+
+export function prefetchPost(slug) {
+    if (isNode || !slug) return;
+    loadManifest();
+    loadPost(slug);
+}
+
 // Isomorphic: reads from disk during SSG build (Node), fetches over HTTP in the browser.
 export async function loadPost(slug) {
     if (isNode) {
@@ -103,23 +112,33 @@ export async function loadPost(slug) {
         }
     }
 
-    // Browser: fetch from the public/ folder over HTTP
-    try {
-        const res = await fetch(`/blogs/${slug}.md`);
-        if (!res.ok) return null;
-
-        const contentType = res.headers.get("content-type") || "";
-        if (contentType.includes("text/html")) return null;
-
-        const raw = await res.text();
-        if (raw.trimStart().startsWith("<!doctype") || raw.trimStart().startsWith("<html")) return null;
-
-        const { data, content } = parseFrontmatter(raw);
-        const cleanBody = content.replace(/(```[\s\S]*?```|~~~[\s\S]*?~~~|`[^`\n]*`)|<!--[\s\S]*?-->/g, (m, code) => code || "").trim();
-        return { frontmatter: data, content: cleanBody };
-    } catch {
-        return null;
+    if (_postCache.has(slug)) {
+        return _postCache.get(slug);
     }
+
+    // Browser: fetch from the public/ folder over HTTP and cache the promise in memory
+    const promise = (async () => {
+        try {
+            const res = await fetch(`/blogs/${slug}.md`);
+            if (!res.ok) return null;
+
+            const contentType = res.headers.get("content-type") || "";
+            if (contentType.includes("text/html")) return null;
+
+            const raw = await res.text();
+            if (raw.trimStart().startsWith("<!doctype") || raw.trimStart().startsWith("<html")) return null;
+
+            const { data, content } = parseFrontmatter(raw);
+            const cleanBody = content.replace(/(```[\s\S]*?```|~~~[\s\S]*?~~~|`[^`\n]*`)|<!--[\s\S]*?-->/g, (m, code) => code || "").trim();
+            return { frontmatter: data, content: cleanBody };
+        } catch {
+            _postCache.delete(slug);
+            return null;
+        }
+    })();
+
+    _postCache.set(slug, promise);
+    return promise;
 }
 
 export async function loadManifest() {
@@ -136,14 +155,23 @@ export async function loadManifest() {
         }
     }
 
-    // Browser: fetch as before
-    try {
-        const res = await fetch("/blogs/manifest.json");
-        if (!res.ok) return { posts: [] };
-        const contentType = res.headers.get("content-type") || "";
-        if (contentType.includes("text/html")) return { posts: [] };
-        return await res.json();
-    } catch {
-        return { posts: [] };
+    if (_manifestPromise) {
+        return _manifestPromise;
     }
+
+    // Browser: fetch once and reuse across all route transitions
+    _manifestPromise = (async () => {
+        try {
+            const res = await fetch("/blogs/manifest.json");
+            if (!res.ok) return { posts: [] };
+            const contentType = res.headers.get("content-type") || "";
+            if (contentType.includes("text/html")) return { posts: [] };
+            return await res.json();
+        } catch {
+            _manifestPromise = null;
+            return { posts: [] };
+        }
+    })();
+
+    return _manifestPromise;
 }
