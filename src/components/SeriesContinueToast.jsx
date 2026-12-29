@@ -38,8 +38,8 @@ export default function SeriesContinueToast({ posts = [] }) {
                 const showTimer = setTimeout(() => {
                     setResumeTarget(target);
                     setVisible(true);
-                }, 800);
-                const hideTimer = setTimeout(() => setVisible(false), 10000);
+                }, 250);
+                const hideTimer = setTimeout(() => setVisible(false), 12000);
                 return () => {
                     clearTimeout(showTimer);
                     clearTimeout(hideTimer);
@@ -70,7 +70,7 @@ export default function SeriesContinueToast({ posts = [] }) {
             <div className="flex items-start justify-between gap-2">
                 <Link
                     to={`/blog/${resumeTarget.nextPart.slug}`}
-                    onClick={handleDismiss}
+                    onClick={() => setVisible(false)}
                     className="flex-1 min-w-0 group"
                     style={{ textDecoration: "none" }}
                 >
