@@ -2545,9 +2545,14 @@ export default function ReadBlog() {
   }
 
   useEffect(() => {
+    if (slug && post && progress >= 80) {
+      markSlugRead(slug);
+    }
+  }, [slug, post, progress]);
+
+  useEffect(() => {
     if (!slug) return;
     window.scrollTo({ top: 0, behavior: "instant" });
-    markSlugRead(slug);
 
     if (loaderData && !initialPost) return;
 
