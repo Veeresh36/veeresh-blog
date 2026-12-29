@@ -22,7 +22,7 @@ Each daily scheduled run reads this file + `public/blogs/manifest.json` to publi
 | 3 | `published` | `html-beginner-to-pro-part-3-2026` — Semantic HTML5 Explained: Header, Nav, Main, Article, Section & Why Div Soup Hurts SEO |
 | 4 | `published` | `html-beginner-to-pro-part-4-2026` — HTML Forms & Input Validation Explained: Controls, Native Constraints & Accessible UX |
 | 5 | `published` | `html-beginner-to-pro-part-5-2026` — HTML Tables, Media & Embeds Explained: `<table>`, `<video>`, `<audio>`, `<picture>` & Responsive Images |
-| 6 | `pending` | HTML Head, Meta Tags & Technical SEO: Open Graph, Canonical URLs, Favicons & Structured Data |
+| 6 | `published` | `html-beginner-to-pro-part-6-2026` — HTML Head, Meta Tags & Technical SEO Explained: Open Graph, Canonical URLs, Favicons & Structured Data |
 | 7 | `pending` | Modern Native HTML in 2026: `<dialog>`, `popover`, `<details>`, `inert`, ARIA & Accessibility Best Practices |
 
 ### Queued Post (Publish Immediately After Series 1 — All 7 Parts Completed)

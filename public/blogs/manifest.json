@@ -1,6 +1,45 @@
 {
   "posts": [
     {
+      "slug": "html-beginner-to-pro-part-6-2026",
+      "title": "HTML Head, Meta Tags & Technical SEO Explained: Open Graph, Canonical URLs, Favicons & Structured Data (Beginner to Pro · Part 6)",
+      "description": "Master everything inside HTML <head> in 2026: charset, viewport, title and meta descriptions, canonical URLs, Open Graph social cards, modern favicons, and JSON-LD structured data.",
+      "excerpt": "In Part 6 of our HTML Beginner to Pro series, unlock the invisible powerhouse of every webpage: the <head> element. Learn how meta tags, canonical URLs, Open Graph cards, favicons, and JSON-LD structured data control Google rankings and social link previews.",
+      "author": "Veeresh Bashetti",
+      "date": "2026-12-29",
+      "lastModified": "2026-12-29",
+      "category": "tech",
+      "tag": "html",
+      "emoji": "🏷️",
+      "gradient": "from-[#0B1026] to-[#1B0E24]",
+      "readingTime": "19 min read",
+      "meta": "19 min read · 29 December 2026 · HTML Beginner to Pro (Part 6 of 7) · Zero Prerequisites",
+      "featured": true,
+      "image": "https://www.veereshbashetti.com/images/html-beginner-to-pro-part-6-2026.webp",
+      "imageAlt": "HTML Head, Meta Tags & Technical SEO Explained thumbnail featuring Veeresh Bashetti",
+      "series": {
+        "slug": "html-beginner-to-pro-2026",
+        "title": "HTML Beginner to Pro (2026)",
+        "part": 6,
+        "total": 7
+      },
+      "tags": [
+        "HTML",
+        "HTML5",
+        "Technical SEO",
+        "Meta Tags",
+        "Open Graph",
+        "JSON-LD",
+        "Canonical URL",
+        "Web Standards",
+        "2026"
+      ],
+      "seo": {
+        "title": "HTML Head, Meta Tags, Open Graph, Canonical & JSON-LD Guide (2026)",
+        "description": "Learn every essential HTML <head> tag in 2026: UTF-8 charset, responsive viewport, SEO title and description, canonical links, Open Graph social previews, favicons, and JSON-LD schema."
+      }
+    },
+    {
       "slug": "html-beginner-to-pro-part-5-2026",
       "title": "HTML Tables, Media & Embeds Explained: <table>, <video>, <audio>, <picture> & Responsive Images (Beginner to Pro · Part 5)",
       "description": "Master HTML tables, responsive images with <picture> and srcset, native <video> and <audio> with captions, and secure <iframe> embeds without hurting Core Web Vitals.",
