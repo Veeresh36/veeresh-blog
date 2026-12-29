@@ -1,39 +1,29 @@
 /* eslint-disable react-refresh/only-export-components */
-import { Suspense, lazy } from "react"
 import App from "../App.jsx"
 import SEO from "../components/SEO.jsx"
 import { loadPost, loadManifest } from "../utils/blogData.js"
 
-const Blog = lazy(() => import("../pages/blog"))
-const AllBlogs = lazy(() => import("../pages/AllBlogs"))
-const ReadBlog = lazy(() => import("../pages/Readblog"))
-const CategoryPage = lazy(() => import("../pages/CategoryPage"))
-const SeriesIndex = lazy(() => import("../pages/SeriesIndex"))
-const SeriesDetail = lazy(() => import("../pages/SeriesDetail"))
-const SavedPins = lazy(() => import("../pages/SavedPins"))
-const NotFound = lazy(() => import("../pages/NotFound"))
-const PrivacyPolicy = lazy(() => import("../pages/PrivacyPolicy"))
-const TermsOfUse = lazy(() => import("../pages/TermsOfUse"))
-const Sitemap = lazy(() => import("../pages/Sitemap"))
-const About = lazy(() => import("../pages/About"))
-const Contact = lazy(() => import("../pages/Contact"))
-const Newsletter = lazy(() => import("../pages/Newsletter"))
-const CategoriesPage = lazy(() => import("../pages/Categoriespage"))
+import Blog from "../pages/blog"
+import AllBlogs from "../pages/AllBlogs"
+import ReadBlog from "../pages/Readblog"
+import CategoryPage from "../pages/CategoryPage"
+import SeriesIndex from "../pages/SeriesIndex"
+import SeriesDetail from "../pages/SeriesDetail"
+import SavedPins from "../pages/SavedPins"
+import NotFound from "../pages/NotFound"
+import PrivacyPolicy from "../pages/PrivacyPolicy"
+import TermsOfUse from "../pages/TermsOfUse"
+import Sitemap from "../pages/Sitemap"
+import About from "../pages/About"
+import Contact from "../pages/Contact"
+import Newsletter from "../pages/Newsletter"
+import CategoriesPage from "../pages/Categoriespage"
 
 const withSuspense = (Component, seo) => (
-    <Suspense
-        fallback={
-            <div className="flex min-h-screen items-center justify-center">
-                <div className="text-center">
-                    <div className="mx-auto mb-4 h-10 w-10 animate-spin rounded-full border-4 border-gray-300 border-t-black" />
-                    <p className="text-lg font-medium text-gray-600">Loading content...</p>
-                </div>
-            </div>
-        }
-    >
+    <>
         {seo ? <SEO {...seo} /> : null}
         <Component />
-    </Suspense>
+    </>
 )
 
 export const routes = [

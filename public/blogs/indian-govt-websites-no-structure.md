@@ -309,7 +309,7 @@ Cases like this are useful because they make otherwise invisible problems visibl
 
 *This post reflects my own personal opinion and experience as an applicant, based on what I could observe from the frontend of one live portal. It isn't an audit, an official critique, or a verified account of any vendor's contract, backend logic, or procurement process — treat it as one developer's perspective, not a definitive claim about how these systems are built.*
 
-*I'm also working on a before/after video showing an optimised version of this portal — I'll attach it here on YouTube once it's ready.*
+Until procurement includes clean frontend architecture and responsive testing as deliverables, developers building civic tools can still lead by example with semantic HTML and mobile-first layouts.
 
 ---
 
@@ -331,10 +331,7 @@ Cases like this are useful because they make otherwise invisible problems visibl
   4. This post makes a direct pitch for hire — double check tone
      against your other posts before publishing so it doesn't read
      as more self-promotional than the rest of your site.
-  5. No YouTube embed included yet — author plans to record a
-     before/after video showing an optimised version of this portal
-     and attach/embed it once it's ready. Come back and drop the
-     embed into the closing disclaimer note when the video is live.
+  5. Written technical breakdown (no video embed required).
   6. The NEP major/minor framing now follows Karnatak University's
      2021-22 NEP regulations (two DSCC disciplines, Major/Minor in
      later semesters) plus a note that the 2024 regulations revise

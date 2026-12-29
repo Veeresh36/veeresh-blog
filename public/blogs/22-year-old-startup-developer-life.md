@@ -203,7 +203,7 @@ The first company passed. The second one picked me.
 
 Here is the part that still makes me laugh a little: they did not need my React skills at all. They needed Python. So that is what I shipped with — a stack I was still learning, at a startup I had just joined, at 22, with no safety net and a course I had not finished.
 
-I will write the full story of those two interviews and what that course actually taught me — and what it did not — in a separate post. *(Coming soon.)*
+I learned a lot from those two interviews—especially how much a practical course teaches you versus what you only learn when production code is on the line.
 
 But that is the context. I did not walk in polished and ready. I walked in mid-learning, with half a skillset, and figured out the rest on the job.
 

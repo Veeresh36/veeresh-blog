@@ -367,30 +367,6 @@ export default function SeriesDetail() {
                                 );
                             })}
                         </ol>
-
-                        {/* Upcoming Parts Banner */}
-                        {remainingParts > 0 && (
-                            <div
-                                className="rounded-2xl border border-dashed p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
-                                style={{ borderColor: "#D8CFC0", background: "#F5F1E8" }}
-                            >
-                                <div>
-                                    <p className="text-[0.84rem] font-bold" style={{ color: "#1A1612" }}>
-                                        {remainingParts} more {remainingParts === 1 ? "part" : "parts"} coming next in this series
-                                    </p>
-                                    <p className="text-[0.78rem]" style={{ color: "#7A6E65" }}>
-                                        New episodes are added regularly—bookmark this playlist or subscribe for updates.
-                                    </p>
-                                </div>
-                                <Link
-                                    to="/newsletter"
-                                    className="flex-shrink-0 inline-flex items-center justify-center px-4 py-2 rounded-full bg-white border text-[0.76rem] font-semibold text-[#1A1612] hover:border-[#1A1612] transition-colors"
-                                    style={{ borderColor: "#EAE3D2", textDecoration: "none" }}
-                                >
-                                    Get notified →
-                                </Link>
-                            </div>
-                        )}
                     </section>
                 </div>
 

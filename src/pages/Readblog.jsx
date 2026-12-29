@@ -1831,9 +1831,13 @@ const RelatedCard = ({ post, delay, dark }) => {
       className="rounded-2xl overflow-hidden flex flex-col transition-all duration-300 hover:-translate-y-1"
       style={{ background: dark ? "rgba(255,255,255,0.03)" : "#FFFFFF", border: `1px solid ${dark ? "rgba(255,255,255,0.07)" : "#EAE4DC"}` }}>
       <div className="overflow-hidden bg-neutral-100 dark:bg-neutral-900" style={{ aspectRatio: "16/9" }}>
-        <img src={post.image || "/fallback.jpg"} alt={post.title} width={480} height={270} loading="lazy"
-          onError={(e) => { e.currentTarget.src = "/fallback.jpg"; }} decoding="async" fetchPriority="low"
-          className="w-full h-full object-cover transition-transform duration-500 hover:scale-105" />
+        {post.image ? (
+          <img src={post.image} alt={post.title} width={480} height={270} loading="lazy"
+            decoding="async" fetchPriority="low"
+            className="w-full h-full object-cover transition-transform duration-500 hover:scale-105" />
+        ) : (
+          <div className="w-full h-full flex items-center justify-center text-3xl">{post.emoji || "📝"}</div>
+        )}
       </div>
       <div className="p-5 flex-1 flex flex-col">
         <div className="text-[0.65rem] font-bold uppercase tracking-[0.09em] mb-2" style={{ color: "#E60023" }}>{post.tag}</div>
@@ -2027,17 +2031,21 @@ function buildMdComponents(dark) {
     h1: ({ children, ...props }) => <h2 id={slugToId(flattenNode(children).replace(/\s+/g, " ").trim())} {...props}>{children}</h2>,
     h2: ({ children, ...props }) => <h2 id={slugToId(flattenNode(children).replace(/\s+/g, " ").trim())} {...props}>{children}</h2>,
     h3: ({ children, ...props }) => <h3 id={slugToId(flattenNode(children).replace(/\s+/g, " ").trim())} {...props}>{children}</h3>,
-    img: ({ alt, ...props }) => (
-      <img
-        alt={alt || ""}
-        width={800}
-        height={450}
-        loading="lazy"
-        decoding="async"
-        style={{ height: "auto" }}
-        {...props}
-      />
-    ),
+    img: ({ alt, src, ...props }) => {
+      if (!src) return null;
+      return (
+        <img
+          src={src}
+          alt={alt || "Article illustration"}
+          width={800}
+          height={450}
+          loading="lazy"
+          decoding="async"
+          style={{ height: "auto" }}
+          {...props}
+        />
+      );
+    },
     a: ({ href, children }) => <SmartLink href={href}>{children}</SmartLink>,
     blockquote: ({ children }) => <Callout dark={dark}>{children}</Callout>,
     pre: ({ children }) => <InteractiveCodeBlock dark={dark}>{children}</InteractiveCodeBlock>,
@@ -2140,7 +2148,7 @@ const ArticleBody = memo(function ArticleBody({ content, dark, roadmap, roadmapT
       <RoadmapGlance items={roadmapItems} tocItems={tocItems} dark={dark} title={roadmapTitle} />
       {md(first)}
       {second.trim() && (
-        <GoogleAd dark={dark} slot={AD_SLOTS.inArticle} layout="in-article" format="fluid" height={250} label="Ad Space — In-Article" />
+
       )}
       {md(second)}
     </>
@@ -2197,10 +2205,6 @@ const PinterestPostLayout = ({ fm, content, dark, border, layoutRef, tocItems, a
       <SidebarCard header="In This Post" dark={dark} delay={0}>
         <SmartTOC tocItems={tocItems} activeId={activeId} sectionProgress={sectionProgress} overallProgress={progress} dark={dark} readTime={readTime} />
       </SidebarCard>
-
-      <GoogleAd dark={dark} slot={AD_SLOTS.sidebar} format="auto" height={250} label="Ad Space — 300×250" />
-
-                <ScanYourToolBanner dark={dark} />
 
       <AffiliateLinksSidebar content={content} dark={dark} border={border} fallbackIcon={fm.emoji} />
 
@@ -2856,7 +2860,7 @@ export default function ReadBlog() {
         <HeroImage src={fm.image} alt={fm.imageAlt || fm.title} dark={dark} />
 
         <div className="max-w-[1280px] mx-auto px-6 mb-8">
-          <GoogleAd dark={dark} slot={AD_SLOTS.headerBanner} format="horizontal" height={90} label="Ad Space — 728×90" />
+
         </div>
 
         {fm.type === "pinterest" ? (
@@ -2908,11 +2912,7 @@ export default function ReadBlog() {
                   <SmartTOC key={slug} tocItems={tocItems} activeId={activeId} sectionProgress={sectionProgress} overallProgress={progress} dark={dark} readTime={readTime} />
                 </SidebarCard>
 
-                <GoogleAd dark={dark} slot={AD_SLOTS.sidebar} format="auto" height={250} label="Ad Space — 300×250" />
-
-                <ScanYourToolBanner dark={dark} />
-
-                <AISummaryCard content={content} dark={dark} border={border} />
+        <AISummaryCard content={content} dark={dark} border={border} />
 
                 <AffiliateLinksSidebar content={content} dark={dark} border={border} fallbackIcon={fm.emoji} />
 
@@ -2939,7 +2939,7 @@ export default function ReadBlog() {
         <CommentSection slug={slug} dark={dark} />
 
         <div className="max-w-[1280px] mx-auto px-6 mb-4">
-          <GoogleAd dark={dark} slot={AD_SLOTS.footerBanner} format="horizontal" height={90} label="Ad Space — 728×90" />
+
         </div>
 
         {/* RELATED */}
@@ -3070,7 +3070,7 @@ export default function ReadBlog() {
                   <ul className="space-y-2.5 list-none m-0 p-0">
                     {[
                       { label: "About Me", to: "/about" },
-                      { label: "Contact", href: `mailto:${SITE.email}` },
+                      { label: "Contact", to: "/contact" },
                       { label: "Privacy Policy", to: "/privacy-policy" },
                       { label: "Terms of Use", to: "/terms" },
                     ].map(link => (

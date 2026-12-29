@@ -11,14 +11,16 @@ export default function SEO({
     description,
     path = "/",
     noindex = false,
+    robots,
     image = "https://www.veereshbashetti.com/images/veeresh-about.webp",
 }) {
     const url = `${SITE_URL}${path === "/" ? "" : path}`;
+    const robotsContent = robots || (noindex ? "noindex, follow" : "index, follow");
     return (
         <Head>
             <title>{title}</title>
             {description ? <meta name="description" content={description} /> : null}
-            <meta name="robots" content={noindex ? "noindex, follow" : "index, follow"} />
+            <meta name="robots" content={robotsContent} />
             <link rel="canonical" href={url} />
             <meta property="og:type" content="website" />
             <meta property="og:site_name" content="Veeresh Bashetti" />

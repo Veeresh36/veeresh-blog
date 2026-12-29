@@ -2119,7 +2119,7 @@ const Footer = () => (
                     <ul className="space-y-2.5 list-none p-0 m-0">
                         {[
                             { label: "Tech Guides", to: "/category/tech" },
-                            { label: "Series", to: "/category/series" },
+                            { label: "Series Playlists", to: "/series" },
                             { label: "Career Advice", to: "/category/career" },
                             { label: "All Categories", to: "/categories" },
                             { label: "HTML Sitemap", to: "/sitemap" },
@@ -2184,14 +2184,14 @@ const Footer = () => (
                             </a>
                         </li>
                         <li>
-                            <a
-                                href="mailto:veeresh.b.bashetti@gmail.com"
+                            <Link
+                                to="/contact"
                                 className="group inline-flex items-center gap-2 text-[0.88rem] text-[#C2B8AE] hover:text-white transition-colors duration-200"
                                 style={{ textDecoration: "none" }}
                             >
                                 <span className="w-1 h-1 rounded-full bg-[#E60023] opacity-0 group-hover:opacity-100 transition-opacity" />
-                                Email Veeresh
-                            </a>
+                                Contact Veeresh
+                            </Link>
                         </li>
                         <li>
                             <Link
@@ -2669,7 +2669,6 @@ export default function Blog() {
         <>
             <GlobalStyles />
             <SEOHead posts={posts} />
-            <NewPostsPopup posts={posts} />
             <CommandPalette
                 open={paletteOpen}
                 onClose={() => setPaletteOpen(false)}
@@ -2701,10 +2700,7 @@ export default function Blog() {
 
                     <LearningPaths posts={posts} />
 
-                    <ScanYourToolSpotlight />
-
                     <Divider />
-                    <AdSlot />
 
                     <TopicsSection posts={posts} />
 

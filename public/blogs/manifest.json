@@ -1222,7 +1222,8 @@
       "featured": false,
       "seo": {
         "description": "Eight tested AI prompts for marketers covering SEO, product launches, email, social media, customer research, and brand storytelling."
-      }
+      },
+      "noindex": true
     },
     {
       "slug": "genai-developer-2026-hype-reality-pros-cons-students",
@@ -1275,7 +1276,8 @@
       ],
       "date": "2026-08-02",
       "lastModified": "2026-08-02",
-      "featured": false
+      "featured": false,
+      "noindex": true
     },
     {
       "slug": "10-ai-prompts-to-prepare-for-your-next-job-search",
@@ -1304,7 +1306,8 @@
       "seo": {
         "title": "10 AI Prompts for Job Search Prep (2026 Guide)",
         "description": "10 AI prompts for job search prep in 2026: ATS resume, cover letter, LinkedIn optimization, mock interviews, and salary negotiation."
-      }
+      },
+      "noindex": true
     },
     {
       "slug": "every-http-status-code-explained-with-real-examples",
@@ -1495,7 +1498,8 @@
       "seo": {
         "title": "9 Free AI Tools for Developers in 2026 (Verified)",
         "description": "9 genuinely free AI tools for developers in 2026 (no credit card): Ollama, LM Studio, Continue.dev, Groq, Gemini API, Hugging Face & more."
-      }
+      },
+      "noindex": true
     },
     {
       "slug": "learn-to-say-no-workplace-boundaries",

@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Head } from "vite-react-ssg";
 
@@ -22,6 +23,24 @@ const REASONS = [
 ];
 
 export default function Contact() {
+    const [form, setForm] = useState({ name: "", email: "", topic: "Correction", message: "" });
+    const [status, setStatus] = useState({ type: "", text: "" });
+
+    const handleSubmit = (e) => {
+        e.preventDefault();
+        if (!form.name.trim() || !form.email.trim() || !form.message.trim()) {
+            setStatus({ type: "error", text: "Please fill in your name, email address, and message." });
+            return;
+        }
+        const subject = encodeURIComponent(`[veereshbashetti.com] ${form.topic} from ${form.name.trim()}`);
+        const body = encodeURIComponent(`Name: ${form.name.trim()}\nEmail: ${form.email.trim()}\nTopic: ${form.topic}\n\n${form.message.trim()}`);
+        window.location.href = `mailto:${EMAIL}?subject=${subject}&body=${body}`;
+        setStatus({
+            type: "success",
+            text: `Opening your email client to send this message to ${EMAIL}. If it didn't open automatically, you can email me directly below.`,
+        });
+    };
+
     const graph = {
         "@context": "https://schema.org",
         "@type": "ContactPage",
@@ -63,6 +82,7 @@ export default function Contact() {
                     </Link>
                     <nav aria-label="Primary" style={{ display: "flex", gap: 20, fontSize: 14 }}>
                         <Link to="/blog" style={{ color: "#5D534E", textDecoration: "none" }}>Blog</Link>
+                        <Link to="/series" style={{ color: "#5D534E", textDecoration: "none" }}>Series</Link>
                         <Link to="/about" style={{ color: "#5D534E", textDecoration: "none" }}>About</Link>
                         <Link to="/newsletter" style={{ color: "#5D534E", textDecoration: "none" }}>Newsletter</Link>
                         <Link to="/contact" style={{ color: "#1A1612", textDecoration: "none", fontWeight: 600 }}>Contact</Link>
@@ -75,13 +95,107 @@ export default function Contact() {
                 <h1 style={{ fontFamily: "'DM Serif Display', serif", fontSize: "clamp(2rem, 5vw, 3rem)", lineHeight: 1.1, margin: "0 0 20px" }}>
                     Get in touch
                 </h1>
-                <p style={{ fontSize: 17, lineHeight: 1.8, color: "#5D534E", marginBottom: 36 }}>
-                    I'm Veeresh Bashetti, a web developer from Hubballi, Karnataka, India, and I write every guide on this site myself.
-                    The best way to reach me is email. I read every message and usually reply within 2 to 3 working days.
+                <p style={{ fontSize: 17, lineHeight: 1.8, color: "#5D534E", marginBottom: 32 }}>
+                    I&apos;m Veeresh Bashetti, a web developer from Hubballi, Karnataka, India, and I write every guide on this site myself.
+                    Use the form below or email me directly — I read every message and usually reply within 2 to 3 working days.
                 </p>
 
+                {/* Direct Contact Form */}
+                <form
+                    onSubmit={handleSubmit}
+                    style={{ background: "#fff", border: "1px solid #E8E0D5", borderRadius: 16, padding: 24, marginBottom: 32, display: "grid", gap: 16 }}
+                >
+                    <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: 16 }}>
+                        <div>
+                            <label htmlFor="contact-name" style={{ display: "block", fontSize: 13, fontWeight: 600, marginBottom: 6 }}>Your Name</label>
+                            <input
+                                id="contact-name"
+                                type="text"
+                                required
+                                value={form.name}
+                                onChange={(e) => setForm({ ...form, name: e.target.value })}
+                                placeholder="Veeresh"
+                                style={{ width: "100%", padding: "10px 12px", borderRadius: 10, border: "1px solid #D8CFC0", fontSize: 15, background: "#FAF8F4" }}
+                            />
+                        </div>
+                        <div>
+                            <label htmlFor="contact-email" style={{ display: "block", fontSize: 13, fontWeight: 600, marginBottom: 6 }}>Your Email</label>
+                            <input
+                                id="contact-email"
+                                type="email"
+                                required
+                                value={form.email}
+                                onChange={(e) => setForm({ ...form, email: e.target.value })}
+                                placeholder="you@example.com"
+                                style={{ width: "100%", padding: "10px 12px", borderRadius: 10, border: "1px solid #D8CFC0", fontSize: 15, background: "#FAF8F4" }}
+                            />
+                        </div>
+                    </div>
+
+                    <div>
+                        <label htmlFor="contact-topic" style={{ display: "block", fontSize: 13, fontWeight: 600, marginBottom: 6 }}>Reason</label>
+                        <select
+                            id="contact-topic"
+                            value={form.topic}
+                            onChange={(e) => setForm({ ...form, topic: e.target.value })}
+                            style={{ width: "100%", padding: "10px 12px", borderRadius: 10, border: "1px solid #D8CFC0", fontSize: 15, background: "#FAF8F4" }}
+                        >
+                            <option value="Correction">Report a correction / bug</option>
+                            <option value="Topic Request">Suggest a tutorial topic</option>
+                            <option value="Collaboration">Collaboration / Freelance inquiry</option>
+                            <option value="General">General question</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label htmlFor="contact-message" style={{ display: "block", fontSize: 13, fontWeight: 600, marginBottom: 6 }}>Message</label>
+                        <textarea
+                            id="contact-message"
+                            rows={4}
+                            required
+                            value={form.message}
+                            onChange={(e) => setForm({ ...form, message: e.target.value })}
+                            placeholder="Include the article URL if you are reporting a correction..."
+                            style={{ width: "100%", padding: "10px 12px", borderRadius: 10, border: "1px solid #D8CFC0", fontSize: 15, background: "#FAF8F4", resize: "vertical" }}
+                        />
+                    </div>
+
+                    {status.text && (
+                        <p
+                            role="status"
+                            style={{
+                                margin: 0,
+                                fontSize: 14,
+                                padding: "10px 14px",
+                                borderRadius: 10,
+                                background: status.type === "error" ? "#FEE2E2" : "#ECFDF5",
+                                color: status.type === "error" ? "#991B1B" : "#065F46",
+                            }}
+                        >
+                            {status.text}
+                        </p>
+                    )}
+
+                    <button
+                        type="submit"
+                        style={{
+                            justifySelf: "start",
+                            background: "#1A1612",
+                            color: "#FAF8F4",
+                            border: "none",
+                            borderRadius: 999,
+                            padding: "12px 24px",
+                            fontSize: 14,
+                            fontWeight: 600,
+                            cursor: "pointer",
+                        }}
+                    >
+                        Send Message →
+                    </button>
+                </form>
+
                 <div style={{ background: "#fff", border: "1px solid #E8E0D5", borderRadius: 16, padding: 24, marginBottom: 40 }}>
-                    <p style={{ fontSize: 13, textTransform: "uppercase", letterSpacing: "0.08em", color: "#8C7E74", margin: "0 0 6px" }}>Email</p>
+                    <p style={{ fontSize: 13, textTransform: "uppercase", letterSpacing: "0.08em", color: "#8C7E74", margin: "0 0 6px" }}>Direct Email</p>
                     <a href={`mailto:${EMAIL}`} style={{ fontSize: 20, fontWeight: 600, color: "#1A1612" }}>{EMAIL}</a>
                     <p style={{ fontSize: 14, color: "#8C7E74", margin: "16px 0 0" }}>
                         Also on <a href={GITHUB} target="_blank" rel="noopener noreferrer" style={{ color: "#1A1612" }}>GitHub</a> and{" "}
