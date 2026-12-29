@@ -63,7 +63,7 @@ export default function SeriesContinueToast({ posts = [] }) {
     return (
         <aside
             aria-label="Continue reading series"
-            className="fixed top-20 left-4 sm:left-6 z-40 max-w-[310px] w-[calc(100vw-2rem)] bg-white/95 backdrop-blur-md border border-[#EAE3D2] rounded-2xl shadow-[0_14px_34px_-12px_rgba(26,22,18,0.22)] p-3.5 transition-all duration-300"
+            className="fixed top-20 right-4 sm:right-6 z-40 max-w-[310px] w-[calc(100vw-2rem)] bg-white/95 backdrop-blur-md border border-[#EAE3D2] rounded-2xl shadow-[0_14px_34px_-12px_rgba(26,22,18,0.22)] p-3.5 transition-all duration-300"
         >
             <div className="flex items-start justify-between gap-2">
                 <Link

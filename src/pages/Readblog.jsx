@@ -2896,7 +2896,7 @@ export default function ReadBlog() {
         {readToast && (
           <aside
             aria-label="Article completed"
-            className="fixed top-20 left-4 sm:left-6 z-40 max-w-[300px] w-[calc(100vw-2rem)] rounded-2xl border p-3.5 shadow-lg backdrop-blur-md flex items-center justify-between gap-3"
+            className="fixed top-20 right-4 sm:right-6 z-40 max-w-[300px] w-[calc(100vw-2rem)] rounded-2xl border p-3.5 shadow-lg backdrop-blur-md flex items-center justify-between gap-3"
             style={{
               background: dark ? "rgba(22,20,18,0.95)" : "rgba(255,255,255,0.95)",
               borderColor: dark ? "rgba(255,255,255,0.1)" : "#EAE3D2",
