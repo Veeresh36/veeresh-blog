@@ -2547,17 +2547,17 @@ export default function ReadBlog() {
   const [readToast, setReadToast] = useState(false);
 
   useEffect(() => {
-    if (slug && post && progress >= 80) {
+    if (slug && fm?.title && content && progress >= 80) {
       markSlugRead(slug);
       try {
         const key = `read-toast:${slug}`;
         if (!sessionStorage.getItem(key)) {
           sessionStorage.setItem(key, "1");
-          setReadToast(true);
+          queueMicrotask(() => setReadToast(true));
         }
       } catch { /* ignore */ }
     }
-  }, [slug, post, progress]);
+  }, [slug, fm, content, progress]);
 
   useEffect(() => {
     if (!readToast) return;

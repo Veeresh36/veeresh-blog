@@ -26,14 +26,17 @@ export default function SeriesContinueToast({ posts = [] }) {
         for (const s of seriesList) {
             const { readCount, nextPart } = getSeriesProgress(s, readSet);
             if (readCount > 0 && readCount < s.publishedCount && nextPart) {
-                setResumeTarget({
+                const target = {
                     seriesTitle: s.title,
                     seriesSlug: s.slug,
                     readCount,
                     total: s.total,
                     nextPart,
-                });
-                const showTimer = setTimeout(() => setVisible(true), 800);
+                };
+                const showTimer = setTimeout(() => {
+                    setResumeTarget(target);
+                    setVisible(true);
+                }, 800);
                 const hideTimer = setTimeout(() => setVisible(false), 10000);
                 return () => {
                     clearTimeout(showTimer);
