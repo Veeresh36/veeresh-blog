@@ -43,6 +43,16 @@ jobs:
           test -f dist/robots.txt
           test -f dist/series.html || test -f dist/series/index.html
           ! grep -q "Loading content..." dist/index.html
+          grep -Fq '<meta name="google-adsense-account" content="ca-pub-1349373945527283">' dist/index.html
+          grep -Fq 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1349373945527283' dist/index.html
+          SAMPLE_POST=$(find dist/blog -maxdepth 2 -name '*.html' | head -n 1)
+          echo "Checking sample post: $SAMPLE_POST"
+          grep -Fq '<meta name="google-adsense-account" content="ca-pub-1349373945527283">' "$SAMPLE_POST"
+          grep -Fq 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1349373945527283' "$SAMPLE_POST"
+          echo "=== dist/index.html <head> ==="
+          sed -n '/<head>/,/<\/head>/p' dist/index.html
+          echo "=== $SAMPLE_POST <head> ==="
+          sed -n '/<head>/,/<\/head>/p' "$SAMPLE_POST"
           echo "All SSG output and SEO checks passed."
 
   vercel-deploy:
