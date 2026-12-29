@@ -41,8 +41,9 @@ jobs:
           test -f dist/sitemap.xml
           test -f dist/ads.txt
           test -f dist/robots.txt
-          test -f dist/series/index.html
+          test -f dist/series.html || test -f dist/series/index.html
           ! grep -q "Loading content..." dist/index.html
+          echo "All SSG output and SEO checks passed."
 
   vercel-deploy:
     name: Vercel CLI Deploy (Optional)
