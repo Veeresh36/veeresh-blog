@@ -1,5 +1,6 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
+import { getReadSlugs, getSeriesProgress } from "../utils/seriesProgress.js";
 
 const PlaylistIcon = () => (
     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -13,8 +14,15 @@ const PlaylistIcon = () => (
 
 export default function SeriesPlaylistCard({ series }) {
     const [imgErr, setImgErr] = useState(false);
+    const [readSet, setReadSet] = useState(() => new Set());
+
+    useEffect(() => {
+        setReadSet(getReadSlugs());
+    }, []);
+
     if (!series) return null;
 
+    const { readCount, nextPart } = getSeriesProgress(series, readSet);
     const isComplete = series.publishedCount >= series.total;
     const countLabel = isComplete
         ? `${series.publishedCount} ${series.publishedCount === 1 ? "part" : "parts"}`
@@ -118,8 +126,10 @@ export default function SeriesPlaylistCard({ series }) {
                         />
                     </div>
                     <div className="pt-1 flex items-center justify-between">
-                        <span className="text-[0.72rem] font-medium truncate" style={{ color: "#8A7D73" }}>
-                            Starts with Part {series.firstPart?.series?.part || 1}
+                        <span className="text-[0.72rem] font-medium truncate" style={{ color: readCount > 0 ? "#059669" : "#8A7D73" }}>
+                            {readCount > 0
+                                ? `${readCount}/${series.publishedCount} read · Next: Part ${nextPart?.series?.part || 1}`
+                                : `Starts with Part ${series.firstPart?.series?.part || 1}`}
                         </span>
                         <span className="text-[0.78rem] font-bold inline-flex items-center gap-1" style={{ color: "#E60023" }}>
                             View playlist

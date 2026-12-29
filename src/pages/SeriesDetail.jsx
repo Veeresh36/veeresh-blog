@@ -3,6 +3,7 @@ import { Link, useParams, useLoaderData } from "react-router-dom";
 import SEO from "../components/SEO.jsx";
 import SeriesPlaylistCard from "../components/SeriesPlaylistCard.jsx";
 import { groupSeriesFromPosts } from "../utils/seriesData.js";
+import { getReadSlugs, getSeriesProgress } from "../utils/seriesProgress.js";
 
 const ACCENT = "#E60023";
 
@@ -35,10 +36,12 @@ export default function SeriesDetail() {
     const [manifest, setManifest] = useState(() => loaderData || null);
     const [loading, setLoading] = useState(() => !loaderData);
     const [order, setOrder] = useState("asc"); // "asc" = Part 1 -> N (playlist order)
+    const [readSet, setReadSet] = useState(() => new Set());
 
     useEffect(() => {
         window.scrollTo({ top: 0, left: 0, behavior: "instant" });
         setOrder("asc");
+        setReadSet(getReadSlugs());
     }, [seriesSlug]);
 
     useEffect(() => {
@@ -234,16 +237,25 @@ export default function SeriesDetail() {
 
                                     {/* Action Buttons */}
                                     <div className="flex flex-col sm:flex-row lg:flex-col gap-2.5 pt-1">
-                                        {series.firstPart && (
-                                            <Link
-                                                to={`/blog/${series.firstPart.slug}`}
-                                                className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-[#1A1612] hover:bg-[#E60023] text-[#FAF9F5] text-[0.84rem] font-semibold transition-colors duration-200"
-                                                style={{ textDecoration: "none" }}
-                                            >
-                                                <PlayIcon />
-                                                <span>Start with Part {series.firstPart.series?.part || 1}</span>
-                                            </Link>
-                                        )}
+                                        {(() => {
+                                            const { readCount, nextPart } = getSeriesProgress(series, readSet);
+                                            const targetPart = readCount > 0 && nextPart ? nextPart : series.firstPart;
+                                            if (!targetPart) return null;
+                                            return (
+                                                <Link
+                                                    to={`/blog/${targetPart.slug}`}
+                                                    className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-[#1A1612] hover:bg-[#E60023] text-[#FAF9F5] text-[0.84rem] font-semibold transition-colors duration-200"
+                                                    style={{ textDecoration: "none" }}
+                                                >
+                                                    <PlayIcon />
+                                                    <span>
+                                                        {readCount > 0
+                                                            ? `Continue with Part ${targetPart.series?.part || 1}`
+                                                            : `Start with Part ${targetPart.series?.part || 1}`}
+                                                    </span>
+                                                </Link>
+                                            );
+                                        })()}
 
                                         {series.latestPart && series.latestPart.slug !== series.firstPart?.slug && (
                                             <Link
@@ -337,6 +349,14 @@ export default function SeriesDetail() {
                                                                 style={{ background: "#E6002312", color: ACCENT }}
                                                             >
                                                                 Latest
+                                                            </span>
+                                                        )}
+                                                        {readSet.has(part.slug) && (
+                                                            <span
+                                                                className="px-2 py-0.5 rounded-full text-[0.6rem] font-bold uppercase tracking-wider"
+                                                                style={{ background: "#ECFDF5", color: "#059669" }}
+                                                            >
+                                                                ✓ Read
                                                             </span>
                                                         )}
                                                     </div>

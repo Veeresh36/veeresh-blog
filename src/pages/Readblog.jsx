@@ -8,7 +8,8 @@ import remarkGfm from "remark-gfm";
 import rehypeHighlight from "rehype-highlight";
 import NotFound from "./NotFound";
 import NewsletterSubscribe from "../components/NewsletterSubscribe.jsx";
-import SeriesBox from "../components/SeriesBox.jsx";
+import SeriesBox, { SeriesUpNextBanner } from "../components/SeriesBox.jsx";
+import { markSlugRead } from "../utils/seriesProgress.js";
 import InteractiveCodeBlock from "../components/InteractiveCodeBlock.jsx";
 import GeminiListenButton from "../components/GeminiListenButton.jsx";
 
@@ -2546,6 +2547,7 @@ export default function ReadBlog() {
   useEffect(() => {
     if (!slug) return;
     window.scrollTo({ top: 0, behavior: "instant" });
+    markSlugRead(slug);
 
     if (loaderData && !initialPost) return;
 
@@ -2866,6 +2868,10 @@ export default function ReadBlog() {
               </div>
             </aside>
           </div>
+
+        <div className="max-w-[1280px] mx-auto px-6">
+          <SeriesUpNextBanner fm={fm} allPosts={allPosts} currentSlug={slug} dark={dark} />
+        </div>
 
         <PrevNextNav allPosts={allPosts} currentSlug={slug} dark={dark} />
 
