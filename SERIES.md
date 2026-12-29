@@ -10,10 +10,10 @@ Each daily scheduled run reads this file + `public/blogs/manifest.json` to publi
 ### Series 1: HTML Beginner to Pro (2026)
 - **seriesSlug:** `html-beginner-to-pro-2026`
 - **seriesTitle:** `HTML Beginner to Pro (2026)`
-- **seriesTotal:** `6`
+- **seriesTotal:** `7`
 - **category:** `tech`
 - **targetAudience:** Complete beginners starting from zero—learning modern HTML5, document structure, semantic markup, forms, accessibility, SEO metadata, and 2026 native HTML features with zero frameworks required.
-- **status:** `completed` (6 of 6 parts published Dec 24–29, 2026)
+- **status:** `active` (Started Dec 24, 2026 — Modern HTML5, Semantic Web, Accessibility & Native 2026 Features)
 
 | Part | Status | Slug / Planned Topic |
 | :--- | :--- | :--- |

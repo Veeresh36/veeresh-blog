@@ -11,7 +11,7 @@ tag: "html"
 emoji: "🌐"
 gradient: "from-[#0B0D12] to-[#2A1208]"
 readingTime: "14 min read"
-meta: "14 min read · 24 December 2026 · HTML Beginner to Pro (Part 1 of 6) · Zero Prerequisites"
+meta: "14 min read · 24 December 2026 · HTML Beginner to Pro (Part 1 of 7) · Zero Prerequisites"
 featured: true
 image: "https://www.veereshbashetti.com/images/html-beginner-to-pro-part-1-2026.webp"
 imageAlt: "What Is HTML — How Browsers Read Web Pages and Document Structure thumbnail featuring Veeresh Bashetti and HTML5"
@@ -21,7 +21,7 @@ canonicalUrl: "https://www.veereshbashetti.com/blog/html-beginner-to-pro-part-1-
 seriesTitle: "HTML Beginner to Pro (2026)"
 seriesSlug: "html-beginner-to-pro-2026"
 seriesPart: 1
-seriesTotal: 6
+seriesTotal: 7
 
 tags:
   - HTML
