@@ -11,7 +11,7 @@ tag: "html"
 emoji: "🏛️"
 gradient: "from-[#041C32] to-[#042940]"
 readingTime: "18 min read"
-meta: "18 min read · 26 December 2026 · HTML Beginner to Pro (Part 3 of 7) · Zero Prerequisites"
+meta: "18 min read · 26 December 2026 · HTML Beginner to Pro (Part 3 of 6) · Zero Prerequisites"
 featured: true
 image: "https://www.veereshbashetti.com/images/html-beginner-to-pro-part-3-2026.webp"
 imageAlt: "Semantic HTML5 Explained — Header, Nav, Main, Article, Section, Aside and Footer thumbnail featuring Veeresh Bashetti"
@@ -21,7 +21,7 @@ canonicalUrl: "https://www.veereshbashetti.com/blog/html-beginner-to-pro-part-3-
 seriesTitle: "HTML Beginner to Pro (2026)"
 seriesSlug: "html-beginner-to-pro-2026"
 seriesPart: 3
-seriesTotal: 7
+seriesTotal: 6
 
 tags:
   - HTML

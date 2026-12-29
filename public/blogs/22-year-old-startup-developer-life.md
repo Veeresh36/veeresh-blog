@@ -6,7 +6,7 @@ excerpt: "At 22, my bank balance showed -₹400. My startup salary was delayed b
 author: "Veeresh Bashetti"
 date: "2026-05-27"
 lastModified: "2026-05-27"
-category: "Startup Life"
+category: "career"
 tags:
   - Startup Life
   - Software Development

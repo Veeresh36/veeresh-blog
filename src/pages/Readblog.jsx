@@ -381,7 +381,7 @@ function SEOHead({ frontmatter: fm, slug, content = "", morePosts = [] }) {
       itemListElement: [
         { "@type": "ListItem", position: 1, name: "Home", item: BASE_URL },
         { "@type": "ListItem", position: 2, name: "Blog", item: `${BASE_URL}/blog` },
-        ...(fm.category ? [{ "@type": "ListItem", position: 3, name: fm.category, item: `${BASE_URL}/category/${fm.category.toLowerCase().replace(/\s+/g, "-")}` }] : []),
+        ...(fm.category ? [{ "@type": "ListItem", position: 3, name: normalizeCatSlug(fm.category), item: `${BASE_URL}/category/${normalizeCatSlug(fm.category)}` }] : []),
         { "@type": "ListItem", position: fm.category ? 4 : 3, name: fm.title, item: url },
       ],
     },
@@ -747,12 +747,18 @@ const Navbar = ({ dark, toggleDark, incFont, decFont, fontFamily, cycleFontFamil
   );
 };
 
+const normalizeCatSlug = (cat) => {
+  const s = (cat || "tech").toLowerCase().trim().replace(/\s+/g, "-");
+  if (s === "career" || s === "startup-life" || s === "life-lessons" || s === "finance") return "career";
+  return "tech";
+};
+
 const Breadcrumb = ({ category, title, dark }) => (
   <nav className="max-w-[1280px] mx-auto px-6 pt-28 pb-0 flex items-center gap-2 text-xs font-medium flex-wrap" style={{ color: dark ? "rgba(250,248,244,0.65)" : "#9C8E84" }} aria-label="Breadcrumb">
     <Link to="/" className="hover:text-red-500 transition-colors">Home</Link>
     <span>›</span>
     <Link to="/blog" className="hover:text-red-500 transition-colors">Blog</Link>
-    {category && (<><span>›</span><Link to={`/category/${category.toLowerCase().replace(/\s+/g, "-")}`} className="hover:text-red-500 transition-colors capitalize">{category}</Link></>)}
+    {category && (<><span>›</span><Link to={`/category/${normalizeCatSlug(category)}`} className="hover:text-red-500 transition-colors capitalize">{normalizeCatSlug(category)}</Link></>)}
     <span>›</span>
     <span className="truncate max-w-[180px]" style={{ color: dark ? "rgba(250,248,244,0.7)" : "#3D3530" }}>{title}</span>
   </nav>
@@ -765,10 +771,10 @@ const ArticleHeader = ({ fm, readTime, dark, onBookmark, bookmarked, streak, vie
   return (
     <header className="max-w-[1280px] mx-auto px-6 pt-7" style={{ animation: "fadeUp 0.65s ease forwards" }}>
       {fm.category && (
-        <Link to={`/category/${fm.category.toLowerCase().replace(/\s+/g, "-")}`}
+        <Link to={`/category/${normalizeCatSlug(fm.category)}`}
           className="inline-block text-[0.7rem] font-bold tracking-[0.1em] uppercase px-3 py-1.5 rounded-full mb-5 cursor-pointer transition-all duration-200"
           style={{ background: "#E600230F", color: "#E60023", border: "1px solid #E6002322" }}>
-          {fm.category}
+          {normalizeCatSlug(fm.category)}
         </Link>
       )}
 
@@ -919,7 +925,7 @@ const GoogleAd = ({
     return () => ro.disconnect();
   }, [slot, showAds]);
 
-  if (!showAds) return null;
+  if (!showAds || true) return null;
   if (!slot) return <AdSlot dark={dark} height={height} label={label || "Ad Space"} className={className} />;
 
   return (
@@ -1422,7 +1428,7 @@ const AuthorBioBlock = ({
               {!imgFailed ? (
                 <img
                   src="/images/veeresh-about-blink.gif"
-                  alt={name}
+                  alt={name || "Veeresh Bashetti — Author portrait"}
                   width={126}
                   height={148}
                   onError={() => setImgFailed(true)}
@@ -2982,11 +2988,13 @@ export default function ReadBlog() {
                   Practical Python, Django, React, SQL &amp; AI guides for beginner developers. Based in Hubballi, India.
                 </p>
                 <div className="flex items-center gap-3">
-                  <a href={SITE.pinterestUrl} target="_blank" rel="noopener noreferrer"
+                  <a href={AUTHOR_SOCIALS.github} target="_blank" rel="noopener noreferrer"
                     className="w-9 h-9 rounded-full flex items-center justify-center transition-all duration-200 hover:scale-110 hover:opacity-90"
                     style={{ background: "#E60023", color: "#fff" }}
-                    aria-label="Pinterest">
-                    <PinterestIcon size={15} />
+                    aria-label="GitHub">
+                    <svg viewBox="0 0 24 24" fill="currentColor" width={15} height={15} aria-hidden="true">
+                      <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12Z" />
+                    </svg>
                   </a>
                   <a href={`mailto:${SITE.email}`}
                     className="w-9 h-9 rounded-full flex items-center justify-center transition-all duration-200 hover:scale-110 hover:opacity-90"

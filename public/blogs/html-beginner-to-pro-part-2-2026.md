@@ -11,7 +11,7 @@ tag: "html"
 emoji: "🏷️"
 gradient: "from-[#061826] to-[#0B2545]"
 readingTime: "16 min read"
-meta: "16 min read · 25 December 2026 · HTML Beginner to Pro (Part 2 of 7) · Zero Prerequisites"
+meta: "16 min read · 25 December 2026 · HTML Beginner to Pro (Part 2 of 6) · Zero Prerequisites"
 featured: true
 image: "https://www.veereshbashetti.com/images/html-beginner-to-pro-part-2-2026.gif"
 imageAlt: "Essential HTML Tags — Headings, Paragraphs, Links, Lists, Images and File Paths thumbnail featuring Veeresh Bashetti"
@@ -21,7 +21,7 @@ canonicalUrl: "https://www.veereshbashetti.com/blog/html-beginner-to-pro-part-2-
 seriesTitle: "HTML Beginner to Pro (2026)"
 seriesSlug: "html-beginner-to-pro-2026"
 seriesPart: 2
-seriesTotal: 7
+seriesTotal: 6
 
 tags:
   - HTML
@@ -604,7 +604,7 @@ Here is a complete, real-world HTML snippet combining semantic headings, rich te
   <!-- Semantic Description List for Metadata -->
   <dl style="display: grid; grid-template-columns: 120px 1fr; gap: 0.5rem; font-size: 0.875rem; margin: 1rem 0;">
     <dt style="font-weight: 600; color: #1F2937;">Series</dt>
-    <dd style="margin: 0; color: #4B5563;">HTML Beginner to Pro (Part 2 of 7)</dd>
+    <dd style="margin: 0; color: #4B5563;">HTML Beginner to Pro (Part 2 of 6)</dd>
 
     <dt style="font-weight: 600; color: #1F2937;">Prerequisites</dt>
     <dd style="margin: 0; color: #4B5563;">Zero frameworks, plain HTML5</dd>

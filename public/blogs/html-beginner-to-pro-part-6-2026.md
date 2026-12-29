@@ -11,7 +11,7 @@ tag: "html"
 emoji: "🏷️"
 gradient: "from-[#0B1026] to-[#1B0E24]"
 readingTime: "19 min read"
-meta: "19 min read · 29 December 2026 · HTML Beginner to Pro (Part 6 of 7) · Zero Prerequisites"
+meta: "19 min read · 29 December 2026 · HTML Beginner to Pro (Part 6 of 6) · Zero Prerequisites"
 featured: true
 image: "https://www.veereshbashetti.com/images/html-beginner-to-pro-part-6-2026.webp"
 imageAlt: "HTML Head, Meta Tags & Technical SEO Explained thumbnail featuring Veeresh Bashetti"
@@ -21,7 +21,7 @@ canonicalUrl: "https://www.veereshbashetti.com/blog/html-beginner-to-pro-part-6-
 seriesTitle: "HTML Beginner to Pro (2026)"
 seriesSlug: "html-beginner-to-pro-2026"
 seriesPart: 6
-seriesTotal: 7
+seriesTotal: 6
 
 tags:
   - HTML

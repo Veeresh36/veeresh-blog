@@ -73,10 +73,10 @@ export const routes = [
                                 seo: {
                                     title: entry.seo?.title || entry.title,
                                     description: entry.seo?.description || entry.description,
-                                    ...(entry.noindex ? { robots: "noindex, follow" } : {}),
                                     ...fm.seo,
                                     ...(entry.seo?.title ? { title: entry.seo.title } : {}),
                                     ...(entry.seo?.description ? { description: entry.seo.description } : {}),
+                                    ...(entry.noindex ? { robots: "noindex, nofollow" } : {}),
                                 },
                             },
                         },

@@ -29,6 +29,31 @@
       "permanent": true
     },
     {
+      "source": "/category/series",
+      "destination": "/series",
+      "permanent": true
+    },
+    {
+      "source": "/category/startup-life",
+      "destination": "/category/career",
+      "permanent": true
+    },
+    {
+      "source": "/category/html",
+      "destination": "/category/tech",
+      "permanent": true
+    },
+    {
+      "source": "/category/web-development",
+      "destination": "/category/tech",
+      "permanent": true
+    },
+    {
+      "source": "/category/architecture",
+      "destination": "/category/tech",
+      "permanent": true
+    },
+    {
       "source": "/blog/ben-martin-fleece-hoodie-review",
       "destination": "/blog",
       "permanent": true
