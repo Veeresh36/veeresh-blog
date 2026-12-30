@@ -23,8 +23,9 @@
 - [Privacy Policy](https://www.veereshbashetti.com/privacy-policy)
 - [Terms](https://www.veereshbashetti.com/terms)
 
-## Guides (43)
+## Guides (44)
 
+- [Modern Native HTML in 2026: <dialog>, popover, <details>, inert & Accessibility Best Practices (Beginner to Pro · Part 7)](https://www.veereshbashetti.com/blog/html-beginner-to-pro-part-7-2026): Complete the HTML Beginner to Pro series by mastering modern native HTML in 2026: <dialog> modals, the Popover API, exclusive <details name> accordions, the inert attribute, and practical ARIA accessibility.
 - [HTML Head, Meta Tags & Technical SEO Explained: Open Graph, Canonical URLs, Favicons & Structured Data (Beginner to Pro · Part 6)](https://www.veereshbashetti.com/blog/html-beginner-to-pro-part-6-2026): Master everything inside HTML <head> in 2026: charset, viewport, title and meta descriptions, canonical URLs, Open Graph social cards, modern favicons, and JSON-LD structured data.
 - [HTML Tables, Media & Embeds Explained: <table>, <video>, <audio>, <picture> & Responsive Images (Beginner to Pro · Part 5)](https://www.veereshbashetti.com/blog/html-beginner-to-pro-part-5-2026): Master HTML tables, responsive images with <picture> and srcset, native <video> and <audio> with captions, and secure <iframe> embeds without hurting Core Web Vitals.
 - [HTML Forms & Input Validation Explained: Controls, Native Constraints & Accessible UX (Beginner to Pro · Part 4)](https://www.veereshbashetti.com/blog/html-beginner-to-pro-part-4-2026): Master modern HTML forms and zero-JavaScript input validation: learn input types, <label>, <fieldset>, native constraint validation, CSS :user-invalid, FormData, and WCAG accessibility standards.

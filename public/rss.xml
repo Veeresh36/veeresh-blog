@@ -5,8 +5,16 @@
   <link>https://www.veereshbashetti.com</link>
   <description>Practical Python, Django, React and SQL guides for beginner developers.</description>
   <language>en-in</language>
-  <lastBuildDate>Tue, 29 Dec 2026 00:00:00 GMT</lastBuildDate>
+  <lastBuildDate>Wed, 30 Dec 2026 00:00:00 GMT</lastBuildDate>
   <atom:link href="https://www.veereshbashetti.com/rss.xml" rel="self" type="application/rss+xml"/>
+
+  <item>
+    <title>Modern Native HTML in 2026: &lt;dialog&gt;, popover, &lt;details&gt;, inert &amp; Accessibility Best Practices (Beginner to Pro · Part 7)</title>
+    <link>https://www.veereshbashetti.com/blog/html-beginner-to-pro-part-7-2026</link>
+    <guid>https://www.veereshbashetti.com/blog/html-beginner-to-pro-part-7-2026</guid>
+    <pubDate>Wed, 30 Dec 2026 00:00:00 GMT</pubDate>
+    <description>Complete the HTML Beginner to Pro series by mastering modern native HTML in 2026: &lt;dialog&gt; modals, the Popover API, exclusive &lt;details name&gt; accordions, the inert attribute, and practical ARIA accessibility.</description>
+  </item>
 
   <item>
     <title>HTML Head, Meta Tags &amp; Technical SEO Explained: Open Graph, Canonical URLs, Favicons &amp; Structured Data (Beginner to Pro · Part 6)</title>
@@ -238,14 +246,6 @@
     <guid>https://www.veereshbashetti.com/blog/do-frontend-developers-need-dsa-12-concepts-worth-learning</guid>
     <pubDate>Fri, 02 Oct 2026 00:00:00 GMT</pubDate>
     <description>Do frontend developers need DSA? Yes, but not all of it. Learn 12 concepts that show up in real UI work, with JavaScript code, free videos and a study order.</description>
-  </item>
-
-  <item>
-    <title>React State Explained: 12 Rules Every Developer Should Know (2026)</title>
-    <link>https://www.veereshbashetti.com/blog/react-state-12-things-every-developer-should-know</link>
-    <guid>https://www.veereshbashetti.com/blog/react-state-12-things-every-developer-should-know</guid>
-    <pubDate>Thu, 01 Oct 2026 00:00:00 GMT</pubDate>
-    <description>React state explained in 12 rules: keep state local, derive instead of store, treat updates as immutable, and know when to use useReducer or Context.</description>
   </item>
 </channel>
 </rss>

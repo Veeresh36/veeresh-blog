@@ -1,6 +1,45 @@
 {
   "posts": [
     {
+      "slug": "html-beginner-to-pro-part-7-2026",
+      "title": "Modern Native HTML in 2026: <dialog>, popover, <details>, inert & Accessibility Best Practices (Beginner to Pro · Part 7)",
+      "description": "Complete the HTML Beginner to Pro series by mastering modern native HTML in 2026: <dialog> modals, the Popover API, exclusive <details name> accordions, the inert attribute, and practical ARIA accessibility.",
+      "excerpt": "In the Part 7 finale of HTML Beginner to Pro (2026), replace bloated JavaScript UI libraries with native HTML primitives: <dialog> modals, zero-JS popover menus, exclusive <details> accordions, inert focus management, and real-world ARIA rules.",
+      "author": "Veeresh Bashetti",
+      "date": "2026-12-30",
+      "lastModified": "2026-12-30",
+      "category": "tech",
+      "tag": "html",
+      "emoji": "✨",
+      "gradient": "from-[#2A060B] to-[#4A140B]",
+      "readingTime": "18 min read",
+      "meta": "18 min read · 30 December 2026 · HTML Beginner to Pro (Part 7 of 7 · Finale) · Zero Prerequisites",
+      "featured": true,
+      "image": "https://www.veereshbashetti.com/images/html-beginner-to-pro-part-7-2026.gif",
+      "imageAlt": "Modern Native HTML in 2026 thumbnail featuring Veeresh Bashetti",
+      "series": {
+        "slug": "html-beginner-to-pro-2026",
+        "title": "HTML Beginner to Pro (2026)",
+        "part": 7,
+        "total": 7
+      },
+      "tags": [
+        "HTML",
+        "HTML5",
+        "Dialog Element",
+        "Popover API",
+        "Accessibility",
+        "ARIA",
+        "Web Standards",
+        "Zero JavaScript",
+        "2026"
+      ],
+      "seo": {
+        "title": "Modern Native HTML in 2026: <dialog>, Popover API, <details>, inert & ARIA",
+        "description": "Learn modern native HTML in 2026: build accessible modals with <dialog>, zero-JS tooltips and menus with popover, exclusive accordions with <details name>, and lock background UI with inert."
+      }
+    },
+    {
       "slug": "html-beginner-to-pro-part-6-2026",
       "title": "HTML Head, Meta Tags & Technical SEO Explained: Open Graph, Canonical URLs, Favicons & Structured Data (Beginner to Pro · Part 6)",
       "description": "Master everything inside HTML <head> in 2026: charset, viewport, title and meta descriptions, canonical URLs, Open Graph social cards, modern favicons, and JSON-LD structured data.",

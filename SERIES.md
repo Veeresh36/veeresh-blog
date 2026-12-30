@@ -13,7 +13,7 @@ Each daily scheduled run reads this file + `public/blogs/manifest.json` to publi
 - **seriesTotal:** `7`
 - **category:** `tech`
 - **targetAudience:** Complete beginners starting from zero—learning modern HTML5, document structure, semantic markup, forms, accessibility, SEO metadata, and 2026 native HTML features with zero frameworks required.
-- **status:** `active` (Started Dec 24, 2026 — Modern HTML5, Semantic Web, Accessibility & Native 2026 Features)
+- **status:** `completed` (Dec 24 – Dec 30, 2026 — All 7 parts published)
 
 | Part | Status | Slug / Planned Topic |
 | :--- | :--- | :--- |
@@ -23,7 +23,7 @@ Each daily scheduled run reads this file + `public/blogs/manifest.json` to publi
 | 4 | `published` | `html-beginner-to-pro-part-4-2026` — HTML Forms & Input Validation Explained: Controls, Native Constraints & Accessible UX |
 | 5 | `published` | `html-beginner-to-pro-part-5-2026` — HTML Tables, Media & Embeds Explained: `<table>`, `<video>`, `<audio>`, `<picture>` & Responsive Images |
 | 6 | `published` | `html-beginner-to-pro-part-6-2026` — HTML Head, Meta Tags & Technical SEO Explained: Open Graph, Canonical URLs, Favicons & Structured Data |
-| 7 | `pending` | Modern Native HTML in 2026: `<dialog>`, `popover`, `<details>`, `inert`, ARIA & Accessibility Best Practices |
+| 7 | `published` | `html-beginner-to-pro-part-7-2026` — Modern Native HTML in 2026: `<dialog>`, `popover`, `<details>`, `inert`, ARIA & Accessibility Best Practices |
 
 ### Queued Post (Publish Immediately After Series 1 — All 7 Parts Completed)
 - **Slug:** `prompt-engineering-for-developers-guide-2026`
