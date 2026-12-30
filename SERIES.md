@@ -25,10 +25,15 @@ Each daily scheduled run reads this file + `public/blogs/manifest.json` to publi
 | 6 | `published` | `html-beginner-to-pro-part-6-2026` — HTML Head, Meta Tags & Technical SEO Explained: Open Graph, Canonical URLs, Favicons & Structured Data |
 | 7 | `published` | `html-beginner-to-pro-part-7-2026` — Modern Native HTML in 2026: `<dialog>`, `popover`, `<details>`, `inert`, ARIA & Accessibility Best Practices |
 
-### Queued Post (Publish Immediately After Series 1 — All 7 Parts Completed)
+### Priority Post for Dec 31, 2026 (User Requested)
+- **Slug:** `build-zero-js-interactive-website-native-html-2026`
+- **Title:** `Building a Zero-Library Interactive Website with Modern Native HTML (2026): Complete Code, Live Output & How It Works`
+- **Status:** `requested-for-dec-31` (User explicitly requested on Dec 30, 2026: publish a dedicated blog post on Dec 31, 2026 combining `<dialog>`, `popover="auto"` / `popover="manual"`, `<details name="...">`, `inert`, `@starting-style`, and `aria-live="polite"` into one complete, well-structured, premium interactive website with labeled **How It Looks**, **How It Works**, and full copyable HTML/CSS/JS code. Remember: NO line inside any fenced code block may start with `## `.)
+
+### Queued Post (Publish After Priority Post)
 - **Slug:** `prompt-engineering-for-developers-guide-2026`
 - **Title:** `Prompt Engineering for Developers in 2026: Structured Outputs, Reasoning Budgets & Production Patterns`
-- **Status:** `queued` (Removed from live site on Dec 28, 2026; saved in `.github/queued-posts/` — move `.md` back to `public/blogs/` and `.webp` to `public/images/`, update its `date`/`lastModified` to publish date, prepend to `public/blogs/manifest.json`, and regenerate sitemap/RSS once Part 7 is published.)
+- **Status:** `queued` (Removed from live site on Dec 28, 2026; saved in `.github/queued-posts/` — move `.md` back to `public/blogs/` and `.webp` to `public/images/`, update its `date`/`lastModified` to publish date, prepend to `public/blogs/manifest.json`, and regenerate sitemap/RSS.)
 
 ---
 
