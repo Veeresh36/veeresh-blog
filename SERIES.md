@@ -26,9 +26,9 @@ Each daily scheduled run reads this file + `public/blogs/manifest.json` to publi
 | 7 | `published` | `html-beginner-to-pro-part-7-2026` — Modern Native HTML in 2026: `<dialog>`, `popover`, `<details>`, `inert`, ARIA & Accessibility Best Practices |
 
 ### Priority Post for Dec 31, 2026 (User Requested)
-- **Slug:** `build-zero-js-interactive-website-native-html-2026`
-- **Title:** `Building a Zero-Library Interactive Website with Modern Native HTML (2026): Complete Code, Live Output & How It Works`
-- **Status:** `requested-for-dec-31` (User explicitly requested on Dec 30, 2026: publish a dedicated blog post on Dec 31, 2026 combining `<dialog>`, `popover="auto"` / `popover="manual"`, `<details name="...">`, `inert`, `@starting-style`, and `aria-live="polite"` into one complete, well-structured, premium interactive website with labeled **How It Looks**, **How It Works**, and full copyable HTML/CSS/JS code. Remember: NO line inside any fenced code block may start with `## `.)
+- **Slug:** `build-full-html-series-capstone-website-2026`
+- **Title:** `Building a Complete Website Using All 7 Parts of HTML Beginner to Pro (2026): Full Code, Live Output & How It Works`
+- **Status:** `requested-for-dec-31` (User explicitly requested on Dec 30, 2026: publish a dedicated blog post on Dec 31, 2026 combining **ALL 7 parts** of the HTML Beginner to Pro series—Part 1 Document Structure, Part 2 Essential Tags/Links/Lists, Part 3 Semantic Landmarks, Part 4 Forms & `:user-invalid`/`<datalist>`, Part 5 Accessible `<table>` & `<figure>`, Part 6 `<head>` SEO/Canonical/OG/JSON-LD, and Part 7 `<dialog>`, `popover="auto"`/`"manual"`, `<details name>`, `inert`, and `aria-live`—into one complete, well-structured, premium interactive website with labeled **How It Looks**, **How It Works**, and full copyable HTML/CSS/JS code. Remember: NO line inside any fenced code block may start with `## `.)
 
 ### Queued Post (Publish After Priority Post)
 - **Slug:** `prompt-engineering-for-developers-guide-2026`
