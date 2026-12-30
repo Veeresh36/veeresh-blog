@@ -26,14 +26,17 @@ Each daily scheduled run reads this file + `public/blogs/manifest.json` to publi
 | 7 | `published` | `html-beginner-to-pro-part-7-2026` — Modern Native HTML in 2026: `<dialog>`, `popover`, `<details>`, `inert`, ARIA & Accessibility Best Practices |
 
 ### Priority Post for Dec 31, 2026 (User Requested)
-- **Slug:** `build-full-html-series-capstone-website-2026`
-- **Title:** `Building a Complete Website Using All 7 Parts of HTML Beginner to Pro (Zero CSS, Pure HTML5): Full Code & How It Works`
-- **Status:** `requested-for-dec-31` (User explicitly requested and approved on Dec 30, 2026: publish a dedicated blog post on Dec 31, 2026 building a real-world **Veeresh Studio** website using **100% pure HTML5 and ZERO CSS**—combining **ALL 7 parts** of the HTML Beginner to Pro series: Part 1 Document Structure, Part 2 Essential Tags/Links/Lists/`<dl>`, Part 3 Semantic Landmarks, Part 4 `<form>`/`<fieldset>`/`<datalist>`/`<select>`, Part 5 Accessible `<table>` + `<figure>`/`<picture>`, Part 6 `<head>` SEO/Canonical/OG/JSON-LD, and Part 7 `<dialog>` + `formnovalidate`, `popover="auto"`/`"manual"`, `<details name>`, `inert`, and `aria-live`—with clear breakdowns of how each part looks and works, plus full copyable HTML code. Remember: NO line inside any fenced code block may start with `## `.)
+- **Slug:** `ai-coding-languages-python-vs-javascript-2026`
+- **Title:** `AI Coding in 2026: Python vs JavaScript — Which Language Should You Use for AI Agents, APIs & Web Apps?`
+- **Status:** `requested-for-dec-31` (User explicitly requested on Dec 30, 2026: publish a dedicated AI coding & programming languages post on Dec 31, 2026 comparing **Python vs JavaScript (Node.js/JSX)** for AI coding in 2026—covering why AI coding models/agents perform differently across languages, real working code examples in both Python and JavaScript for LLM APIs/structured outputs/tool-calling, benchmarks/ecosystem differences, and a clear decision guide for web & AI developers.)
 
-### Queued Post (Publish After Priority Post)
-- **Slug:** `prompt-engineering-for-developers-guide-2026`
-- **Title:** `Prompt Engineering for Developers in 2026: Structured Outputs, Reasoning Budgets & Production Patterns`
-- **Status:** `queued` (Removed from live site on Dec 28, 2026; saved in `.github/queued-posts/` — move `.md` back to `public/blogs/` and `.webp` to `public/images/`, update its `date`/`lastModified` to publish date, prepend to `public/blogs/manifest.json`, and regenerate sitemap/RSS.)
+### Queued Posts (Publish After Dec 31 Priority Post)
+1. **Slug:** `build-full-html-series-capstone-website-2026`
+   - **Title:** `Building a Complete Website Using All 7 Parts of HTML Beginner to Pro (Zero CSS, Pure HTML5): Full Code & How It Works`
+   - **Status:** `queued` (Moved from Dec 31 to next available slot after Dec 31 AI coding post: build a real-world **Veeresh Studio** website using **100% pure HTML5 and ZERO CSS** combining all 7 parts of the HTML Beginner to Pro series. Remember: NO line inside any fenced code block may start with `## `.)
+2. **Slug:** `prompt-engineering-for-developers-guide-2026`
+   - **Title:** `Prompt Engineering for Developers in 2026: Structured Outputs, Reasoning Budgets & Production Patterns`
+   - **Status:** `queued` (Removed from live site on Dec 28, 2026; saved in `.github/queued-posts/` — move `.md` back to `public/blogs/` and `.webp` to `public/images/`, update its `date`/`lastModified` to publish date, prepend to `public/blogs/manifest.json`, and regenerate sitemap/RSS.)
 
 ---
 
