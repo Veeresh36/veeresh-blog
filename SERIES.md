@@ -27,8 +27,8 @@ Each daily scheduled run reads this file + `public/blogs/manifest.json` to publi
 
 ### Priority Post for Dec 31, 2026 (User Requested)
 - **Slug:** `build-full-html-series-capstone-website-2026`
-- **Title:** `Building a Complete Website Using All 7 Parts of HTML Beginner to Pro (2026): Full Code, Live Output & How It Works`
-- **Status:** `requested-for-dec-31` (User explicitly requested on Dec 30, 2026: publish a dedicated blog post on Dec 31, 2026 combining **ALL 7 parts** of the HTML Beginner to Pro series—Part 1 Document Structure, Part 2 Essential Tags/Links/Lists, Part 3 Semantic Landmarks, Part 4 Forms & `:user-invalid`/`<datalist>`, Part 5 Accessible `<table>` & `<figure>`, Part 6 `<head>` SEO/Canonical/OG/JSON-LD, and Part 7 `<dialog>`, `popover="auto"`/`"manual"`, `<details name>`, `inert`, and `aria-live`—into one complete, well-structured, premium interactive website with labeled **How It Looks**, **How It Works**, and full copyable HTML/CSS/JS code. Remember: NO line inside any fenced code block may start with `## `.)
+- **Title:** `Building a Complete Website Using All 7 Parts of HTML Beginner to Pro (Zero CSS, Pure HTML5): Full Code & How It Works`
+- **Status:** `requested-for-dec-31` (User explicitly requested and approved on Dec 30, 2026: publish a dedicated blog post on Dec 31, 2026 building a real-world **Veeresh Studio** website using **100% pure HTML5 and ZERO CSS**—combining **ALL 7 parts** of the HTML Beginner to Pro series: Part 1 Document Structure, Part 2 Essential Tags/Links/Lists/`<dl>`, Part 3 Semantic Landmarks, Part 4 `<form>`/`<fieldset>`/`<datalist>`/`<select>`, Part 5 Accessible `<table>` + `<figure>`/`<picture>`, Part 6 `<head>` SEO/Canonical/OG/JSON-LD, and Part 7 `<dialog>` + `formnovalidate`, `popover="auto"`/`"manual"`, `<details name>`, `inert`, and `aria-live`—with clear breakdowns of how each part looks and works, plus full copyable HTML code. Remember: NO line inside any fenced code block may start with `## `.)
 
 ### Queued Post (Publish After Priority Post)
 - **Slug:** `prompt-engineering-for-developers-guide-2026`
