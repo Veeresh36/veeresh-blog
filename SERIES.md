@@ -26,9 +26,9 @@ Each daily scheduled run reads this file + `public/blogs/manifest.json` to publi
 | 7 | `published` | `html-beginner-to-pro-part-7-2026` — Modern Native HTML in 2026: `<dialog>`, `popover`, `<details>`, `inert`, ARIA & Accessibility Best Practices |
 
 ### Priority Post for Dec 31, 2026 (User Requested)
-- **Slug:** `ai-coding-languages-python-vs-javascript-2026`
-- **Title:** `AI Coding in 2026: Python vs JavaScript — Which Language Should You Use for AI Agents, APIs & Web Apps?`
-- **Status:** `requested-for-dec-31` (User explicitly requested on Dec 30, 2026: publish a dedicated AI coding & programming languages post on Dec 31, 2026 comparing **Python vs JavaScript (Node.js/JSX)** for AI coding in 2026—covering why AI coding models/agents perform differently across languages, real working code examples in both Python and JavaScript for LLM APIs/structured outputs/tool-calling, benchmarks/ecosystem differences, and a clear decision guide for web & AI developers.)
+- **Slug:** `build-your-own-ai-coding-language-2026`
+- **Title:** `How to Build Your Own AI Coding Language (DSL & Interpreter) from Scratch in JavaScript & Python (2026)`
+- **Status:** `requested-for-dec-31` (User explicitly requested on Dec 30, 2026: NOT a "vs" comparison post—instead, a hands-on deep-dive on **building your own coding language / DSL and interpreter from scratch** and pairing it with AI code generation: lexer/tokenizer, recursive-descent parser & AST, sandboxed evaluator/interpreter in plain JavaScript and Python, plus how to constrain an LLM with structured schemas/grammars so AI reliably writes valid code in your custom language without arbitrary code-execution risks.)
 
 ### Queued Posts (Publish After Dec 31 Priority Post)
 1. **Slug:** `build-full-html-series-capstone-website-2026`
