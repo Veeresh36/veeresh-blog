@@ -33,13 +33,7 @@ jobs:
         run: npm run lint
 
       - name: Build production SSG site
-        run: |
-          set -o pipefail
-          npm run build 2>&1 | tee /tmp/build.log || {
-            ERR=$(tail -n 25 /tmp/build.log | tr '\n' ' ')
-            echo "::error title=SSGBuildError::$ERR"
-            exit 1
-          }
+        run: npm run build
 
       - name: Verify SSG output & SEO essentials
         run: |

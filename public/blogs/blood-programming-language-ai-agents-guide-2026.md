@@ -66,13 +66,13 @@ seo:
     image: "https://www.veereshbashetti.com/images/blood-programming-language-ai-agents-guide-2026.webp"
 
 takeaways:
-  - What Blood is and why Anomaly (the team behind OpenCode) created a new systems language in late 2026.
-  - The core friction AI coding agents face with existing languages like Rust, TypeScript, and C++.
-  - How Blood achieves ~0.2s incremental feedback loops with `blood check` and store-backed caching.
-  - The token-saving developer CLI: `blood map` and `blood show` for agentic symbol discovery without dumping huge files.
-  - Memory safety without a garbage collector and without Rust's complex lifetime annotations (`'a`).
-  - WebAssembly first-class support and Anomaly's experimental zero-JS frontend web framework.
-  - Realistic pre-alpha caveats: what's missing, breaking changes, and why you shouldn't ship production apps before 1.0.
+  - "What Blood is and why Anomaly (the team behind OpenCode) created a new systems language in late 2026."
+  - "The core friction AI coding agents face with existing languages like Rust, TypeScript, and C++."
+  - "How Blood achieves sub-second (~0.2s) incremental feedback loops with blood check and store-backed caching."
+  - "The token-saving developer CLI: blood map and blood show for agentic symbol discovery without dumping huge files."
+  - "Memory safety without a garbage collector and without Rust's complex lifetime annotations ('a)."
+  - "WebAssembly first-class support and Anomaly's experimental zero-JS frontend web framework."
+  - "Realistic pre-alpha caveats: what's missing, breaking changes, and why you shouldn't ship production apps before 1.0."
 
 faqs:
   - q: "What is the Blood programming language?"
