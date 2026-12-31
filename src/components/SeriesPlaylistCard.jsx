@@ -32,26 +32,26 @@ export default function SeriesPlaylistCard({ series }) {
         <Link
             to={`/series/${series.slug}`}
             aria-label={`Open ${series.title} series playlist (${countLabel})`}
-            className="group relative flex flex-col pt-4 focus-visible:outline-2 focus-visible:outline-[#E60023] focus-visible:outline-offset-4 rounded-2xl"
+            className="group relative flex flex-col pt-4 focus-visible:outline-2 focus-visible:outline-[#E60023] focus-visible:outline-offset-4 rounded-2xl transition-transform duration-300 ease-out hover:-translate-y-1"
             style={{ textDecoration: "none" }}
         >
             {/* YouTube-style stacked multi-cards behind the main thumbnail */}
             <div className="relative w-full">
                 <div
                     aria-hidden="true"
-                    className="absolute -top-3 inset-x-5 h-5 rounded-t-xl border transition-transform duration-300 ease-out group-hover:-translate-y-1"
-                    style={{ background: "#D8CFC0", borderColor: "#C9BEA9" }}
+                    className="absolute -top-3.5 inset-x-6 h-5 rounded-t-2xl border transition-all duration-300 ease-out group-hover:-translate-y-0.5"
+                    style={{ background: "#E2DACB", borderColor: "#CFC4B0" }}
                 />
                 <div
                     aria-hidden="true"
-                    className="absolute -top-1.5 inset-x-2.5 h-5 rounded-t-xl border transition-transform duration-300 ease-out group-hover:-translate-y-0.5"
-                    style={{ background: "#EAE3D2", borderColor: "#D8CFC0" }}
+                    className="absolute -top-1.5 inset-x-3 h-5 rounded-t-2xl border transition-all duration-300 ease-out"
+                    style={{ background: "#EFE9DD", borderColor: "#DDD3C1" }}
                 />
 
                 {/* Main cover thumbnail */}
                 <div
-                    className="relative z-10 aspect-video w-full overflow-hidden rounded-t-2xl border border-b-0 bg-[#1A1612]"
-                    style={{ borderColor: "#EAE3D2" }}
+                    className="relative z-10 aspect-video w-full overflow-hidden rounded-t-2xl border border-b-0 bg-[#14110E]"
+                    style={{ borderColor: "#E4DDD0" }}
                 >
                     {series.coverImage && !imgErr ? (
                         <img
@@ -61,7 +61,7 @@ export default function SeriesPlaylistCard({ series }) {
                             height={360}
                             loading="lazy"
                             onError={() => setImgErr(true)}
-                            className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+                            className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                         />
                     ) : (
                         <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-[#1A1612] to-[#3B2E26] text-4xl">
@@ -69,14 +69,21 @@ export default function SeriesPlaylistCard({ series }) {
                         </div>
                     )}
 
+                    {/* Subtle bottom vignette for crisp badge contrast */}
+                    <div
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-x-0 bottom-0 h-16"
+                        style={{ background: "linear-gradient(to top, rgba(20,17,14,0.65), transparent)" }}
+                    />
+
                     {/* YouTube-style dark playlist count badge */}
-                    <div className="absolute bottom-2.5 right-2.5 z-20 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#1A1612]/88 backdrop-blur-sm text-[#FAF8F4] text-[0.72rem] font-semibold tracking-wide shadow-md border border-white/10">
+                    <div className="absolute bottom-2.5 right-2.5 z-20 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#14110E]/88 backdrop-blur-md text-[#FAF8F4] text-[0.72rem] font-semibold tracking-wide shadow-md border border-white/15">
                         <PlaylistIcon />
                         <span>{countLabel}</span>
                     </div>
 
                     {/* Top-left series status pill */}
-                    <div className="absolute top-2.5 left-2.5 z-20 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#1A1612]/80 backdrop-blur-sm text-[#FAF8F4] text-[0.62rem] font-bold uppercase tracking-widest border border-white/10">
+                    <div className="absolute top-2.5 left-2.5 z-20 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#14110E]/82 backdrop-blur-md text-[#FAF8F4] text-[0.62rem] font-bold uppercase tracking-widest border border-white/15">
                         <span className={`w-1.5 h-1.5 rounded-full ${isComplete ? "bg-emerald-400" : "bg-[#E60023]"}`} />
                         <span>{isComplete ? "Complete Series" : "Ongoing Series"}</span>
                     </div>
@@ -85,8 +92,8 @@ export default function SeriesPlaylistCard({ series }) {
 
             {/* Card body */}
             <div
-                className="relative z-10 flex-1 flex flex-col justify-between gap-4 p-5 bg-white rounded-b-2xl border transition-all duration-300 group-hover:border-[#1A1612] group-hover:shadow-[0_18px_38px_-18px_rgba(26,22,18,0.18)]"
-                style={{ borderColor: "#EAE3D2" }}
+                className="relative z-10 flex-1 flex flex-col justify-between gap-4 p-5 bg-white rounded-b-2xl border transition-all duration-300 group-hover:border-[#1A1612] group-hover:shadow-[0_20px_40px_-18px_rgba(26,22,18,0.2)]"
+                style={{ borderColor: "#E4DDD0" }}
             >
                 <div className="space-y-2">
                     <div className="flex items-center justify-between gap-2 text-[0.68rem] font-semibold uppercase tracking-wider" style={{ color: "#8A7D73" }}>

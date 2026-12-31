@@ -305,15 +305,15 @@ export default function SeriesDetail() {
                                             style={{ borderColor: "#EAE3D2", textDecoration: "none" }}
                                         >
                                             {/* Episode Index + Thumbnail */}
-                                            <div className="flex items-center gap-3 sm:gap-3.5 w-full sm:w-auto flex-shrink-0">
+                                            <div className="flex items-center gap-3.5 w-full sm:w-auto flex-shrink-0">
                                                 <span
-                                                    className="w-7 text-center font-display text-lg font-bold flex-shrink-0"
-                                                    style={{ color: "#8A7D73" }}
+                                                    className="hidden sm:flex w-8 h-8 rounded-full items-center justify-center font-display text-sm font-bold flex-shrink-0 transition-colors duration-200 group-hover:bg-[#E60023] group-hover:text-white"
+                                                    style={{ background: "#F5F1E8", color: "#5C534A" }}
                                                 >
                                                     {String(partNum).padStart(2, "0")}
                                                 </span>
 
-                                                <div className="relative flex-1 min-w-0 sm:flex-none sm:w-44 aspect-video rounded-xl overflow-hidden border bg-[#1A1612]" style={{ borderColor: "#EAE3D2" }}>
+                                                <div className="relative w-full sm:w-48 aspect-video rounded-xl overflow-hidden border bg-[#1A1612] shadow-xs" style={{ borderColor: "#EAE3D2" }}>
                                                     {part.image ? (
                                                         <img
                                                             src={part.image}
@@ -328,8 +328,8 @@ export default function SeriesDetail() {
                                                             {part.emoji || "📝"}
                                                         </div>
                                                     )}
-                                                    <span className="absolute bottom-1.5 right-1.5 px-2 py-0.5 rounded bg-[#1A1612]/85 text-[#FAF8F4] text-[0.62rem] font-bold">
-                                                        Part {partNum}
+                                                    <span className="absolute top-2 left-2 sm:top-auto sm:left-auto sm:bottom-1.5 sm:right-1.5 px-2 py-0.5 rounded-md bg-[#1A1612]/88 backdrop-blur-xs text-[#FAF8F4] text-[0.62rem] font-bold tracking-wide border border-white/10">
+                                                        Part {String(partNum).padStart(2, "0")}
                                                     </span>
                                                 </div>
                                             </div>
