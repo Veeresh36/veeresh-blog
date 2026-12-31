@@ -2563,6 +2563,29 @@ export default function ReadBlog() {
 
                 <KeyTakeawaysBox takeaways={fm.takeaways} dark={dark} />
 
+                {tocItems.length > 0 && (
+                  <details className="lg:hidden my-6 rounded-2xl border overflow-hidden" style={{ background: dark ? "rgba(255,255,255,0.03)" : "#FFFFFF", borderColor: border }}>
+                    <summary className="px-4 py-3 text-[0.78rem] font-bold uppercase tracking-[0.1em] cursor-pointer select-none flex items-center justify-between" style={{ color: dark ? "#FAF8F4" : "#1A1612" }}>
+                      <span>On this page · {tocItems.length} sections</span>
+                      <span aria-hidden="true" style={{ color: "#E60023", fontSize: "0.72rem" }}>Jump ↓</span>
+                    </summary>
+                    <ol className="px-4 pb-3 pt-1 space-y-1.5 list-none m-0" style={{ borderTop: `1px solid ${border}` }}>
+                      {tocItems.map((item, idx) => (
+                        <li key={item.id}>
+                          <a
+                            href={`#${item.id}`}
+                            className="block py-1 text-[0.84rem] no-underline transition-colors hover:text-[#E60023]"
+                            style={{ color: dark ? "rgba(250,248,244,0.8)" : "#4A433C" }}
+                          >
+                            <span className="font-semibold mr-1.5" style={{ color: "#E60023" }}>{idx + 1}.</span>
+                            {item.label.replace(/^\d+\.\s+/, "")}
+                          </a>
+                        </li>
+                      ))}
+                    </ol>
+                  </details>
+                )}
+
                 <ArticleBody content={content} dark={dark} tocItems={tocItems}
                   roadmap={fm.roadmap} roadmapTitle={fm.roadmapTitle} />
 

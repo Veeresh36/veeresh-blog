@@ -1,30 +1,17 @@
 @import "tailwindcss";
 @import "highlight.js/styles/github-dark.css";
 
-
-/* ── Pinterest shelf padding fix ── */
-.pin-shelf-track {
-    padding-left: 24px;
-    padding-right: 24px;
+/* ── Global Accessibility & Reduced Motion ── */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 2px solid #E60023;
+    outline-offset: 2px;
 }
 
-@media (min-width: 1368px) {
-    .pin-shelf-track {
-        padding-left: calc((100vw - 1320px) / 2 + 24px);
-    }
-}
-
-/* ── Pinterest shelf: hide scrollbar + left padding ── */
-.pin-shelf-track::-webkit-scrollbar {
-    display: none;
-}
-
-.pin-shelf-track {
-    padding-left: 24px;
-}
-
-@media (min-width: 1368px) {
-    .pin-shelf-track {
-        padding-left: calc((100vw - 1320px) / 2 + 24px);
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
     }
 }

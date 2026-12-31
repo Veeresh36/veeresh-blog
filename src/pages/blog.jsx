@@ -886,7 +886,7 @@ const Hero = ({
                 style={{ background: "radial-gradient(circle, rgba(201,168,76,0.11) 0%, transparent 68%)" }}
             />
 
-            <div className="pt-[118px] pb-[92px] px-6 max-w-[1320px] mx-auto grid grid-cols-1 lg:grid-cols-[1.05fr_0.95fr] gap-12 lg:gap-14 items-center relative z-10">
+            <div className="pt-[92px] sm:pt-[118px] pb-[56px] sm:pb-[92px] px-5 sm:px-6 max-w-[1320px] mx-auto grid grid-cols-1 lg:grid-cols-[1.05fr_0.95fr] gap-10 lg:gap-14 items-center relative z-10">
                 <div>
                     {/* Animated status pill */}
                     <div className="relative overflow-hidden inline-flex items-center gap-2 bg-[#F2EDE4] border border-[#E8E0D5] rounded-full px-4 py-1.5 text-xs font-bold text-[#8C7E74] uppercase tracking-widest mb-6 animate-fadeUp delay-100">

@@ -474,6 +474,8 @@ export default function AllBlogs() {
 
   const [query, setQuery] = useState(searchParams.get("q") || "");
   const [activeCategory, setActiveCategory] = useState(searchParams.get("cat") || "All");
+  const [formatFilter, setFormatFilter] = useState("all");
+  const [readFilter, setReadFilter] = useState("all");
   const [sort, setSort] = useState("latest");
   const [viewMode, setViewMode] = useState("grid");
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
@@ -511,6 +513,15 @@ export default function AllBlogs() {
   const filtered = useMemo(() => {
     let result = [...posts];
     if (activeCategory !== "All") result = result.filter((p) => p.category === activeCategory);
+    if (formatFilter === "series") result = result.filter((p) => Boolean(p.series?.slug));
+    else if (formatFilter === "standalone") result = result.filter((p) => !p.series?.slug);
+    if (readFilter !== "all") {
+      result = result.filter((p) => {
+        const mins = parseInt(String(p.readingTime || ""), 10);
+        if (!Number.isFinite(mins)) return readFilter === "quick";
+        return readFilter === "quick" ? mins < 12 : mins >= 15;
+      });
+    }
     const q = deferredQuery.trim().toLowerCase();
     if (q) {
       result = result.filter((p) =>
@@ -523,9 +534,9 @@ export default function AllBlogs() {
     if (sort === "latest") result.sort((a, b) => new Date(b.date) - new Date(a.date));
     else if (sort === "az") result.sort((a, b) => a.title.localeCompare(b.title));
     return result;
-  }, [posts, deferredQuery, activeCategory, sort]);
+  }, [posts, deferredQuery, activeCategory, formatFilter, readFilter, sort]);
 
-  const isDefaultView = !deferredQuery.trim() && activeCategory === "All" && sort === "latest" && viewMode === "grid";
+  const isDefaultView = !deferredQuery.trim() && activeCategory === "All" && formatFilter === "all" && readFilter === "all" && sort === "latest" && viewMode === "grid";
   const featured = isDefaultView ? filtered[0] : null;
   const rest = featured ? filtered.slice(1) : filtered;
   const visible = rest.slice(0, visibleCount);
@@ -534,17 +545,19 @@ export default function AllBlogs() {
   const clearFilters = useCallback(() => {
     setQuery("");
     setActiveCategory("All");
+    setFormatFilter("all");
+    setReadFilter("all");
     setSort("latest");
   }, []);
 
-  const filterKey = `${deferredQuery}|${activeCategory}|${sort}`;
+  const filterKey = `${deferredQuery}|${activeCategory}|${formatFilter}|${readFilter}|${sort}`;
   const [prevFilterKey, setPrevFilterKey] = useState(filterKey);
   if (prevFilterKey !== filterKey) {
     setPrevFilterKey(filterKey);
     setVisibleCount(PAGE_SIZE);
   }
 
-  const filtersActive = query || activeCategory !== "All";
+  const filtersActive = query || activeCategory !== "All" || formatFilter !== "all" || readFilter !== "all";
 
   return (
     <>
@@ -585,20 +598,30 @@ export default function AllBlogs() {
 
         {/* Sticky filter bar */}
         <div className="ab-bar">
-          <div style={{ maxWidth: 1320, margin: "0 auto", padding: "10px 24px", display: "flex", alignItems: "center", gap: 14 }}>
-            <div className="ab-chips" style={{ flex: 1 }} role="tablist" aria-label="Filter by category">
+          <div style={{ maxWidth: 1320, margin: "0 auto", padding: "10px 24px", display: "flex", alignItems: "center", gap: 12, flexWrap: "wrap" }}>
+            <div className="ab-chips" style={{ flex: 1, minWidth: 200 }} role="tablist" aria-label="Filter by category">
               {categories.map(([cat, n]) => (
                 <button key={cat} type="button" role="tab" aria-selected={activeCategory === cat} className={`ab-chip ${activeCategory === cat ? "on" : ""}`} onClick={() => setActiveCategory(cat)}>
                   {cat}<small>{n}</small>
                 </button>
               ))}
             </div>
-            <div style={{ display: "flex", alignItems: "center", gap: 10, flexShrink: 0 }}>
+            <div style={{ display: "flex", alignItems: "center", gap: 8, flexShrink: 0, flexWrap: "wrap" }}>
               {filtersActive && (
                 <button type="button" onClick={clearFilters} className="ab-chip" style={{ color: "#E60023", borderColor: "#FFD0D8", background: "#FFF0F2" }}>
                   <CloseIcon size={11} /> Clear
                 </button>
               )}
+              <select className="ab-select" value={formatFilter} onChange={(e) => setFormatFilter(e.target.value)} aria-label="Filter by format">
+                <option value="all">All Formats</option>
+                <option value="series">Series</option>
+                <option value="standalone">Standalone</option>
+              </select>
+              <select className="ab-select" value={readFilter} onChange={(e) => setReadFilter(e.target.value)} aria-label="Filter by read time">
+                <option value="all">Any Length</option>
+                <option value="quick">Quick (&lt;12m)</option>
+                <option value="deep">Deep Dive (15m+)</option>
+              </select>
               <select className="ab-select" value={sort} onChange={(e) => setSort(e.target.value)} aria-label="Sort posts">
                 <option value="latest">Latest</option>
                 <option value="az">A – Z</option>
