@@ -184,8 +184,8 @@ const sections = [
                     },
                     {
                         name: "Google AdSense",
-                        description: "Displays advertisements. Google may use cookies to serve relevant ads.",
-                        link: "https://policies.google.com/privacy",
+                        description: "Third-party vendor using cookies to serve ads based on prior visits. Opt out anytime via Google Ads Settings (adssettings.google.com).",
+                        link: "https://adssettings.google.com",
                     },
                     {
                         name: "Supabase",
@@ -198,6 +198,11 @@ const sections = [
                         link: "https://buttondown.com/legal/privacy",
                     },
                 ],
+            },
+            {
+                type: "text",
+                value:
+                    "Google AdSense & Personalized Advertising — Third-party vendors, including Google, use cookies to serve ads based on your prior visits to this website or other websites. Google's use of advertising cookies enables it and its partners to serve ads based on your visit to veereshbashetti.com and/or other sites on the Internet. You may opt out of personalized advertising by visiting Google Ads Settings (https://adssettings.google.com) or AboutAds (https://www.aboutads.info/choices/), or by adjusting your Cookie Settings in the site footer.",
             },
             {
                 type: "text",
