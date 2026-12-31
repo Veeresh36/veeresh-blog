@@ -32,11 +32,11 @@ export default function SeriesPlaylistCard({ series }) {
         <Link
             to={`/series/${series.slug}`}
             aria-label={`Open ${series.title} series playlist (${countLabel})`}
-            className="group relative flex flex-col pt-3.5 focus-visible:outline-2 focus-visible:outline-[#E60023] focus-visible:outline-offset-4 rounded-2xl"
+            className="group relative flex flex-col pt-4 focus-visible:outline-2 focus-visible:outline-[#E60023] focus-visible:outline-offset-4 rounded-2xl"
             style={{ textDecoration: "none" }}
         >
             {/* YouTube-style stacked multi-cards behind the main thumbnail */}
-            <div className="relative">
+            <div className="relative w-full">
                 <div
                     aria-hidden="true"
                     className="absolute -top-3 inset-x-5 h-5 rounded-t-xl border transition-transform duration-300 ease-out group-hover:-translate-y-1"

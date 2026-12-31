@@ -305,7 +305,7 @@ export default function SeriesDetail() {
                                             style={{ borderColor: "#EAE3D2", textDecoration: "none" }}
                                         >
                                             {/* Episode Index + Thumbnail */}
-                                            <div className="flex items-center gap-3 sm:gap-3.5 flex-shrink-0">
+                                            <div className="flex items-center gap-3 sm:gap-3.5 w-full sm:w-auto flex-shrink-0">
                                                 <span
                                                     className="w-7 text-center font-display text-lg font-bold flex-shrink-0"
                                                     style={{ color: "#8A7D73" }}
@@ -313,7 +313,7 @@ export default function SeriesDetail() {
                                                     {String(partNum).padStart(2, "0")}
                                                 </span>
 
-                                                <div className="relative w-full sm:w-44 aspect-video rounded-xl overflow-hidden border bg-[#1A1612] flex-shrink-0" style={{ borderColor: "#EAE3D2" }}>
+                                                <div className="relative flex-1 min-w-0 sm:flex-none sm:w-44 aspect-video rounded-xl overflow-hidden border bg-[#1A1612]" style={{ borderColor: "#EAE3D2" }}>
                                                     {part.image ? (
                                                         <img
                                                             src={part.image}
