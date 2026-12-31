@@ -80,14 +80,14 @@ const MoonIcon = () => <Icon d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"
 // HOOKS
 // ═══════════════════════════════════════════════
 function useDarkMode() {
-    const [dark, setDark] = useState(() => {
-        if (typeof window !== "undefined") {
-            const stored = localStorage.getItem("blog-theme");
-            if (stored) return stored === "dark";
-            return window.matchMedia("(prefers-color-scheme: dark)").matches;
+    const [dark, setDark] = useState(false);
+    useEffect(() => {
+        const stored = localStorage.getItem("blog-theme");
+        const preferred = stored ? stored === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+        if (preferred) {
+            queueMicrotask(() => setDark(true));
         }
-        return false;
-    });
+    }, []);
     useEffect(() => {
         document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
         localStorage.setItem("blog-theme", dark ? "dark" : "light");

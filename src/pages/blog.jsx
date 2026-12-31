@@ -151,7 +151,7 @@ function useCountUp(target, duration = 1800, start = false) {
             if (!startTime) startTime = timestamp;
             const progress = Math.min((timestamp - startTime) / duration, 1);
             const eased = 1 - Math.pow(1 - progress, 3);
-            setCount(Math.floor(eased * target));
+            setCount(progress >= 1 ? target : Math.round(eased * target));
             if (progress < 1) requestAnimationFrame(step);
         };
         requestAnimationFrame(step);
@@ -949,7 +949,7 @@ const Hero = ({
                             started={statsVisible}
                         />
                         <AnimatedStat
-                            num={`${categoriesCount}+`}
+                            num={String(categoriesCount)}
                             label="Categories"
                             started={statsVisible}
                         />

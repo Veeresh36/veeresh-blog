@@ -79,11 +79,14 @@ function computeStats(posts) {
 }
 
 function useDarkMode() {
-  const [dark, setDark] = useState(() => {
-    if (typeof window === "undefined") return false;
+  const [dark, setDark] = useState(false);
+  useEffect(() => {
     const s = localStorage.getItem("blog-theme");
-    return s ? s === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
-  });
+    const preferred = s ? s === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+    if (preferred) {
+      queueMicrotask(() => setDark(true));
+    }
+  }, []);
   useEffect(() => {
     document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
     localStorage.setItem("blog-theme", dark ? "dark" : "light");
