@@ -28,7 +28,7 @@ Each daily scheduled run reads this file + `public/blogs/manifest.json` to publi
 ### Priority Post for Dec 31, 2026 (User Requested)
 - **Slug:** `blood-programming-language-ai-agents-guide-2026`
 - **Title:** `Blood Programming Language Explained (2026): Why Anomaly & OpenCode's New Language for AI Coding Agents Is Going Viral`
-- **Status:** `requested-for-dec-31` (User explicitly requested on Dec 30, 2026: write tomorrow's post on **Blood** (`https://github.com/anomalyco/blood`), the viral new open-source programming language from **Anomaly** (the team behind **OpenCode**, introduced by Kit Langton on Dec 22, 2026). Cover what Blood is, why AI coding agents love its ~0.2s incremental `blood check` / `blood test` feedback loop, `blood map` & `blood show` symbol discovery, compile-time ownership without a GC, WebAssembly compilation, explicit service effects / property-based testing / `verify` model checking, real CLI & syntax examples verified from `github.com/anomalyco/blood` docs, and honest pre-alpha caveats (not production-ready before 1.0). Remember: verify all syntax/commands against `github.com/anomalyco/blood` before writing, and NO line inside any fenced code block may start with `## `.)
+- **Status:** `published` (Dec 31, 2026 — Comprehensive guide published covering Blood architecture, 0.2s check loops, symbol discovery for AI agents, no GC, and WebAssembly compilation)
 
 ### Queued Posts (Publish After Dec 31 Priority Post)
 1. **Slug:** `build-full-html-series-capstone-website-2026`

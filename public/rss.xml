@@ -5,8 +5,16 @@
   <link>https://www.veereshbashetti.com</link>
   <description>Practical Python, Django, React and SQL guides for beginner developers.</description>
   <language>en-in</language>
-  <lastBuildDate>Wed, 30 Dec 2026 00:00:00 GMT</lastBuildDate>
+  <lastBuildDate>Thu, 31 Dec 2026 00:00:00 GMT</lastBuildDate>
   <atom:link href="https://www.veereshbashetti.com/rss.xml" rel="self" type="application/rss+xml"/>
+
+  <item>
+    <title>Blood Programming Language Explained (2026): Why Anomaly &amp; OpenCode&apos;s New Language for AI Coding Agents Is Going Viral</title>
+    <link>https://www.veereshbashetti.com/blog/blood-programming-language-ai-agents-guide-2026</link>
+    <guid>https://www.veereshbashetti.com/blog/blood-programming-language-ai-agents-guide-2026</guid>
+    <pubDate>Thu, 31 Dec 2026 00:00:00 GMT</pubDate>
+    <description>Discover why Anomaly&apos;s new Blood programming language exploded past 20,000 GitHub stars: 0.2s check loops, symbol discovery for AI agents, zero GC, lifetime-free memory safety, and native WebAssembly.</description>
+  </item>
 
   <item>
     <title>Modern Native HTML in 2026: &lt;dialog&gt;, popover, &lt;details&gt;, inert &amp; Accessibility Best Practices (Beginner to Pro · Part 7)</title>
@@ -238,14 +246,6 @@
     <guid>https://www.veereshbashetti.com/blog/types-of-apis-and-their-use-cases-explained</guid>
     <pubDate>Fri, 09 Oct 2026 00:00:00 GMT</pubDate>
     <description>Types of APIs explained: Open, Internal and Partner APIs, plus REST, SOAP and GraphQL, with 9 real use cases, JavaScript code and a free video.</description>
-  </item>
-
-  <item>
-    <title>Do Frontend Developers Need DSA? 12 Concepts to Learn (2026)</title>
-    <link>https://www.veereshbashetti.com/blog/do-frontend-developers-need-dsa-12-concepts-worth-learning</link>
-    <guid>https://www.veereshbashetti.com/blog/do-frontend-developers-need-dsa-12-concepts-worth-learning</guid>
-    <pubDate>Fri, 02 Oct 2026 00:00:00 GMT</pubDate>
-    <description>Do frontend developers need DSA? Yes, but not all of it. Learn 12 concepts that show up in real UI work, with JavaScript code, free videos and a study order.</description>
   </item>
 </channel>
 </rss>
