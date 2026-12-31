@@ -1,6 +1,39 @@
 {
   "posts": [
     {
+      "slug": "blood-programming-language-ai-agents-guide-2026",
+      "title": "Blood Programming Language Explained (2026): Why Anomaly & OpenCode's New Language for AI Coding Agents Is Going Viral",
+      "description": "Discover why Anomaly's new Blood programming language exploded past 20,000 GitHub stars: 0.2s check loops, symbol discovery for AI agents, zero GC, lifetime-free memory safety, and native WebAssembly.",
+      "excerpt": "Why did the creators of OpenCode build Blood? A deep dive into the viral new systems language designed for AI coding agents: sub-second check loops, lifetime-free memory safety, token-saving symbol maps, and native WebAssembly.",
+      "author": "Veeresh Bashetti",
+      "date": "2026-12-31",
+      "lastModified": "2026-12-31",
+      "category": "tech",
+      "tag": "ai",
+      "emoji": "🩸",
+      "gradient": "from-[#2A0808] to-[#4D0D14]",
+      "readingTime": "18 min read",
+      "meta": "18 min read · 31 December 2026 · AI Engineering & Systems · Zero Prerequisites",
+      "featured": true,
+      "image": "https://www.veereshbashetti.com/images/blood-programming-language-ai-agents-guide-2026.webp",
+      "imageAlt": "Blood Programming Language Explained featuring Veeresh Bashetti",
+      "tags": [
+        "Blood Language",
+        "AI Coding Agents",
+        "OpenCode",
+        "Anomaly",
+        "Systems Programming",
+        "Rust vs Blood",
+        "WebAssembly",
+        "Developer Tools",
+        "2026"
+      ],
+      "seo": {
+        "title": "Blood Programming Language Explained (2026): Anomaly's AI-First Language",
+        "description": "Deep dive into Blood, the viral open-source language by Anomaly (OpenCode): 0.2s incremental checks, agent-first symbol maps, lifetime-free memory safety & WebAssembly."
+      }
+    },
+    {
       "slug": "html-beginner-to-pro-part-7-2026",
       "title": "Modern Native HTML in 2026: <dialog>, popover, <details>, inert & Accessibility Best Practices (Beginner to Pro · Part 7)",
       "description": "Complete the HTML Beginner to Pro series by mastering modern native HTML in 2026: <dialog> modals, the Popover API, exclusive <details name> accordions, the inert attribute, and practical ARIA accessibility.",

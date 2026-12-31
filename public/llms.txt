@@ -23,8 +23,9 @@
 - [Privacy Policy](https://www.veereshbashetti.com/privacy-policy)
 - [Terms](https://www.veereshbashetti.com/terms)
 
-## Guides (44)
+## Guides (45)
 
+- [Blood Programming Language Explained (2026): Why Anomaly & OpenCode's New Language for AI Coding Agents Is Going Viral](https://www.veereshbashetti.com/blog/blood-programming-language-ai-agents-guide-2026): Discover why Anomaly's new Blood programming language exploded past 20,000 GitHub stars: 0.2s check loops, symbol discovery for AI agents, zero GC, lifetime-free memory safety, and native WebAssembly.
 - [Modern Native HTML in 2026: <dialog>, popover, <details>, inert & Accessibility Best Practices (Beginner to Pro · Part 7)](https://www.veereshbashetti.com/blog/html-beginner-to-pro-part-7-2026): Complete the HTML Beginner to Pro series by mastering modern native HTML in 2026: <dialog> modals, the Popover API, exclusive <details name> accordions, the inert attribute, and practical ARIA accessibility.
 - [HTML Head, Meta Tags & Technical SEO Explained: Open Graph, Canonical URLs, Favicons & Structured Data (Beginner to Pro · Part 6)](https://www.veereshbashetti.com/blog/html-beginner-to-pro-part-6-2026): Master everything inside HTML <head> in 2026: charset, viewport, title and meta descriptions, canonical URLs, Open Graph social cards, modern favicons, and JSON-LD structured data.
 - [HTML Tables, Media & Embeds Explained: <table>, <video>, <audio>, <picture> & Responsive Images (Beginner to Pro · Part 5)](https://www.veereshbashetti.com/blog/html-beginner-to-pro-part-5-2026): Master HTML tables, responsive images with <picture> and srcset, native <video> and <audio> with captions, and secure <iframe> embeds without hurting Core Web Vitals.
