@@ -9,11 +9,11 @@
   <atom:link href="https://www.veereshbashetti.com/rss.xml" rel="self" type="application/rss+xml"/>
 
   <item>
-    <title>Blood Programming Language Explained (2026): Why Anomaly &amp; OpenCode&apos;s New Language for AI Coding Agents Is Going Viral</title>
+    <title>Blood Programming Language Explained (2026): What It Is, How It Works, Installation Guide, Benefits &amp; Technical Differences</title>
     <link>https://www.veereshbashetti.com/blog/blood-programming-language-ai-agents-guide-2026</link>
     <guid>https://www.veereshbashetti.com/blog/blood-programming-language-ai-agents-guide-2026</guid>
     <pubDate>Thu, 31 Dec 2026 00:00:00 GMT</pubDate>
-    <description>Discover why Anomaly&apos;s new Blood programming language exploded past 20,000 GitHub stars: 0.2s check loops, symbol discovery for AI agents, zero GC, lifetime-free memory safety, and native WebAssembly.</description>
+    <description>A balanced 50/50 guide to Anomaly&apos;s Blood programming language: plain-English explanation of what it is and how it works, step-by-step installation guide, real benefits, and technical differences vs Rust, Go, and TypeScript.</description>
   </item>
 
   <item>
