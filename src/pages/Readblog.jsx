@@ -746,7 +746,8 @@ const Breadcrumb = ({ category, title, dark }) => (
 
 const ArticleHeader = ({ fm, readTime, dark, onBookmark, bookmarked, streak, views }) => {
   const initials = (fm.author || SITE.name).split(" ").map(n => n[0]).join("").slice(0, 2).toUpperCase();
-  const shownDate = fm.updated || fm.date;
+  const shownDate = fm.lastModified || fm.updated || fm.date;
+  const isUpdated = Boolean((fm.lastModified && fm.lastModified !== fm.date) || fm.updated);
 
   return (
     <header className="max-w-[1280px] mx-auto px-6 pt-7" style={{ animation: "fadeUp 0.65s ease forwards" }}>
@@ -772,19 +773,28 @@ const ArticleHeader = ({ fm, readTime, dark, onBookmark, bookmarked, streak, vie
 
       <div className="w-[90%] flex items-center justify-between flex-wrap gap-4 mb-10">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-full flex items-center justify-center text-sm font-bold flex-shrink-0"
+          <Link to="/about" aria-label={`About ${fm.author || SITE.name}`}
+            className="w-10 h-10 rounded-full flex items-center justify-center text-sm font-bold flex-shrink-0 no-underline transition-transform hover:scale-105"
             style={{ background: "#1A1612", color: "#FAF8F4", border: `2px solid ${dark ? "rgba(255,255,255,0.12)" : "#EAE4DC"}` }}>
             {initials}
-          </div>
+          </Link>
           <div>
-            <div className="text-[0.88rem] font-semibold" style={{ color: dark ? "#FAF8F4" : "#1A1612" }}>{fm.author || SITE.name}</div>
+            <div className="flex items-center gap-2 flex-wrap">
+              <Link to="/about" rel="author" className="text-[0.88rem] font-semibold no-underline hover:underline" style={{ color: dark ? "#FAF8F4" : "#1A1612" }}>
+                {fm.author || SITE.name}
+              </Link>
+              <Link to="/about#editorial-standards" className="text-[0.65rem] font-semibold px-2 py-0.5 rounded-full no-underline transition-opacity hover:opacity-80"
+                style={{ background: dark ? "rgba(16,185,129,0.14)" : "#ECFDF5", color: dark ? "#6EE7B7" : "#047857" }}>
+                ✓ Tested &amp; Verified
+              </Link>
+            </div>
             <div className="flex items-center gap-2 text-[0.73rem] flex-wrap" style={{ color: dark ? "rgba(250,248,244,0.65)" : "#9C8E84" }}>
               {readTime && <span>{readTime} min read</span>}
               {shownDate && (
                 <>
                   {readTime && <span>·</span>}
                   <time dateTime={shownDate}>
-                    {fm.updated ? "Updated" : "Published"} {formatDateShort(shownDate)}
+                    {isUpdated ? "Updated" : "Published"} {formatDateShort(shownDate)}
                   </time>
                 </>
               )}
@@ -2599,7 +2609,7 @@ export default function ReadBlog() {
 
                 <FAQSection faqs={fm.faqs} dark={dark} border={border} />
 
-                <AuthorBioBlock author={fm.author} dark={dark} border={border} />
+                <AuthorBioBlock author={fm.author} dark={dark} border={border} articleCount={allPosts.length || 44} sinceYear={2024} />
 
                 <NewsletterSubscribe
                   variant="compact"

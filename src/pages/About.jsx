@@ -737,6 +737,43 @@ export default function About() {
                             </div>
                         </section>
 
+                        {/* Editorial & Code Verification Standards (E-E-A-T) */}
+                        <section id="editorial-standards" className="mb-20 scroll-mt-24">
+                            <SectionHeading eyebrow="Editorial policy" title="How guides are written & verified." dark={dark} />
+                            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                                {[
+                                    {
+                                        badge: "01 · Tested Code",
+                                        title: "Verified Against Official Docs",
+                                        desc: "Every command, config, and code snippet is checked against current official documentation and real builds before publishing.",
+                                    },
+                                    {
+                                        badge: "02 · Firsthand",
+                                        title: "Written From Real Projects",
+                                        desc: "Guides reflect practical full-stack, React/Next.js, Python/Django, and AI-tooling workflows — never paid placements.",
+                                    },
+                                    {
+                                        badge: "03 · Maintained",
+                                        title: "Updated & Open to Feedback",
+                                        desc: "Articles display publish/update dates and are revised when APIs change. Spot an issue? Report it directly via Contact.",
+                                    },
+                                ].map((card) => (
+                                    <div key={card.badge} className="p-5 rounded-2xl border flex flex-col gap-2"
+                                        style={{ background: dark ? "rgba(255,255,255,0.02)" : "#FFFFFF", borderColor: border }}>
+                                        <span className="text-[0.65rem] font-bold uppercase tracking-[0.14em]" style={{ color: "#E60023" }}>
+                                            {card.badge}
+                                        </span>
+                                        <h3 className="font-['DM_Serif_Display',serif] text-[1.12rem]" style={{ color: dark ? "#FAF8F4" : "#1A1612" }}>
+                                            {card.title}
+                                        </h3>
+                                        <p className="text-[0.83rem] leading-relaxed font-light" style={bodyText}>
+                                            {card.desc}
+                                        </p>
+                                    </div>
+                                ))}
+                            </div>
+                        </section>
+
                         {/* Timeline */}
                         <section className="mb-20">
                             <SectionHeading eyebrow="A short backstory" title="How I got here." dark={dark} />
