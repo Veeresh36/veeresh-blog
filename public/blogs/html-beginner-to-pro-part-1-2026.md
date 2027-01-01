@@ -335,4 +335,8 @@ Here is the complete roadmap for our **HTML Beginner to Pro (2026)** series:
 6. **Part 6:** HTML Head, Meta Tags & Technical SEO: Open Graph, Canonical URLs, Favicons & Structured Data
 7. **Part 7:** Modern Native HTML in 2026: `<dialog>`, `popover`, `<details>`, `inert`, ARIA & Accessibility Best Practices
 
-In **Part 2**, we will master the core everyday HTML tags—building clean heading hierarchies, creating internal and external links, structuring ordered/unordered lists, and understanding relative vs absolute file paths for images. See you there!
+In **[Part 2: Essential HTML Tags](/blog/html-beginner-to-pro-part-2-2026)**, we will master the core everyday HTML tags—building clean heading hierarchies, creating internal and external links, structuring ordered/unordered lists, and understanding relative vs absolute file paths for images. See you there!
+
+### More Frontend & Web Performance Guides
+- [Core Web Vitals Guide 2026: INP, LCP, and CLS](/blog/core-web-vitals-guide-2026-inp-lcp-cls)
+- [JavaScript ES2026 New Features Guide](/blog/javascript-es2026-new-features-guide)
