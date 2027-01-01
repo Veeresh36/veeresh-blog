@@ -1,8 +1,8 @@
 ---
-title: "BLOOD Programming Language Explained (2026–2027): Architecture, Benchmarks, Install Guide & vs Python, JavaScript, Rust, Go"
+title: "BLOOD Programming Language Explained (2026–2027): Architecture, AI Coding Workflows, Benchmarks & vs Python, JS, Rust, Go"
 slug: "blood-programming-language-ai-agents-guide-2026"
-description: "Fact-checked technical guide to Anomaly's BLOOD programming language (v0.0.30): memory ownership without lifetimes, ~0.2s incremental checks, WebAssembly, AI agent tooling, install steps, pre-alpha security limits, and comparison vs Python, JavaScript, Rust, and Go."
-excerpt: "A technically verified guide to BLOOD—the open-source systems language from Anomaly (OpenCode). Covers memory ownership, compile-time checks, WebAssembly, verified installation (v0.0.30), project-reported benchmarks, pre-alpha security caveats, and BLOOD vs Python, JavaScript, Rust, and Go."
+description: "Authoritative, fact-checked guide to Anomaly's BLOOD programming language (v0.0.30): compiler architecture, memory ownership, AI coding-agent workflows, install guide, benchmark methodology, and comparison vs Python, JavaScript, Rust, and Go."
+excerpt: "A deep, fact-checked developer guide to BLOOD (v0.0.30) from Anomaly and OpenCode: compiler architecture, verified syntax examples, memory ownership, AI-agent tooling, benchmark transparency, pre-alpha security limits, and how it compares to Python, JavaScript, Rust, and Go."
 author: "Veeresh Bashetti"
 date: "2026-12-31"
 lastModified: "2027-01-01"
@@ -10,11 +10,11 @@ category: "tech"
 tag: "ai"
 emoji: "🩸"
 gradient: "from-[#2A0808] to-[#4D0D14]"
-readingTime: "17 min read"
-meta: "17 min read · Updated 1 January 2027 · AI Engineering & Systems · Fact-Checked against v0.0.30"
+readingTime: "19 min read"
+meta: "19 min read · Verified 1 January 2027 · Systems & AI Engineering · Official Source Audit (v0.0.30)"
 featured: true
 image: "https://www.veereshbashetti.com/images/blood-programming-language-ai-agents-guide-2026.webp"
-imageAlt: "BLOOD programming language guide thumbnail featuring Veeresh Bashetti alongside systems and AI coding concepts"
+imageAlt: "BLOOD programming language technical guide cover featuring Veeresh Bashetti"
 authorUrl: "https://www.veereshbashetti.com/about"
 canonicalUrl: "https://www.veereshbashetti.com/blog/blood-programming-language-ai-agents-guide-2026"
 
@@ -26,202 +26,142 @@ tags:
   - Systems Programming
   - Blood vs Rust
   - WebAssembly
-  - Installation Guide
-  - 2026
+  - Compiler Architecture
+  - 2027
 
 seo:
-  title: "BLOOD Programming Language Explained: Guide, Install, Benchmarks & Comparison"
-  description: "Fact-checked guide to Anomaly's BLOOD programming language (v0.0.30): memory ownership, incremental checks, WebAssembly, install guide, pre-alpha limits, and BLOOD vs Python, JS, Rust & Go."
-  focusKeyword: "blood programming language"
+  title: "BLOOD Programming Language (2027): Architecture, AI Agents, Benchmarks & Install"
+  description: "Fact-checked technical guide to Anomaly's BLOOD programming language (v0.0.30): compiler architecture, memory ownership, AI-agent workflow, benchmark methodology, and BLOOD vs Python, JS, Rust & Go."
+  focusKeyword: "BLOOD programming language"
   keywords:
-    - blood programming language
-    - anomaly blood language
-    - blood-lang.org
-    - how to install blood programming language
-    - opencode blood language
-    - blood vs rust python javascript go
-    - blood check blood map blood show
-    - ai coding agents programming language
-    - blood webassembly
+    - BLOOD programming language
+    - BLOOD programming language for AI agents
+    - BLOOD language tutorial
+    - BLOOD vs Rust
+    - AI-first programming language
+    - BLOOD compiler
+    - BLOOD language installation
+    - AI coding agent programming language
   robots: "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
   canonical: "https://www.veereshbashetti.com/blog/blood-programming-language-ai-agents-guide-2026"
   locale: "en_IN"
   inLanguage: "en_IN"
   articleSection: "Technology"
   publishedTime: "2026-12-31T12:00:00+05:30"
-  modifiedTime: "2027-01-01T10:47:00+05:30"
+  modifiedTime: "2027-01-01T10:55:00+05:30"
   og:
     type: "article"
     siteName: "Veeresh Bashetti"
-    title: "BLOOD Programming Language Explained: Architecture, Install & Comparison"
-    description: "Fact-checked technical guide to BLOOD (v0.0.30) by Anomaly: memory ownership, incremental checks, WebAssembly, pre-alpha security caveats, and BLOOD vs Python, JavaScript, Rust, and Go."
+    title: "BLOOD Programming Language (2027): Architecture, AI Agents & Benchmarks"
+    description: "Deep technical guide to BLOOD (v0.0.30) by Anomaly: architecture, verified syntax, ownership, AI-agent tooling, benchmark methodology, and BLOOD vs Python, JS, Rust & Go."
     image: "https://www.veereshbashetti.com/images/blood-programming-language-ai-agents-guide-2026.webp"
-    imageAlt: "BLOOD programming language guide thumbnail featuring Veeresh Bashetti alongside systems and AI coding concepts"
+    imageAlt: "BLOOD programming language technical guide cover featuring Veeresh Bashetti"
     url: "https://www.veereshbashetti.com/blog/blood-programming-language-ai-agents-guide-2026"
   twitter:
     card: "summary_large_image"
     site: "@veeresh_36"
     creator: "@veeresh_36"
-    title: "BLOOD Programming Language Explained: Guide, Install & Comparison"
-    description: "Fact-checked guide to Anomaly's BLOOD language (v0.0.30): ownership, incremental checking, WebAssembly, install guide, and pre-alpha limits."
+    title: "BLOOD Programming Language (2027): Architecture, AI Agents & Benchmarks"
+    description: "Fact-checked technical guide to Anomaly's BLOOD language (v0.0.30): architecture, ownership, AI-agent workflows, benchmark methodology & pre-alpha limits."
     image: "https://www.veereshbashetti.com/images/blood-programming-language-ai-agents-guide-2026.webp"
 
 takeaways:
   - "BLOOD is an MIT-licensed, general-purpose compiled systems programming language by Anomaly (creators of OpenCode), designed for both human developers and AI coding-agent workflows."
-  - "It compiles to native machine code and WebAssembly, checking ownership at compile time with no garbage collector and no explicit lifetime parameters."
-  - "Incremental checking (~0.2s for a one-line edit in BLOOD's own 3.6M-line codebase) and dependency-aware test skipping speed up edit-check-test loops—though full native builds can take longer."
-  - "BLOOD ships CLI inspection tools (blood map, blood show, blood guide) and a SKILL.md manual so coding agents can look up current local signatures instead of guessing APIs."
-  - "Pre-alpha warning (v0.0.30): no backward compatibility before 1.0, ownership checker has known gaps, and pure-BLOOD crypto/TLS packages are unaudited—do not use in production."
+  - "The self-hosting compiler targets native code via LLVM (-O3 in release) and WebAssembly via wasm-ld, using a store-backed incremental cache (~0.2s reported for a 1-line check in BLOOD's own 3.6M-line compiler)."
+  - "Memory safety relies on compile-time ownership checks (borrow, mut, move) and 24-byte stack-inlined buffers without a garbage collector or lifetime parameters—though pre-alpha gaps remain."
+  - "Benchmark transparency matters: Anomaly's v0.0.17 receipts ran on a shared 8-vCPU AMD EPYC cloud VM tagged 'exploratory', and independent tests show startup latency vs. large-file throughput trade-offs."
+  - "Early pre-alpha warning (v0.0.30): no backward compatibility before 1.0, ownership checker has known gaps, and pure-BLOOD crypto/TLS packages are unaudited—do not use in production."
 
 faqs:
   - q: "What is BLOOD programming language?"
-    a: "BLOOD is an open-source (MIT-licensed), general-purpose systems programming language created by Anomaly. It compiles to native machine code and WebAssembly, checks memory ownership at compile time without a garbage collector or lifetime parameters, and includes built-in effect swapping (needs/provide), property testing, model checking, and CLI tooling tailored for AI coding-agent workflows."
+    a: "BLOOD is an open-source (MIT-licensed), general-purpose systems programming language created by Anomaly. It compiles to native machine code and WebAssembly, checks memory ownership at compile time without a garbage collector or explicit lifetime parameters, and integrates typed effects (needs/provide), property testing, model checking, and CLI introspection for AI coding-agent workflows."
   - q: "Who created BLOOD?"
-    a: "BLOOD was created by Kit Langton and the team at Anomaly—the same organization behind the open-source AI coding agent OpenCode. It was announced in November 2026 and its first public pre-alpha release shipped on December 22, 2026."
+    a: "BLOOD was created by Kit Langton and the engineering team at Anomaly—the same organization behind the open-source AI coding agent OpenCode. It was announced in November 2026, and its first public pre-alpha release (v0.0.19) launched on December 22, 2026."
   - q: "Is BLOOD open source?"
-    a: "Yes. BLOOD is open source under the MIT License at github.com/anomalyco/blood, with a self-hosting compiler, standard library, and first-party packages included in the repository. Note that while the code and issue tracker are open, the maintainers currently state they are not accepting outside pull requests."
+    a: "Yes. BLOOD is open source under the MIT License at github.com/anomalyco/blood, including its self-hosting compiler, standard library, and first-party packages. However, the maintainers currently state they are not accepting outside pull requests, preferring bug reports and ideas in GitHub Issues."
+  - q: "Is BLOOD designed for AI agents?"
+    a: "Yes—it is a general-purpose language for humans that was specifically designed with AI coding-agent feedback loops in mind. The repository ships a skills/blood/SKILL.md manual, blood-lang.org serves llms.txt, and the CLI includes blood map, blood show, and blood guide for offline symbol and rule inspection."
   - q: "Is BLOOD better than Rust?"
-    a: "Not universally—each has clear trade-offs. Rust is a mature, battle-tested production language with a massive crate ecosystem and a proven borrow checker. BLOOD (still in early pre-alpha v0.0.30) removes explicit lifetime parameters, integrates needs/provide effect testing, and focuses on sub-second incremental checks, but its ownership checker has known gaps and its ecosystem is young."
+    a: "No, not overall. Rust is a mature, production-proven language with a battle-tested borrow checker and a massive ecosystem. BLOOD (pre-alpha v0.0.30) removes explicit lifetime annotations and integrates built-in effect swapping and fast incremental checks, but its ownership checker has known gaps and it lacks Rust's stability."
   - q: "Can BLOOD replace Python?"
-    a: "No, not for Python's primary strengths. Python dominates data science, machine learning, and rapid scripting thanks to libraries like NumPy, PyTorch, and pandas. BLOOD is a compiled systems language suited for native binaries, CLI tools, and WebAssembly—not a drop-in replacement for Python's AI/ML ecosystem."
-  - q: "Is BLOOD ready for production?"
-    a: "No. Anomaly explicitly warns that BLOOD is early pre-alpha (0.0.x, currently v0.0.30) with no backward compatibility before 1.0, known gaps in its ownership checker, and unaudited native cryptography and TLS implementations. It should only be used for learning, experiments, and prototyping."
-  - q: "Can AI coding agents use BLOOD?"
-    a: "Yes. While BLOOD is a general-purpose language for humans too, it was designed with AI coding-agent loops in mind. The repository includes a skills/blood/SKILL.md instruction file, blood-lang.org serves llms.txt, and the CLI provides blood map, blood show, and blood guide so agents can inspect local signatures and rules directly."
+    a: "No. Python remains dominant for machine learning, data science, and rapid scripting thanks to libraries such as PyTorch, NumPy, and pandas. BLOOD is a compiled systems language aimed at native binaries, CLI tools, and WebAssembly—not a replacement for Python's data and ML ecosystem."
+  - q: "Is BLOOD suitable for production?"
+    a: "No. Anomaly explicitly warns that BLOOD is early pre-alpha (0.0.x, currently v0.0.30) with no backward compatibility before 1.0, known gaps in its ownership checker, and unaudited native cryptography and TLS implementations. Use it only for learning, experiments, and prototyping."
   - q: "Does BLOOD support WebAssembly?"
-    a: "Yes. BLOOD compiles directly to WebAssembly alongside native x86-64 and ARM64 targets (requiring wasm-ld for WebAssembly builds). It also includes an experimental browser UI package (ui.web), and Anomaly reports its benchmark WebAssembly module is 25% to 27% smaller than Rust's after gzip compression."
+    a: "Yes. BLOOD compiles to WebAssembly alongside native x86-64 and ARM64 targets (requiring wasm-ld for WebAssembly builds) and includes an experimental ui.web browser package. Anomaly reports its benchmark WASM module is 25% to 27% smaller than Rust's after gzip compression."
+  - q: "How can developers install BLOOD?"
+    a: "On macOS 15+ Apple Silicon or Linux (x86-64 with Clang 16+, or ARM64 with Clang 18+ and glibc 2.27+), run curl -fsSL https://blood-lang.org/install.sh | sh and add $HOME/.blood/bin to PATH. On Windows 10/11 x86-64 (experimental), use the official install.ps1 script or docs/windows-bootstrap.md."
+  - q: "Is BLOOD free to use?"
+    a: "Yes. BLOOD is completely free and open source under the MIT License, with pre-built compiler archives and source code publicly available on GitHub."
 ---
 
-> **Pre-Alpha & Security Notice (Verified Against `v0.0.30`):**  
-> **BLOOD is early pre-alpha software.** According to [Anomaly's official README](https://github.com/anomalyco/blood) and [v0.0.30 release notes](https://github.com/anomalyco/blood/releases), there is **no backward compatibility before 1.0**, the **ownership checker has known gaps**, and pure-BLOOD **cryptography and TLS implementations are unaudited**. Do **not** use BLOOD for production workloads or security-sensitive systems today.
-
-On December 22, 2026, Kit Langton and **Anomaly**—the team behind the open-source AI coding agent **OpenCode**—published the first public pre-alpha release of **BLOOD** ([github.com/anomalyco/blood](https://github.com/anomalyco/blood), [blood-lang.org](https://blood-lang.org/)). Within days, the repository crossed **32,000+ GitHub stars**, driven by intense developer interest in a systems language built to make both human and AI coding-agent feedback loops dramatically faster.
-
-This guide separates **officially documented facts**, **project-reported benchmarks**, and **editorial engineering analysis** so you have an accurate, hype-free technical picture of BLOOD as of **v0.0.30**.
-
----
-
-## 1. What Is BLOOD?
-
-**BLOOD** is an open-source (MIT-licensed), **general-purpose compiled programming language** that targets native machine code and WebAssembly (`wasm`). It is **not** a chatbot DSL or a language that only AI can read or write—human developers write it directly, and the compiler itself is self-hosting (written in BLOOD).
-
-At a language level, BLOOD combines:
-- **Compile-time memory ownership** without a garbage collector and without explicit Rust-style lifetime parameters.
-- **Explicit effect and error signatures** (`needs`, `fails`, and `provide`) built directly into function types.
-- **Incremental type-checking and test selection** backed by an external compiler cache.
-- **Batteries-included first-party packages** (`std/` and `pkg/`) for native UI, SQL, HTTP, JSON, compression, and testing.
-- **Agent-friendly CLI tooling** (`blood map`, `blood show`, `blood guide`) and documentation (`skills/blood/SKILL.md`).
+> **Pre-Alpha & Security Warning (Verified Against `v0.0.30`):**  
+> **BLOOD is early pre-alpha software.** According to [Anomaly's official README](https://github.com/anomalyco/blood) and [`v0.0.30` release notes](https://github.com/anomalyco/blood/releases), there is **no backward compatibility before 1.0**, the **ownership checker has known gaps**, and pure-BLOOD **cryptography and TLS implementations are unaudited**. Do **not** use BLOOD for production workloads or security-sensitive systems.
 
 ---
 
-## 2. Why Was BLOOD Created?
+## 1. Introduction: Why BLOOD Is Attracting Developer Attention
 
-Anomaly builds **OpenCode**, a widely used [AI coding agent](/blog/ai-coding-agents-2026-developer-workflow). Watching AI agents iterate on real codebases exposed a structural bottleneck in traditional toolchains:
+On December 22, 2026, Kit Langton and **Anomaly**—the team behind the open-source AI coding agent **OpenCode**—published the first public pre-alpha release (`v0.0.19`) of **BLOOD** ([github.com/anomalyco/blood](https://github.com/anomalyco/blood), [blood-lang.org](https://blood-lang.org/)). Within days, the repository crossed **32,000+ GitHub stars**, sparking intense debate across Hacker News, GitHub, and developer communities.
 
-1. **Slow verification loops multiply agent wait times:** When an agent edits a file in a large Rust or TypeScript codebase, waiting 10–40 seconds per check-and-test cycle slows down every fix-and-retry loop.
-2. **Implicit side effects break automated testing:** When a function secretly reads from disk, calls the network, or reads the system clock, agents struggle to write deterministic tests without heavy mocking frameworks.
-3. **Stale training data causes API hallucinations:** When a language or library changes, agents guess outdated function signatures from memory unless they can query exact local definitions quickly.
+Part of the attention comes from **timing**: in late 2026, AI coding agents are writing substantial amounts of code, and developers are questioning whether existing toolchains—designed decades ago for human typing speeds—are optimal for automated edit-check-test loops. Another part comes from **engineering ambition**: BLOOD launched on day one with a self-hosting compiler, a standard library, native UI packages, WebAssembly output, and a companion benchmark repository ([anomalyco/blood-benchmarks](https://github.com/anomalyco/blood-benchmarks)).
 
-BLOOD was created to test whether designing a **general-purpose compiler and standard library around fast incremental verification, explicit effects, and local CLI introspection** makes both human developers and AI coding agents more reliable.
+This guide provides a **rigorous, source-verified technical breakdown** of BLOOD as of **`v0.0.30`**, separating **officially documented facts**, **project-reported benchmarks**, and **editorial engineering analysis**.
 
 ---
 
-## 3. Memory Ownership, Memory Safety & Compile-Time Checking
+## 2. What Is BLOOD Programming Language?
 
-Languages like Python, JavaScript, and Go manage memory with a **Garbage Collector (GC)** that periodically pauses or runs alongside your program to reclaim unused heap allocations. Rust avoids GC pauses by enforcing ownership and borrowing rules at compile time—but requires developers (and AI agents) to thread explicit lifetime annotations (`'a`) through structs and function signatures.
+**BLOOD** is an open-source (MIT-licensed), **general-purpose compiled systems programming language** that targets native machine code and WebAssembly (`wasm`).
 
-**BLOOD's approach:**
-- **Compile-time ownership without GC:** Memory is freed deterministically without a garbage collector.
-- **No explicit lifetime parameters:** Instead of `'a` lifetime syntax, BLOOD relies on parameter passing modes—bare parameters borrow by default, `mut` grants exclusive mutable access, and `move` transfers ownership—alongside `view` types where appropriate.
-- **Important caveat on maturity:** Anomaly's security policy explicitly warns that **the ownership checker currently has known gaps** and still accepts some unsafe programs. Release `v0.0.30`, for example, had to tighten rules around rebinding `lent` locals while inline slot borrows are live and rejecting escaping `view buf<T>` values (`view_escapes`). Treat BLOOD's memory safety as actively evolving pre-alpha work, not yet equivalent to Rust's mature borrow checker.
+It is important to clarify what BLOOD is **not**:
+- It is **not** a chatbot framework or a prompt-only DSL.
+- It is **not** an "AI-only" language that humans cannot read or write.
 
-### Incremental Compile-Time Checking (`~0.2s` in Context)
-BLOOD separates **checking** (`blood check`) from **full code generation** (`blood build`). Starting in `v0.0.23`, BLOOD stores incremental compilation state outside your project directory (`~/.cache/blood` on macOS/Linux, `%LOCALAPPDATA%\blood\cache` on Windows).
+Humans write BLOOD directly, and the compiler itself is written in BLOOD (self-hosting). At the same time, its toolchain, documentation, and verification loop are explicitly designed to support **AI coding-agent workflows** alongside human developers.
 
-- When you edit a function's **body** without changing its **signature**, `blood check` reuses cached type-check results for callers and `blood test` skips tests whose inputs and dependencies cannot have changed.
-- When a **signature** changes, BLOOD rechecks direct callers and affected tests.
+### Who Created BLOOD and Why Was It Developed?
+BLOOD was created by **Kit Langton** and the team at **Anomaly** (the creators of **OpenCode**). Langton announced the project on November 7, 2026, with the stated goal of building a fast, memory-safe language with an expressive type and effect system capable of rewriting much of Anomaly's own software.
 
-**Context for the `0.2s` number:** In the official README, Anomaly reports: *"In Blood's own 3.6 million lines, checking a one-line change to a compiler function took about 0.2 seconds."* That measurement applies to **incremental `blood check` on a one-line edit** in a cached codebase—it does **not** mean every BLOOD project or full native binary `blood build` compiles in 0.2 seconds.
+### The Problem BLOOD Attempts to Solve
+While building and running [AI coding agents](/blog/ai-coding-agents-2026-developer-workflow) in production, Anomaly encountered three recurring bottlenecks in mainstream languages:
 
----
+1. **Slow verification loops:** When an agent edits a file in a large codebase, waiting 10–40 seconds for type-checking and tests slows down every automated retry cycle.
+2. **Hidden side effects:** When functions implicitly touch the filesystem, clock, or network, automated test generation becomes fragile and dependent on heavy mocking frameworks.
+3. **API guesswork from stale training data:** New or fast-moving libraries cause models to hallucinate outdated signatures when they cannot quickly inspect local interfaces.
 
-## 4. Native Compilation & WebAssembly Support
-
-BLOOD compiles to **native machine code** (via LLVM and Clang) for macOS Apple Silicon, Linux x86-64, Linux ARM64, and experimental Windows x86-64, as well as **WebAssembly (`wasm`)** when `wasm-ld` is installed.
-
-- **Native UI & Apps:** The repository includes a GPU-accelerated `ui` package (requiring Xcode Command Line Tools 16.3+ on macOS, or Clang 19+, Vulkan, `wgpu-native` v29, and Wayland/XCB/FreeType/HarfBuzz/Fontconfig development packages on Linux).
-- **WebAssembly:** Because BLOOD has no garbage collector runtime to bundle, **Anomaly reports** that its benchmark WebAssembly module (covering six workloads) is **25% to 27% smaller (`1.36×` smaller) than the Rust version after gzip compression**. An experimental `ui.web` package also targets browser apps—making WASM an interesting area to watch alongside [local-first SQLite/OPFS web apps](/blog/local-first-web-development-sqlite-wasm-opfs-2026) and [Core Web Vitals optimization](/blog/core-web-vitals-guide-2026-inp-lcp-cls).
+BLOOD attempts to address these problems at the **compiler and CLI layer** rather than relying solely on larger LLM models.
 
 ---
 
-## 5. AI Coding-Agent Integration
+## 3. BLOOD Language Architecture & How It Works Internally
 
-Although BLOOD is a general-purpose language, it ships first-class tooling for AI coding-agent workflows:
+![BLOOD programming language compiler and runtime architecture diagram](/images/diagrams/blood-architecture.svg)
 
-- **Agent Skill File (`skills/blood/SKILL.md`):** The official README literally offers a one-line prompt for coding agents (*"Set up Blood from https://github.com/anomalyco/blood and read its skill"*) alongside human shell commands. `blood-lang.org` also exposes `llms.txt`.
-- **Offline Symbol Discovery (`blood map` & `blood show`):**
-  - `blood map --sig 'std.*json*'` (or `'csv.*'`) prints matching function signatures without dumping full implementation bodies.
-  - `blood show --docs <symbol>` prints a symbol's exact definition, interface, and documentation.
-  - `blood guide <topic>` prints concise language and package rules (`effects`, `testing`, `ffi`, `ui`, etc.) in plain, greppable terminal text.
+Under the hood, BLOOD's architecture is organized around a **self-hosting compiler**, a **store-backed incremental cache**, an **LLVM code-generation backend**, and a **monorepo standard/package ecosystem**:
 
-**Why this matters (without exaggerated claims):** Rather than forcing a developer or AI agent to read entire source files or rely on outdated training data, `blood map` and `blood show` provide authoritative local interfaces directly from the project. Note that there is **no official reproducible benchmark proving a specific percentage (such as "80%") of token savings**—the real benefit is accuracy against the current local API and avoiding unnecessary full-file reads, similar in spirit to structured tool-use patterns in [Model Context Protocol (MCP)](/blog/mcp-model-context-protocol-typescript-server-guide).
+- **Self-Hosting Compiler (`compiler/`) & Standard Library (`std/`):** Both are written in BLOOD itself.
+- **External Incremental Cache:** Starting in `v0.0.23`, BLOOD keeps compilation cache outside project directories (`~/.cache/blood` on macOS/Linux, `%LOCALAPPDATA%\blood\cache` on Windows) so repositories stay clean while incremental state persists across edits.
+- **LLVM & Linker Pipeline:** For native binaries, BLOOD compiles through LLVM (`blood build --release` defaults to LLVM `-O3` since `v0.0.15`, with optional `--lto=thin`) using system Clang/linkers. For WebAssembly, it targets `wasm32` using `wasm-ld`.
+- **Batteries-Included Packages (`pkg/` & `package.blood`):** Projects use `package.blood` and `workspace.blood` manifests, managed via `blood pkg search` and `blood pkg add`. First-party packages live in the main repository and cover `http`, `grpc`, `sql` / `bsqlite` (SQLite in BLOOD) / `pg`, `ui` (GPU-accelerated native windows), `tui`, `json` / `toml` / `yaml` / `csv`, `regex`, `std.compress`, and `verify` (model checking).
 
----
+### Incremental Compilation: Body Edits vs. Signature Edits
 
-## 6. Installation & First Program (Verified for `v0.0.30`)
+![BLOOD incremental compilation workflow comparing body edit vs signature edit](/images/diagrams/blood-compilation-workflow.svg)
 
-### System Requirements & Platform Compatibility
+BLOOD separates fast incremental checking (`blood check`) from full native binary emission (`blood build`):
+- **When only a function's body changes:** BLOOD reuses cached type-check results for callers and re-runs only the tests whose dependencies could be affected.
+- **When a function's signature changes** (parameters, return type, `needs`, or `fails`): BLOOD rechecks direct callers and re-runs reaching tests.
 
-From the official [BLOOD README](https://github.com/anomalyco/blood) and [`v0.0.30` release notes](https://github.com/anomalyco/blood/releases):
-
-| Platform | Verified Official Requirements |
-| :--- | :--- |
-| **macOS (Apple Silicon)** | macOS 15+ on Apple Silicon + Xcode Command Line Tools (**Apple Clang 17+ or Clang 18+**). Intel macOS is cross-compile only. |
-| **Linux (x86-64)** | `glibc 2.27+`, **Clang 16+**, Intel Haswell or AMD Zen CPU or newer (`x86-64-v3`). |
-| **Linux (ARM64 / AArch64)** | `glibc 2.27+`, **Clang 18+** (as enforced in `v0.0.30`), AWS Graviton2 or Raspberry Pi 5 CPU or newer. On Debian 12 arm64, install `clang-19` and `lld-19` (or set `BLOOD_CC`). |
-| **Windows 10/11 (x86-64)** | **Experimental in 0.x.** Requires Clang 16+, `lld-link`, MSVC Build Tools, and Windows SDK (see `docs/windows-bootstrap.md` or `install.ps1`). |
-| **WebAssembly (Optional)** | Requires `wasm-ld` for WebAssembly builds. |
-
-> **Older CPUs:** If your x86-64 or ARM64 CPU predates the baseline microarchitecture, set `export BLOOD_CPU=generic` before building.
-
-### Step-by-Step Setup (macOS & Linux)
-
-Run the official install commands from `blood-lang.org` / `README.md`:
-
-```bash
-curl -fsSL https://blood-lang.org/install.sh | sh
-export PATH="$HOME/.blood/bin:$PATH"
-blood new hello && cd hello
-blood test
-blood run
-```
-
-To verify your installed compiler version and run incremental checks:
-
-```bash
-blood --version
-blood check
-```
-
-To update or migrate across `0.0.x` releases on macOS/Linux:
-
-```bash
-blood update
-blood rewrite --to X.Y.Z          # preview syntax migrations
-blood rewrite --to X.Y.Z --apply  # apply migrations
-```
-
-*(On Windows, re-run the official `install.ps1` installer script or follow `docs/windows-bootstrap.md`.)*
+**Verification context:** In its official README, Anomaly states: *"In Blood's own 3.6 million lines, checking a one-line change to a compiler function took about 0.2 seconds."* That `~0.2s` figure applies specifically to **incremental `blood check` on a one-line edit** in a warm cached codebase—it does **not** mean full clean builds (`blood build`) complete in 0.2 seconds.
 
 ---
 
-## 7. Verified BLOOD Code Examples
+## 4. Understanding BLOOD Syntax with Verified Examples
 
-The examples below come directly from the official [BLOOD README](https://github.com/anomalyco/blood) and [blood-lang.org](https://blood-lang.org/):
+The following examples come directly from the [official BLOOD README](https://github.com/anomalyco/blood) and [blood-lang.org](https://blood-lang.org/) (verified against `v0.0.30` syntax rules in `skills/blood/SKILL.md`).
 
-### Example 1: Replacing a File System Service in a Test (`needs` / `provide`)
-
-A function declares its required host capabilities in `needs { ... }`, and a `test` block substitutes an in-memory implementation (`std.sys.MemFs`) at compile time:
+### Example 1: Explicit Effects (`needs`) and Test Swapping (`provide`)
 
 ```rust
 fn page_size() -> u64 needs { std.sys.Fs } {
@@ -237,19 +177,22 @@ test "read the page size from a file" {
 }
 ```
 
-### Example 2: Refinement Types (`where`)
+**Line-by-line breakdown:**
+1. `fn page_size() -> u64 needs { std.sys.Fs }` declares that `page_size` returns an unsigned 64-bit integer (`u64`) and requires the filesystem service (`std.sys.Fs`). Notice `needs` appears **after** `-> u64`.
+2. `std.sys.Fs.read_text("page_size.txt") ?? ""` reads the file and uses `??` to fall back to an empty string if the operation fails—avoiding `.unwrap()` panics.
+3. `std.num.parse_u64(text.trim()) ?? 25` parses the trimmed text or defaults to `25`. No trailing semicolons are required, and the final expression is returned.
+4. `test "read the page size from a file"` defines an inline test block.
+5. `provide { std.sys.MemFs } { ... }` swaps out the real filesystem for an in-memory filesystem at compile time—no mocking library or dependency-injection boilerplate needed.
 
-BLOOD lets you constrain acceptable values directly at the type level—rejecting out-of-range literals at compile time and validating runtime inputs with `.check`:
+### Example 2: Refinement Types (`where`)
 
 ```rust
 type Month = u8 where self >= 1 && self <= 12
 ```
 
-With that definition, `quarter(13)` fails to compile rather than slipping through as a silent bug.
+Here, `Month` is an unsigned 8-bit integer constrained to `1..=12`. According to `blood-lang.org`, the compiler rejects out-of-range literals at compile time (e.g., `quarter(13)` fails to compile), while `.check` validates dynamic runtime input.
 
-### Example 3: Property-Based Testing & Shrinking
-
-When a property test fails, `blood test` shrinks random failing inputs down to a minimal reproduction case and prints a `--replay` command:
+### Example 3: Property-Based Testing & Input Shrinking
 
 ```rust
 fn page_count(rows: u64) -> u64 { rows / 25 }
@@ -260,100 +203,249 @@ test "all rows fit on the pages" (seed: u64, mut random: std.Tape) {
 }
 ```
 
-In Anomaly's documented example, `blood test` with seed `0` shrinks a failing `535`-row input down to `1` row (`assertion_failed: 0 < 1`).
+This property test exposes an integer-division bug (`rows / 25` rounds down when `rows` isn't a multiple of 25). Anomaly documents that with seed `0`, `blood test` shrinks a failing `535`-row input down to `1` row (`assertion_failed: 0 < 1`) and prints a `--replay` command to reproduce it deterministically.
+
+### Example 4: Typed Error Contracts & Simulated Disk Faults
+
+```rust
+fn save_note(path: str, body: [u8]) -> u64 needs { std.sys.Fs, std.sys.Clock } fails { std.sys.IoError } {
+    let ts = std.sys.Clock.now()
+    std.sys.Fs.write_atomic(path, body)?
+    ts
+}
+```
+
+Notice the full signature pattern: `fn name(...) -> ReturnType needs { Services } fails { Errors }`. Callers must handle `IoError` explicitly via `?`, `??`, `catch`, or `try`—BLOOD rejects ignored failures.
 
 ---
 
-## 8. Project-Reported Performance Benchmarks
+## 5. Memory Management, Ownership & Compile-Time Verification
 
-On [blood-lang.org](https://blood-lang.org/), Anomaly publishes several microbenchmarks comparing BLOOD implementations against established C and Rust tools. **These are project-reported results on specific workloads—not universal guarantees across all applications:**
+![BLOOD memory ownership parameter modes and 24-byte stack buffer layout diagram](/images/diagrams/blood-memory-ownership.svg)
 
-- **Regex log search (50 MB log):** Project-reported **`2.37×` faster than `ripgrep 14`** (`36.3 ms` vs `86.2 ms`). *(Note: independent community tests have reported varying results depending on file size and `ripgrep` version.)*
-- **JSON filtering (15 MB JSON file):** Project-reported **`15×` faster than `jq`**.
-- **JSON stream parsing (`gsoc` stream):** Project-reported **`1.42×` faster than `simdjson`**.
-- **Deflate compression (level 6):** Project-reported **`1.38×` faster than `libdeflate`** (`1.1%` smaller output).
-- **Float parsing (map coordinates):** Project-reported **`1.40×` faster than `fast_float`**.
-- **JPEG decoding (4K JPEG):** Project-reported **`1.23×` faster than `libjpeg-turbo`**.
-- **WebAssembly bundle size:** Project-reported **`25% to 27%` smaller (`1.36×` smaller) than Rust** after gzip compression on a single benchmark module with six workloads.
+Languages like Python, JavaScript, and Go use a **Garbage Collector (GC)**, trading deterministic memory release for developer convenience. Rust eliminates GC pauses via compile-time ownership and borrowing, but requires explicit lifetime annotations (`'a`) when references are stored or returned.
 
-Keep an important distinction in mind: **`blood check` (incremental checking) and generated runtime binaries are optimized for speed**, whereas full clean native compilation times (`blood build`) can still be heavier than incremental checks.
+**BLOOD's model:**
+- **No Garbage Collector & No Lifetime Parameters:** Memory is managed via compile-time ownership analysis without `'a` lifetime annotations.
+- **Three Call-Site Parameter Modes:**
+  1. **Bare parameter (`x: T`):** Read-only borrow by default; the caller retains ownership.
+  2. **Mutable borrow (`mut x: T`):** Exclusive write access (explicit `mut` at the call site as well as the signature).
+  3. **Ownership transfer (`move x: T`):** Permanently moves ownership into the callee.
+- **Zero-RC 24-Byte Buffers:** Types like `str`, `Vec<T>`, and `buf<T>` use a 24-byte stack layout. Strings or buffers of **23 bytes or less** are stored inline on the stack with zero heap allocation. Larger values use uniquely owned heap storage (`Box<T>` is 8 bytes on 64-bit), while explicit shared concurrency uses `Shared<T>`, `Channel<T>`, or `Sink<T>`.
+
+### Compile-Time Verification & Model Checking
+Beyond types and ownership, BLOOD integrates:
+- **Finite-State Model Checking (`verify`):** Tests can use the `verify` library to explore reachable states of a finite model (such as concurrent state transitions) and report `Proved` only if every reachable state satisfies the invariant—otherwise printing the shortest counterexample path.
+- **Optional Runtime Contracts (`requires` / `ensures`):** Functions can declare pre- and post-conditions, though Anomaly's security policy notes these are **runtime checks, not mathematical proofs**.
+- **Pre-Alpha Ownership Caveat:** Anomaly explicitly documents that **the ownership checker still has known gaps** and can accept some unsafe programs. Release `v0.0.30`, for example, added stricter rejections for `view_escapes` and rebinding `lent` locals while inline slot borrows remain active.
 
 ---
 
-## 9. BLOOD vs Python, JavaScript, Rust, and Go
+## 6. How BLOOD Changes AI Coding Workflows
 
-| Dimension | BLOOD (`v0.0.30`, Pre-Alpha) | Python (3.12+) | JavaScript (Node / Browser) | Rust (Stable) | Go (1.23+) |
+![AI coding agent workflow diagram using BLOOD CLI tools and incremental verification](/images/diagrams/blood-ai-workflow.svg)
+
+Why has BLOOD become a focal point in AI engineering discussions? Because it treats **AI coding agents as first-class users of the compiler**, alongside human developers.
+
+### How Coding Agents Interact With BLOOD
+1. **Explicit Machine-Readable Context (`SKILL.md` & `llms.txt`):** The repository ships `skills/blood/SKILL.md`—a concise, rule-dense handbook listing exact syntax idioms and common LLM pitfalls (for example, `let` instead of `let mut`, `//` comments instead of `/* */`, and no `.unwrap()`). `blood-lang.org` also exposes `llms.txt`.
+2. **Offline Symbol Discovery (`blood map`, `blood show`, `blood guide`):**
+   - `blood map --sig 'std.*json*'` lists matching function signatures without dumping full implementation bodies.
+   - `blood show --docs <symbol>` inspects a symbol's exact definition, interface, and documentation.
+   - `blood guide <topic>` outputs plain, greppable documentation for 16+ core topics (`effects`, `ownership`, `http`, `testing`, etc.).
+3. **Predictable Compiler & Lint Gates:**
+   - `blood test` runs tests reachable from modified code and swaps external services cleanly via `provide { ... }`.
+   - `blood check` + `blood lint` serve as a fast final gate—including a lint rule flagging public functions in application packages that are *only* reached by tests (catching dead replacements an agent forgot to wire up).
+
+### Design Goals vs. Demonstrated Capabilities (Editorial Analysis)
+It is important to separate **what BLOOD is designed to enable** from **what has been independently proven**:
+- **Demonstrated in the toolchain:** Offline CLI symbol inspection (`blood map`/`show`/`guide`), explicit `needs`/`fails`/`provide` effect signatures, and dependency-scoped `blood check`/`blood test` exist in the shipping `v0.0.30` compiler.
+- **Still unproven / requires caution:** There is **no official reproducible benchmark** proving a specific percentage (such as "80%") of token savings, nor does fast type-checking guarantee that an agent picks the right business logic or security rules. Human code review remains essential, especially while BLOOD's own syntax and ownership rules evolve rapidly.
+
+*(For how MCP and structured tool interfaces work in mainstream TypeScript/JS stacks today, see our [Model Context Protocol (MCP) Guide](/blog/mcp-model-context-protocol-typescript-server-guide).)*
+
+---
+
+## 7. Native Compilation & WebAssembly Support
+
+BLOOD compiles to both **native binaries** and **WebAssembly (`wasm32`)**:
+- **Native Targets:** macOS ARM64, Linux x86-64, Linux ARM64, and experimental Windows x86-64, plus C-ABI static/shared library emission (`--emit staticlib` / `cdylib`).
+- **Native GPU UI (`pkg/ui`):** Includes a cross-platform GPU-accelerated UI toolkit (requiring Xcode Command Line Tools 16.3+ on macOS, or Clang 19+, Vulkan, `wgpu-native` v29, and Wayland/XCB/FreeType/HarfBuzz/Fontconfig dev packages on Linux).
+- **WebAssembly (`wasm-ld`):** Requires `wasm-ld` to target `wasm32-wasip1` or `wasm32-unknown` and includes an experimental `ui.web` browser UI package. Because BLOOD omits a garbage collector runtime, compact WASM delivery is an attractive fit for [local-first browser apps](/blog/local-first-web-development-sqlite-wasm-opfs-2026) and [Core Web Vitals optimization](/blog/core-web-vitals-guide-2026-inp-lcp-cls).
+
+---
+
+## 8. Installation Guide & Your First BLOOD Program (`v0.0.30`)
+
+### Verified System Requirements
+
+Per the [official README](https://github.com/anomalyco/blood) and [`v0.0.30` release notes](https://github.com/anomalyco/blood/releases):
+
+| Platform | Official Requirements |
+| :--- | :--- |
+| **macOS (Apple Silicon)** | macOS 15+ on Apple Silicon + Xcode Command Line Tools (**Apple Clang 17+ or Clang 18+**). Intel macOS is cross-compile only. |
+| **Linux (x86-64)** | `glibc 2.27+`, **Clang 16+**, Intel Haswell or AMD Zen CPU or newer (`x86-64-v3`). |
+| **Linux (ARM64 / AArch64)** | `glibc 2.27+`, **Clang 18+** (enforced in `v0.0.30`), AWS Graviton2 or Raspberry Pi 5 CPU or newer. On Debian 12 arm64, install `clang-19` and `lld-19` (or set `BLOOD_CC`). |
+| **Windows 10/11 (x86-64)** | **Experimental in 0.x.** Requires Clang 16+, `lld-link`, MSVC Build Tools, and Windows SDK (`install.ps1` or `docs/windows-bootstrap.md`). |
+| **WebAssembly (Optional)** | `wasm-ld` (LLD) required for `--target` WebAssembly builds. |
+
+> **Older CPUs:** Set `export BLOOD_CPU=generic` if your x86-64 or ARM64 CPU predates the baseline instruction set.
+
+### Installing & Running Your First Project (macOS / Linux)
+
+Run the official installer and starter commands from `blood-lang.org`:
+
+```bash
+curl -fsSL https://blood-lang.org/install.sh | sh
+export PATH="$HOME/.blood/bin:$PATH"
+blood --version
+```
+
+Create, test, check, and run your first project:
+
+```bash
+blood new hello && cd hello
+blood check
+blood test
+blood run
+```
+
+*(Note: Because this article was audited without running the `blood` binary locally in this environment, exact terminal output for `blood run` is omitted rather than fabricated.)*
+
+To keep your pre-alpha installation up to date on macOS/Linux:
+
+```bash
+blood update
+blood rewrite --to X.Y.Z          # preview migrations
+blood rewrite --to X.Y.Z --apply  # apply syntax updates
+```
+
+---
+
+## 9. BLOOD vs Python vs JavaScript vs Rust vs Go
+
+![Language positioning chart comparing Python, JavaScript, Go, Rust, and BLOOD across memory model and maturity](/images/diagrams/blood-language-comparison.svg)
+
+| Feature | Python (3.12+) | JavaScript (Node / Browser) | Rust (Stable) | Go (1.23+) | BLOOD (`v0.0.30`, Pre-Alpha) |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Execution** | Compiled native / WASM | Interpreted / C extensions | JIT-compiled (V8 / JSC) | Compiled native / WASM | Compiled native (GC runtime) |
-| **Memory Management** | Compile-time ownership (no GC, no lifetimes; checker has known gaps) | Reference counting + GC | Garbage Collector | Mature borrow checker with explicit lifetimes (`'a`) | Garbage Collector |
-| **Type Safety** | Static + refinement types (`where`) + typed effects | Dynamic (optional `typing`) | Dynamic (or TypeScript layer) | Static, strong, zero-cost abstractions | Static, simple interfaces |
-| **Incremental Check** | ~0.2s reported for 1-line compiler edit (`blood check`) | Instant (runtime / `mypy`) | Fast (`tsc` / instant JS) | Seconds (`cargo check`) | Fast (~1–3s `go build`) |
-| **Testing & Effects** | Built-in `needs`/`provide`, property shrinking, `verify` | `pytest` + `unittest.mock` | Vitest / Jest mocking | `cargo test` + trait mocks | `go test` + interfaces |
-| **WebAssembly** | First-class (`wasm-ld`), no GC runtime | Heavy (Pyodide/WASM) | Native browser language | Mature (`wasm-bindgen`) | Larger runtime (~2 MB+) |
-| **Ecosystem & Maturity** | **Early pre-alpha**; small ecosystem, breaking changes | Massive (AI/ML, web, data) | Massive (web, npm) | Mature, production-ready | Mature, cloud/backend standard |
+| **Compilation model** | Interpreted / bytecode VM (with C extensions) | JIT-compiled (V8 / JSC) | AOT compiled via LLVM | AOT compiled (fast native compiler) | AOT compiled via LLVM (`-O3` release) + external incremental cache |
+| **Memory management** | Reference counting + Garbage Collector | Garbage Collector | Compile-time borrow checker (`'a` lifetimes) | Garbage Collector | Compile-time ownership (`borrow`, `mut`, `move`), no GC/lifetimes; **checker has known gaps** |
+| **Type system** | Dynamic (optional `typing` hints) | Dynamic (optional TypeScript layer) | Static, algebraic types, traits | Static, structural interfaces | Static, refinement types (`where`), typed effects (`needs`/`fails`) |
+| **Native compilation** | Not native by default (C/Cython extensions) | Runtime-bundled (Node/Bun/Deno) | First-class native binaries | First-class native binaries | First-class native binaries (macOS ARM64, Linux, exp. Windows) |
+| **WebAssembly** | Heavy runtime (Pyodide) | Native host language for browsers | Mature (`wasm-bindgen`, `wasm32`) | Large runtime (~2 MB+) | First-class (`wasm-ld`), no GC runtime, exp. `ui.web` |
+| **AI-agent workflow support** | Huge training corpus + `pytest`/`mypy` | Huge training corpus + `tsc`/Vitest | Strong compiler errors; lifetimes challenge LLMs | Simple syntax + `go test`/`go doc` | Small corpus, compensated by `SKILL.md`, `blood map`/`show`/`guide`, fast `blood check` |
+| **Ecosystem maturity** | Massive (PyPI: AI/ML, data, web) | Massive (npm: web, full-stack) | Mature (`crates.io`: systems, CLI, web) | Mature (cloud, APIs, DevOps) | **Early pre-alpha**; first-party `pkg/` only, no mature third-party registry |
+| **Production readiness** | **Production-ready** | **Production-ready** | **Production-ready** | **Production-ready** | **Not production-ready** (pre-1.0, breaking changes, unaudited crypto/TLS) |
+
+### Where Established Languages Remain Better Choices
+- **Choose Python** for AI/ML, data engineering, scientific computing, and automation scripts (`PyTorch`, `NumPy`, `FastAPI`, `Django`).
+- **Choose JavaScript / TypeScript** for frontend web apps, browser UIs, and full-stack Node/Next.js products—or [WebGPU browser AI](/blog/webgpu-on-device-ai-browser-llm-transformers-2026).
+- **Choose Go** for production cloud microservices, Kubernetes tooling, and backend APIs where fast onboarding and stability matter.
+- **Choose Rust** for production systems software, security-critical infrastructure, and browser engines that require a battle-tested borrow checker today.
 
 ---
 
-## 10. Practical Use Cases, Current Limitations & Future Potential
+## 10. Performance Benchmarks and Methodology
 
-### Practical Use Cases Today
-- **Weekend experimentation & learning:** Exploring typed effects (`needs`/`provide`), refinement types, and finite-state model checking (`verify`).
-- **AI coding-agent benchmarking:** Testing how agents like OpenCode or Claude Code interact with `SKILL.md`, `blood map`, `blood show`, and sub-second `blood check`.
-- **Experimental CLI & WebAssembly prototypes:** Trying small utilities or WASM modules without shipping a GC runtime—similar to exploring [on-device browser AI with WebGPU](/blog/webgpu-on-device-ai-browser-llm-transformers-2026).
+Anomaly maintains a dedicated benchmark repository at [github.com/anomalyco/blood-benchmarks](https://github.com/anomalyco/blood-benchmarks) and highlights headline numbers on [blood-lang.org](https://blood-lang.org/). Full transparency requires examining **how those numbers were measured**:
 
-### Current Limitations & Security Reality
-1. **No backward compatibility before 1.0:** Frequent `0.0.x` releases introduce breaking syntax and compiler changes (`v0.0.30` tightened `view` escapes and lent-local rebinding).
-2. **Ownership checker gaps:** As documented in Anomaly's own security policy, the ownership checker still permits some unsafe programs.
-3. **Cryptography & TLS:**
-   - For real apps, Anomaly recommends `crypto.awslc` and `tls.awslc` (FFI wrappers around AWS-LC and Argon2, requiring `allow_ffi: true` in `package.blood`, though the thin BLOOD wrapper itself has not been audited separately).
-   - Pure-BLOOD cryptography and TLS (`crypto.Unaudited`, `tls.Unaudited`, `std.crypto`, `pkg/crypto`, `pkg/bls`, `pkg/jwt`, `pkg/kzg`, `pkg/merkle`, `pkg/secp256k1`, `pkg/tls`) are **unaudited** and must **not** be used in production.
-4. **Closed external PRs & young ecosystem:** Bug reports are welcome in GitHub issues, but Anomaly is not accepting outside pull requests, and third-party library coverage is minimal compared to npm, PyPI, or `crates.io`.
+| Workload (from `blood-lang.org`) | Project-Reported Result | Comparison Baseline | Source & Status |
+| :--- | :--- | :--- | :--- |
+| Regex search (50 MB log) | `2.37×` faster (`36.3 ms` vs `86.2 ms`) | `ripgrep 14` | Project-reported (`blood-lang.org`); **not independently verified as universal** |
+| JSON filtering (15 MB JSON) | `15×` faster | `jq` | Project-reported (`blood-lang.org`) |
+| JSON stream parsing (`gsoc` stream) | `1.42×` faster | `simdjson` | Project-reported (`blood-lang.org`) |
+| Deflate compression (level 6) | `1.38×` faster (`1.1%` smaller) | `libdeflate` | Project-reported (`blood-lang.org`) |
+| Float parsing (map coordinates) | `1.40×` faster | `fast_float` | Project-reported (`blood-lang.org`) |
+| JPEG decoding (4K JPEG) | `1.23×` faster | `libjpeg-turbo` | Project-reported (`blood-lang.org`) |
+| WebAssembly module size (6 workloads) | `25%–27%` (`1.36×`) smaller after gzip | Rust | Project-reported (`blood-lang.org` / `README.md`; 1 workload noted asymmetric) |
 
-### Future Potential
-If BLOOD stabilizes its ownership checker, reaches `v1.0` with backward compatibility, and completes independent security audits on its core libraries, its combination of **instant incremental verification, built-in effect swapping, and compact WebAssembly output** could influence both systems programming and how future languages are designed for human + AI collaboration.
+### Benchmark Conditions, Hardware & Independent Findings
+- **Hardware & OS (in `results/v0.0.17/`):** Receipts in `blood-benchmarks` list `blood 0.0.17 (#e0a1eb2f)` on an **`AMD EPYC 9554P 64-Core Processor (1/8 vCPU, Linux x86_64)`** using `bbeench 0.1.0` (`ABBA/random`, `>=10 runs`, `max_load <= 0.5`, hardware PMU `instructions:u`).
+- **Exploratory Tier Tag:** Anomaly itself tags the `v0.0.17` receipts as **`exploratory (not bare-metal publishable)`** because they ran on a shared 8-vCPU cloud VM (with `v0.0.26` reruns in progress and 42 total suites defined: 6 measured, 1 A/A-qualified).
+- **Independent Community Check (Bitdoze, Dec 24, 2026 on Ubuntu 24.04 8-core AMD EPYC VM, `blood 0.0.22` vs `ripgrep 15.1.0`):** Measured `bgrep` startup overhead at ~`37 ms` vs `ripgrep`'s ~`1 ms`. On a 50 MB log, `ripgrep` won by `1.9×` (`28 ms` vs `53 ms`); on a 472 MB log where scanning outweighed startup, `bgrep` won by `2.0×` (`106 ms` vs `209 ms`).
+
+**Bottom line:** Project-reported benchmarks show promising throughput on specific workloads, **not universal performance guarantees** across every machine, input size, or compiler build.
 
 ---
 
-## 11. Frequently Asked Questions
+## 11. Advantages, Disadvantages, Limitations & Security Considerations
+
+### Key Advantages
+- Sub-second incremental checking (`blood check`) and dependency-scoped `blood test` shorten iteration loops.
+- Explicit `needs`/`provide` effects and built-in property shrinking reduce mocking boilerplate.
+- First-party batteries (`pkg/`) and compact WebAssembly output (`wasm-ld`) minimize external dependency sprawl.
+- Built-in CLI introspection (`blood map`, `blood show`, `blood guide`) helps both humans and AI agents inspect local APIs offline.
+
+### Disadvantages, Current Limitations & Security Warnings
+1. **Early Pre-Alpha (`v0.0.30`) & Breaking Changes:** No backward compatibility before `1.0`; `0.0.x` releases ship frequent breaking updates.
+2. **Ownership Checker Gaps:** Anomaly's security policy states the ownership checker still permits some unsafe programs.
+3. **Cryptography & TLS Audit Status:**
+   - For real applications, Anomaly provides `crypto.awslc` and `tls.awslc` (FFI wrappers around AWS-LC and Argon2 via `allow_ffi: true` in `package.blood`), noting that the thin BLOOD wrapper itself has not been audited separately.
+   - Pure-BLOOD crypto and TLS packages (`crypto.Unaudited`, `tls.Unaudited`, `std.crypto`, `pkg/crypto`, `pkg/bls`, `pkg/jwt`, `pkg/kzg`, `pkg/merkle`, `pkg/secp256k1`, `pkg/tls`) are **unaudited**—**do not use them in production**.
+4. **Closed External PRs & Small Ecosystem:** Anomaly accepts bug reports in GitHub Issues but is not taking outside pull requests, and third-party library support is minimal.
+
+### Is BLOOD Ready for Production? & Future Potential
+**No—BLOOD is not ready for production today.** Use it for learning, compiler/agent research, and weekend prototypes. Long-term, if Anomaly stabilizes `v1.0`, closes its ownership checker gaps, and completes independent security audits, BLOOD's design—especially **incremental verification + explicit effects + agent-readable CLI tooling**—could significantly influence next-generation systems languages.
+
+---
+
+## 12. Frequently Asked Questions
 
 ### 1. What is BLOOD programming language?
-BLOOD is an open-source (MIT-licensed), general-purpose systems programming language created by Anomaly. It compiles to native machine code and WebAssembly, checks memory ownership at compile time without a garbage collector or lifetime parameters, and includes built-in effect swapping (`needs`/`provide`), property testing, model checking, and CLI tooling designed for AI coding-agent workflows.
+BLOOD is an open-source (MIT-licensed), general-purpose systems programming language created by Anomaly. It compiles to native machine code and WebAssembly, checks memory ownership at compile time without a garbage collector or explicit lifetime parameters, and integrates typed effects (`needs`/`provide`), property testing, model checking, and CLI introspection for AI coding-agent workflows.
 
 ### 2. Who created BLOOD?
-BLOOD was created by **Kit Langton** and the team at **Anomaly**—the company behind the open-source AI coding agent **OpenCode**. It was announced in November 2026 and first released publicly in pre-alpha on December 22, 2026.
+BLOOD was created by **Kit Langton** and the engineering team at **Anomaly**—the same organization behind the open-source AI coding agent **OpenCode**. It was announced in November 2026, and its first public pre-alpha release (`v0.0.19`) launched on December 22, 2026.
 
 ### 3. Is BLOOD open source?
-Yes. BLOOD is released under the **MIT License** at [github.com/anomalyco/blood](https://github.com/anomalyco/blood). Note that while the source code and issue tracker are public, Anomaly currently states it is not accepting outside pull requests.
+Yes. BLOOD is open source under the **MIT License** at [github.com/anomalyco/blood](https://github.com/anomalyco/blood), including its self-hosting compiler, standard library, and first-party packages. However, the maintainers currently state they are not accepting outside pull requests, preferring bug reports and ideas in GitHub Issues.
 
-### 4. Is BLOOD better than Rust?
-Not overall—they serve different stages of maturity. **Rust** is production-ready with a proven borrow checker and a huge ecosystem (`crates.io`). **BLOOD** (`v0.0.30` pre-alpha) removes explicit lifetime annotations and adds built-in effect swapping and sub-second incremental checks, but its ownership checker has known gaps and it is not ready for production.
+### 4. Is BLOOD designed for AI agents?
+Yes—it is a general-purpose language for humans that was specifically designed with AI coding-agent feedback loops in mind. The repository ships a `skills/blood/SKILL.md` manual, `blood-lang.org` serves `llms.txt`, and the CLI includes `blood map`, `blood show`, and `blood guide` for offline symbol and rule inspection.
 
-### 5. Can BLOOD replace Python?
-No. Python's strength is its massive ecosystem for AI/ML, data science, and quick scripting (`NumPy`, `PyTorch`, `pandas`, `Django`). BLOOD is a compiled systems language targeting native binaries and WebAssembly—it does not replace Python's data/ML ecosystem.
+### 5. Is BLOOD better than Rust?
+No, not overall. **Rust** is a mature, production-proven language with a battle-tested borrow checker and a massive ecosystem. **BLOOD** (pre-alpha `v0.0.30`) removes explicit lifetime annotations and integrates built-in effect swapping and fast incremental checks, but its ownership checker has known gaps and it lacks Rust's stability.
 
-### 6. Is BLOOD ready for production?
-No. Anomaly explicitly warns that BLOOD is **early pre-alpha (`0.0.x`)** with no backward compatibility before `1.0`, known gaps in its ownership checker, and unaudited native cryptography/TLS packages. Use it for learning and experiments only.
+### 6. Can BLOOD replace Python?
+No. Python remains dominant for machine learning, data science, and rapid scripting thanks to libraries such as PyTorch, NumPy, and pandas. BLOOD is a compiled systems language aimed at native binaries, CLI tools, and WebAssembly—not a replacement for Python's data and ML ecosystem.
 
-### 7. Can AI coding agents use BLOOD?
-Yes. BLOOD ships `skills/blood/SKILL.md` for coding agents, `llms.txt` on `blood-lang.org`, and CLI inspection tools (`blood map`, `blood show`, `blood guide`) so agents can query local signatures and rules directly.
+### 7. Is BLOOD suitable for production?
+No. Anomaly explicitly warns that BLOOD is early pre-alpha (`0.0.x`, currently `v0.0.30`) with no backward compatibility before `1.0`, known gaps in its ownership checker, and unaudited native cryptography and TLS implementations. Use it only for learning, experiments, and prototyping.
 
 ### 8. Does BLOOD support WebAssembly?
-Yes. BLOOD compiles to WebAssembly (requiring `wasm-ld`) alongside native targets, includes an experimental `ui.web` browser package, and Anomaly reports its benchmark WASM module is 25% to 27% smaller than Rust's after gzip compression.
+Yes. BLOOD compiles to WebAssembly alongside native x86-64 and ARM64 targets (requiring `wasm-ld` for WebAssembly builds) and includes an experimental `ui.web` browser package. Anomaly reports its benchmark WASM module is 25% to 27% smaller than Rust's after gzip compression.
+
+### 9. How can developers install BLOOD?
+On macOS 15+ Apple Silicon or Linux (x86-64 with Clang 16+, or ARM64 with Clang 18+ and `glibc 2.27+`), run `curl -fsSL https://blood-lang.org/install.sh | sh` and add `$HOME/.blood/bin` to `PATH`. On Windows 10/11 x86-64 (experimental), use the official `install.ps1` script or `docs/windows-bootstrap.md`.
+
+### 10. Is BLOOD free to use?
+Yes. BLOOD is completely free and open source under the MIT License, with pre-built compiler archives and source code publicly available on GitHub.
 
 ---
 
-## Official References and Further Reading
+## 13. Final Verdict & Editorial Methodology
 
-To keep facts clearly separated from benchmarks and commentary:
+BLOOD is one of the most technically interesting language experiments of late 2026–2027 because it asks a sharp architectural question: *what happens when a systems compiler optimizes for sub-second incremental checks, explicit effects, and agent-friendly CLI introspection from day one?*
 
-- **Officially Documented Facts (Repository, Specs & Releases):**
+At the same time, **accuracy comes before hype**: as of `v0.0.30`, BLOOD is an **early pre-alpha language** with evolving syntax, known ownership checker gaps, unaudited native crypto/TLS, and exploratory cloud-VM benchmarks. Explore it in a sandbox to learn its ideas—while relying on **Python, JavaScript/TypeScript, Go, and Rust** for production systems.
+
+**Editorial & Research Methodology (Last Verified: January 1, 2027):**  
+Every technical specification, system requirement, syntax snippet, and pre-alpha caveat in this guide was verified directly against Anomaly's official GitHub repository, `v0.0.30` release notes, `skills/blood/SKILL.md`, `blood-lang.org`, and `anomalyco/blood-benchmarks`. No local compiler execution was fabricated, and project-reported benchmarks are explicitly separated from independent community measurements and editorial opinion.
+
+---
+
+## 14. Official References and Further Reading
+
+- **Officially Documented Facts & Release Notes:**
   - [BLOOD Official GitHub Repository (`anomalyco/blood`)](https://github.com/anomalyco/blood) — README, platform requirements, `needs`/`provide` examples, cryptography/TLS guidance, and pre-alpha warnings.
-  - [BLOOD Official Releases (`v0.0.30`)](https://github.com/anomalyco/blood/releases) — AArch64 Clang 18+ toolchain floor, ownership fixes, and release checksums.
-  - [BLOOD Agent Skill Specification (`skills/blood/SKILL.md`)](https://github.com/anomalyco/blood/blob/dev/skills/blood/SKILL.md) — `blood map`, `blood show`, `blood guide`, and Windows `install.ps1` details.
-- **Project-Reported Benchmarks:**
-  - [BLOOD Official Website (`blood-lang.org`)](https://blood-lang.org/) — Project-reported `2.37×` ripgrep, `15×` jq, `1.42×` simdjson, and `25%–27%` WASM gzip size comparisons, plus interactive language demos.
+  - [BLOOD Official Releases (`v0.0.30`)](https://github.com/anomalyco/blood/releases) — AArch64 Clang 18+ floor, ownership checker fixes, and release archives.
+  - [BLOOD Agent Skill Specification (`skills/blood/SKILL.md`)](https://github.com/anomalyco/blood/blob/dev/skills/blood/SKILL.md) — `blood map`, `blood show`, `blood guide`, ownership/buffer rules, and Windows `install.ps1` instructions.
+- **Project-Reported Benchmarks & Methodology:**
+  - [BLOOD Official Website (`blood-lang.org`)](https://blood-lang.org/) — Interactive demos and project-reported benchmark highlights.
+  - [BLOOD Benchmarks Repository (`anomalyco/blood-benchmarks`)](https://github.com/anomalyco/blood-benchmarks) — `results/v0.0.17/` receipts, `bbeench 0.1.0` methodology, and exploratory cloud-VM host details.
 - **Related Guides on Veeresh Bashetti (Editorial Analysis):**
   - [AI Coding Agents in 2026: The Complete Developer Workflow](/blog/ai-coding-agents-2026-developer-workflow)
   - [Model Context Protocol (MCP) in 2026: Build Your First TypeScript Server](/blog/mcp-model-context-protocol-typescript-server-guide)
   - [Local-First Web Development in 2026: SQLite in the Browser & OPFS](/blog/local-first-web-development-sqlite-wasm-opfs-2026)
+  - [WebGPU & On-Device AI in 2026: Running LLMs in the Browser](/blog/webgpu-on-device-ai-browser-llm-transformers-2026)
   - [Core Web Vitals in 2026: Complete Guide to INP, LCP & CLS](/blog/core-web-vitals-guide-2026-inp-lcp-cls)

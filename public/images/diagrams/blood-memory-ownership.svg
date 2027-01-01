@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 370" width="900" height="370" role="img" aria-label="BLOOD memory ownership parameter modes and 24-byte stack buffer layout diagram">
+  <rect width="900" height="370" rx="18" fill="#14110E"/>
+  <text x="450" y="38" text-anchor="middle" fill="#FAF8F4" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="700">BLOOD Memory Ownership &amp; 24-Byte Stack Layout</text>
+  <text x="450" y="59" text-anchor="middle" fill="#B8AEA4" font-family="system-ui, sans-serif" font-size="12">Compile-time ownership without Garbage Collection or Rust-style &lt;'a&gt; lifetime parameters</text>
+
+  <!-- Three modes -->
+  <rect x="36" y="88" width="260" height="146" rx="12" fill="#1E1915" stroke="#3D342C"/>
+  <text x="166" y="114" text-anchor="middle" fill="#93C5FD" font-family="monospace" font-size="13" font-weight="700">1. Bare Parameter: x: T</text>
+  <text x="166" y="138" text-anchor="middle" fill="#FAF8F4" font-family="system-ui, sans-serif" font-size="12" font-weight="600">Read-Only Borrow (Default)</text>
+  <text x="166" y="162" text-anchor="middle" fill="#B8AEA4" font-family="system-ui, sans-serif" font-size="11">Caller retains ownership.</text>
+  <text x="166" y="180" text-anchor="middle" fill="#B8AEA4" font-family="system-ui, sans-serif" font-size="11">Multiple readers allowed;</text>
+  <text x="166" y="198" text-anchor="middle" fill="#B8AEA4" font-family="system-ui, sans-serif" font-size="11">mutation rejected while borrowed.</text>
+
+  <rect x="320" y="88" width="260" height="146" rx="12" fill="#1E1915" stroke="#D97706"/>
+  <text x="450" y="114" text-anchor="middle" fill="#FCD34D" font-family="monospace" font-size="13" font-weight="700">2. Mutable Borrow: mut x: T</text>
+  <text x="450" y="138" text-anchor="middle" fill="#FAF8F4" font-family="system-ui, sans-serif" font-size="12" font-weight="600">Exclusive Write Access</text>
+  <text x="450" y="162" text-anchor="middle" fill="#B8AEA4" font-family="system-ui, sans-serif" font-size="11">Explicit mut at call site.</text>
+  <text x="450" y="180" text-anchor="middle" fill="#B8AEA4" font-family="system-ui, sans-serif" font-size="11">Prevents aliasing or concurrent</text>
+  <text x="450" y="198" text-anchor="middle" fill="#B8AEA4" font-family="system-ui, sans-serif" font-size="11">reads while modifying x.</text>
+
+  <rect x="604" y="88" width="260" height="146" rx="12" fill="#1E1915" stroke="#E60023"/>
+  <text x="734" y="114" text-anchor="middle" fill="#FF6B78" font-family="monospace" font-size="13" font-weight="700">3. Ownership Transfer: move x: T</text>
+  <text x="734" y="138" text-anchor="middle" fill="#FAF8F4" font-family="system-ui, sans-serif" font-size="12" font-weight="600">Permanent Move</text>
+  <text x="734" y="162" text-anchor="middle" fill="#B8AEA4" font-family="system-ui, sans-serif" font-size="11">Transfers ownership to callee.</text>
+  <text x="734" y="180" text-anchor="middle" fill="#B8AEA4" font-family="system-ui, sans-serif" font-size="11">Caller can no longer use x</text>
+  <text x="734" y="198" text-anchor="middle" fill="#B8AEA4" font-family="system-ui, sans-serif" font-size="11">after moving it.</text>
+
+  <!-- 24B buffer row -->
+  <rect x="36" y="254" width="828" height="72" rx="12" fill="#1E1915" stroke="#3D342C"/>
+  <text x="58" y="280" fill="#6EE7B7" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700">Zero-RC 24-Byte Buffers (str, Vec&lt;T&gt;, buf&lt;T&gt;):</text>
+  <text x="58" y="302" fill="#D4C8BE" font-family="system-ui, sans-serif" font-size="11.5">Strings/buffers &lt;= 23 bytes store inline on the stack (0 heap allocations); larger values allocate uniquely owned heap buffers.</text>
+
+  <text x="450" y="350" text-anchor="middle" fill="#8C7E74" font-family="system-ui, sans-serif" font-size="11">Pre-alpha caveat: Ownership checker still has documented gaps (v0.0.30 tightened lent-local &amp; view-escape checks).</text>
+</svg>

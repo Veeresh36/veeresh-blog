@@ -2,9 +2,9 @@
   "posts": [
     {
       "slug": "blood-programming-language-ai-agents-guide-2026",
-      "title": "BLOOD Programming Language Explained (2026–2027): Architecture, Benchmarks, Install Guide & vs Python, JavaScript, Rust, Go",
-      "description": "Fact-checked technical guide to Anomaly's BLOOD programming language (v0.0.30): memory ownership without lifetimes, ~0.2s incremental checks, WebAssembly, AI agent tooling, install steps, pre-alpha security limits, and comparison vs Python, JavaScript, Rust, and Go.",
-      "excerpt": "A technically verified guide to BLOOD—the open-source systems language from Anomaly (OpenCode). Covers memory ownership, compile-time checks, WebAssembly, verified installation (v0.0.30), project-reported benchmarks, pre-alpha security caveats, and BLOOD vs Python, JavaScript, Rust, and Go.",
+      "title": "BLOOD Programming Language Explained (2026–2027): Architecture, AI Coding Workflows, Benchmarks & vs Python, JS, Rust, Go",
+      "description": "Authoritative, fact-checked guide to Anomaly's BLOOD programming language (v0.0.30): compiler architecture, memory ownership, AI coding-agent workflows, install guide, benchmark methodology, and comparison vs Python, JavaScript, Rust, and Go.",
+      "excerpt": "A deep, fact-checked developer guide to BLOOD (v0.0.30) from Anomaly and OpenCode: compiler architecture, verified syntax examples, memory ownership, AI-agent tooling, benchmark transparency, pre-alpha security limits, and how it compares to Python, JavaScript, Rust, and Go.",
       "author": "Veeresh Bashetti",
       "date": "2026-12-31",
       "lastModified": "2027-01-01",
@@ -12,11 +12,11 @@
       "tag": "ai",
       "emoji": "🩸",
       "gradient": "from-[#2A0808] to-[#4D0D14]",
-      "readingTime": "17 min read",
-      "meta": "17 min read · Updated 1 January 2027 · AI Engineering & Systems · Fact-Checked against v0.0.30",
+      "readingTime": "19 min read",
+      "meta": "19 min read · Verified 1 January 2027 · Systems & AI Engineering · Official Source Audit (v0.0.30)",
       "featured": true,
       "image": "https://www.veereshbashetti.com/images/blood-programming-language-ai-agents-guide-2026.webp",
-      "imageAlt": "BLOOD programming language guide thumbnail featuring Veeresh Bashetti alongside systems and AI coding concepts",
+      "imageAlt": "BLOOD programming language technical guide cover featuring Veeresh Bashetti",
       "tags": [
         "Blood Language",
         "AI Coding Agents",
@@ -25,12 +25,12 @@
         "Systems Programming",
         "Blood vs Rust",
         "WebAssembly",
-        "Installation Guide",
-        "2026"
+        "Compiler Architecture",
+        "2027"
       ],
       "seo": {
-        "title": "BLOOD Programming Language Explained: Guide, Install, Benchmarks & Comparison",
-        "description": "Fact-checked guide to Anomaly's BLOOD programming language (v0.0.30): memory ownership, incremental checks, WebAssembly, install guide, pre-alpha limits, and BLOOD vs Python, JS, Rust & Go."
+        "title": "BLOOD Programming Language (2027): Architecture, AI Agents, Benchmarks & Install",
+        "description": "Fact-checked technical guide to Anomaly's BLOOD programming language (v0.0.30): compiler architecture, memory ownership, AI-agent workflow, benchmark methodology, and BLOOD vs Python, JS, Rust & Go."
       }
     },
     {

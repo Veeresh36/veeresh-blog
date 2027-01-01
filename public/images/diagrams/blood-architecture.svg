@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 420" width="900" height="420" role="img" aria-label="BLOOD programming language compiler and runtime architecture diagram">
+  <rect width="900" height="420" rx="18" fill="#14110E"/>
+  <text x="450" y="38" text-anchor="middle" fill="#FAF8F4" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="700">BLOOD Language Architecture (v0.0.30)</text>
+  <text x="450" y="60" text-anchor="middle" fill="#B8AEA4" font-family="system-ui, -apple-system, sans-serif" font-size="12">Self-hosting compiler pipeline from .blood source to Native LLVM or WebAssembly</text>
+
+  <!-- Source Layer -->
+  <rect x="40" y="88" width="210" height="240" rx="14" fill="#1E1915" stroke="#3D342C" stroke-width="1.5"/>
+  <text x="145" y="116" text-anchor="middle" fill="#FF6B78" font-family="system-ui, sans-serif" font-size="12" font-weight="700">1. SOURCE &amp; PACKAGES</text>
+  <rect x="58" y="134" width="174" height="46" rx="8" fill="#2A221C" stroke="#4A3F35"/>
+  <text x="145" y="155" text-anchor="middle" fill="#FAF8F4" font-family="monospace" font-size="12" font-weight="600">*.blood + package.blood</text>
+  <text x="145" y="171" text-anchor="middle" fill="#A89E94" font-family="system-ui, sans-serif" font-size="10">needs / fails / where / @derive</text>
+
+  <rect x="58" y="194" width="174" height="52" rx="8" fill="#2A221C" stroke="#4A3F35"/>
+  <text x="145" y="216" text-anchor="middle" fill="#FAF8F4" font-family="monospace" font-size="12" font-weight="600">std/ &amp; pkg/ Libraries</text>
+  <text x="145" y="233" text-anchor="middle" fill="#A89E94" font-family="system-ui, sans-serif" font-size="10">http, sql, ui, json, verify</text>
+
+  <rect x="58" y="260" width="174" height="50" rx="8" fill="#2A221C" stroke="#4A3F35"/>
+  <text x="145" y="281" text-anchor="middle" fill="#FAF8F4" font-family="monospace" font-size="12" font-weight="600">CLI Introspection</text>
+  <text x="145" y="298" text-anchor="middle" fill="#A89E94" font-family="system-ui, sans-serif" font-size="10">blood map / show / guide</text>
+
+  <!-- Arrow 1 -->
+  <path d="M256 208 L298 208" stroke="#E60023" stroke-width="2.5" fill="none"/>
+  <polygon points="298,202 310,208 298,214" fill="#E60023"/>
+
+  <!-- Compiler Core -->
+  <rect x="314" y="88" width="272" height="240" rx="14" fill="#1E1915" stroke="#E60023" stroke-width="1.5"/>
+  <text x="450" y="116" text-anchor="middle" fill="#FF6B78" font-family="system-ui, sans-serif" font-size="12" font-weight="700">2. SELF-HOSTING COMPILER</text>
+
+  <rect x="334" y="134" width="232" height="50" rx="8" fill="#2B181A" stroke="#7A242D"/>
+  <text x="450" y="156" text-anchor="middle" fill="#FAF8F4" font-family="system-ui, sans-serif" font-size="12" font-weight="700">Store-Backed Cache</text>
+  <text x="450" y="173" text-anchor="middle" fill="#D4C8BE" font-family="system-ui, sans-serif" font-size="10">~/.cache/blood · incremental check &amp; test</text>
+
+  <rect x="334" y="196" width="232" height="54" rx="8" fill="#2A221C" stroke="#4A3F35"/>
+  <text x="450" y="218" text-anchor="middle" fill="#FAF8F4" font-family="system-ui, sans-serif" font-size="12" font-weight="700">Type, Effect &amp; Ownership Checks</text>
+  <text x="450" y="235" text-anchor="middle" fill="#A89E94" font-family="system-ui, sans-serif" font-size="10">borrow / mut / move (pre-alpha gaps noted)</text>
+
+  <rect x="334" y="262" width="232" height="48" rx="8" fill="#2A221C" stroke="#4A3F35"/>
+  <text x="450" y="283" text-anchor="middle" fill="#FAF8F4" font-family="system-ui, sans-serif" font-size="12" font-weight="700">LLVM Backend (-O3 Release)</text>
+  <text x="450" y="299" text-anchor="middle" fill="#A89E94" font-family="system-ui, sans-serif" font-size="10">Clang 16+ / ARM64 Clang 18+ / wasm-ld</text>
+
+  <!-- Arrow 2 -->
+  <path d="M592 208 L634 208" stroke="#E60023" stroke-width="2.5" fill="none"/>
+  <polygon points="634,202 646,208 634,214" fill="#E60023"/>
+
+  <!-- Targets -->
+  <rect x="650" y="88" width="210" height="240" rx="14" fill="#1E1915" stroke="#3D342C" stroke-width="1.5"/>
+  <text x="755" y="116" text-anchor="middle" fill="#FF6B78" font-family="system-ui, sans-serif" font-size="12" font-weight="700">3. OUTPUT TARGETS</text>
+
+  <rect x="668" y="138" width="174" height="54" rx="8" fill="#162920" stroke="#285E45"/>
+  <text x="755" y="160" text-anchor="middle" fill="#6EE7B7" font-family="system-ui, sans-serif" font-size="12" font-weight="700">Native Binaries</text>
+  <text x="755" y="177" text-anchor="middle" fill="#C7EBD9" font-family="system-ui, sans-serif" font-size="10">macOS ARM64, Linux, Win (exp.)</text>
+
+  <rect x="668" y="206" width="174" height="54" rx="8" fill="#1A2233" stroke="#344B73"/>
+  <text x="755" y="228" text-anchor="middle" fill="#93C5FD" font-family="system-ui, sans-serif" font-size="12" font-weight="700">WebAssembly (WASM)</text>
+  <text x="755" y="245" text-anchor="middle" fill="#C7DDFB" font-family="system-ui, sans-serif" font-size="10">No GC runtime · ui.web support</text>
+
+  <rect x="668" y="274" width="174" height="38" rx="8" fill="#2A221C" stroke="#4A3F35"/>
+  <text x="755" y="297" text-anchor="middle" fill="#FAF8F4" font-family="system-ui, sans-serif" font-size="11" font-weight="600">Static / Shared C ABI Libs</text>
+
+  <text x="450" y="388" text-anchor="middle" fill="#8C7E74" font-family="system-ui, sans-serif" font-size="11">Source: Official anomalyco/blood README, SKILL.md &amp; v0.0.30 release documentation</text>
+</svg>
