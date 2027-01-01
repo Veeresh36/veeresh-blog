@@ -102,7 +102,7 @@ faqs:
 
 ## 1. Introduction: Why BLOOD Is Attracting Developer Attention
 
-On December 22, 2026, Kit Langton and **Anomaly**—the team behind the open-source AI coding agent **OpenCode**—published the first public pre-alpha release (`v0.0.19`) of **BLOOD** ([github.com/anomalyco/blood](https://github.com/anomalyco/blood), [blood-lang.org](https://blood-lang.org/)). Within days, the repository crossed **32,000+ GitHub stars**, sparking intense debate across Hacker News, GitHub, and developer communities.
+On December 22, 2026, Kit Langton and **Anomaly**—the team behind the open-source AI coding agent **OpenCode**—published the first public pre-alpha release (`v0.0.19`) of **BLOOD** ([github.com/anomalyco/blood](https://github.com/anomalyco/blood), [blood-lang.org](https://blood-lang.org/)). As of January 1, 2027, the repository had reached **32,800+ GitHub stars**—reflecting strong early curiosity rather than proven production adoption.
 
 Part of the attention comes from **timing**: in late 2026, AI coding agents are writing substantial amounts of code, and developers are questioning whether existing toolchains—designed decades ago for human typing speeds—are optimal for automated edit-check-test loops. Another part comes from **engineering ambition**: BLOOD launched on day one with a self-hosting compiler, a standard library, native UI packages, WebAssembly output, and a companion benchmark repository ([anomalyco/blood-benchmarks](https://github.com/anomalyco/blood-benchmarks)).
 
@@ -121,7 +121,7 @@ It is important to clarify what BLOOD is **not**:
 Humans write BLOOD directly, and the compiler itself is written in BLOOD (self-hosting). At the same time, its toolchain, documentation, and verification loop are explicitly designed to support **AI coding-agent workflows** alongside human developers.
 
 ### Who Created BLOOD and Why Was It Developed?
-BLOOD was created by **Kit Langton** and the team at **Anomaly** (the creators of **OpenCode**). Langton announced the project on November 7, 2026, with the stated goal of building a fast, memory-safe language with an expressive type and effect system capable of rewriting much of Anomaly's own software.
+BLOOD was created by **Kit Langton** and the team at **Anomaly** (the creators of **OpenCode**). Langton announced the project on November 7, 2026, with the stated design goal of building a fast, compile-time ownership-checked language with an expressive type and effect system (though [`.github/SECURITY.md`](https://github.com/anomalyco/blood/blob/dev/.github/SECURITY.md) notes the ownership checker is still pre-alpha with known gaps).
 
 ### The Problem BLOOD Attempts to Solve
 While building and running [AI coding agents](/blog/ai-coding-agents-2026-developer-workflow) in production, Anomaly encountered three recurring bottlenecks in mainstream languages:
@@ -163,7 +163,7 @@ The following **illustrative examples** are reproduced from the [official BLOOD 
 
 ### Example 1: Explicit Effects (`needs`) and Test Swapping (`provide`)
 
-```rust
+```text
 fn page_size() -> u64 needs { std.sys.Fs } {
     let text = std.sys.Fs.read_text("page_size.txt") ?? ""
     std.num.parse_u64(text.trim()) ?? 25
@@ -186,7 +186,7 @@ test "read the page size from a file" {
 
 ### Example 2: Refinement Types (`where`)
 
-```rust
+```text
 type Month = u8 where self >= 1 && self <= 12
 ```
 
@@ -194,7 +194,7 @@ Here, `Month` is an unsigned 8-bit integer constrained to `1..=12`. According to
 
 ### Example 3: Property-Based Testing & Input Shrinking
 
-```rust
+```text
 fn page_count(rows: u64) -> u64 { rows / 25 }
 
 test "all rows fit on the pages" (seed: u64, mut random: std.Tape) {
@@ -207,7 +207,7 @@ This property test exposes an integer-division bug (`rows / 25` rounds down when
 
 ### Example 4: Typed Error Contracts & Simulated Disk Faults
 
-```rust
+```text
 fn save_note(path: str, body: [u8]) -> u64 needs { std.sys.Fs, std.sys.Clock } fails { std.sys.IoError } {
     let ts = std.sys.Clock.now()
     std.sys.Fs.write_atomic(path, body)?
@@ -231,7 +231,7 @@ Languages like Python, JavaScript, and Go use a **Garbage Collector (GC)**, trad
   1. **Bare parameter (`x: T`):** Read-only borrow by default; the caller retains ownership.
   2. **Mutable borrow (`mut x: T`):** Exclusive write access (explicit `mut` at the call site as well as the signature).
   3. **Ownership transfer (`move x: T`):** Permanently moves ownership into the callee.
-- **Zero-RC 24-Byte Buffers:** Types like `str`, `Vec<T>`, and `buf<T>` use a 24-byte stack layout. Strings or buffers of **23 bytes or less** are stored inline on the stack with zero heap allocation. Larger values use uniquely owned heap storage (`Box<T>` is 8 bytes on 64-bit), while explicit shared concurrency uses `Shared<T>`, `Channel<T>`, or `Sink<T>`.
+- **Zero-RC 24-Byte Buffers ([`skills/blood/SKILL.md`](https://github.com/anomalyco/blood/blob/dev/skills/blood/SKILL.md)):** Types like `str`, `Vec<T>`, and `buf<T>` use a 24-byte stack layout. Strings or buffers of **23 bytes or less** are stored inline on the stack with zero heap allocation. Larger values use uniquely owned heap storage (`Box<T>` is 8 bytes on 64-bit), while explicit shared concurrency uses `Shared<T>`, `Channel<T>`, or `Sink<T>`.
 
 ### Compile-Time Verification & Model Checking
 Beyond types and ownership, BLOOD integrates:
@@ -260,7 +260,7 @@ Why has BLOOD become a focal point in AI engineering discussions? Because it tre
 ### Design Goals vs. Demonstrated Capabilities (Editorial Analysis)
 It is important to separate **what BLOOD is designed to enable** from **what has been independently proven**:
 - **Demonstrated in the toolchain:** Offline CLI symbol inspection (`blood map`/`show`/`guide`), explicit `needs`/`fails`/`provide` effect signatures, and dependency-scoped `blood check`/`blood test` exist in the shipping `v0.0.30` compiler.
-- **Still unproven / requires caution:** There is **no official reproducible benchmark** proving a specific percentage (such as "80%") of token savings, nor does fast type-checking guarantee that an agent picks the right business logic or security rules. Human code review remains essential, especially while BLOOD's own syntax and ownership rules evolve rapidly.
+- **Still unproven / requires caution:** There is **no official reproducible benchmark** proving a specific percentage of AI token savings, nor does fast type-checking guarantee that an agent picks the right business logic or security rules. Human code review remains essential, especially while BLOOD's own syntax and ownership rules evolve rapidly.
 
 *(For how MCP and structured tool interfaces work in mainstream TypeScript/JS stacks today, see our [Model Context Protocol (MCP) Guide](/blog/mcp-model-context-protocol-typescript-server-guide).)*
 
@@ -428,7 +428,7 @@ Yes. BLOOD is completely free and open source under the MIT License, with pre-bu
 
 ---
 
-## Research Methodology and Verification
+## Research Methodology and Technical Verification
 
 **Last Verified:** January 1, 2027 (against `anomalyco/blood` **`v0.0.30`**).
 

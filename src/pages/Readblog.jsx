@@ -785,7 +785,7 @@ const ArticleHeader = ({ fm, readTime, dark, onBookmark, bookmarked, streak, vie
               </Link>
               <Link to="/about#editorial-standards" className="text-[0.65rem] font-semibold px-2 py-0.5 rounded-full no-underline transition-opacity hover:opacity-80"
                 style={{ background: dark ? "rgba(16,185,129,0.14)" : "#ECFDF5", color: dark ? "#6EE7B7" : "#047857" }}>
-                ✓ Tested &amp; Verified
+                Research-Based Guide
               </Link>
             </div>
             <div className="flex items-center gap-2 text-[0.73rem] flex-wrap" style={{ color: dark ? "rgba(250,248,244,0.65)" : "#9C8E84" }}>
