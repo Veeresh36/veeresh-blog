@@ -333,7 +333,7 @@ function SEOHead({ frontmatter: fm, slug, content = "", morePosts = [] }) {
   const words = content.trim().split(/\s+/).length;
   const readMinutes = Math.max(1, Math.round(words / 238));
   const tags = normalizeTags(fm.tags);
-  const modified = fm.updated || fm.date || "";
+  const modified = fm.lastModified || fm.updated || fm.date || "";
 
   const currentIdx = morePosts.findIndex(p => p.slug === slug);
   const prevPost = morePosts[currentIdx - 1];
@@ -348,14 +348,16 @@ function SEOHead({ frontmatter: fm, slug, content = "", morePosts = [] }) {
       image: img ? [img] : undefined,
       datePublished: fm.date || "",
       dateModified: modified,
+      articleSection: fm.seo?.articleSection || fm.category || "Technology",
       mainEntityOfPage: { "@type": "WebPage", "@id": url },
       author: {
         "@type": "Person",
+        "@id": `${BASE_URL}/#person`,
         name: fm.author || SITE.name,
         url: `${BASE_URL}/about`,
-        sameAs: [AUTHOR_SOCIALS.github, AUTHOR_SOCIALS.linkedin, AUTHOR_SOCIALS.pinterest].filter(Boolean),
+        sameAs: [AUTHOR_SOCIALS.github, AUTHOR_SOCIALS.linkedin].filter(Boolean),
       },
-      publisher: { "@type": "Person", name: SITE.name, url: BASE_URL },
+      publisher: { "@type": "Person", "@id": `${BASE_URL}/#person`, name: SITE.name, url: BASE_URL },
       keywords: tags.join(", "),
       inLanguage: "en-IN",
       url,

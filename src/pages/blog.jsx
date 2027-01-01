@@ -471,6 +471,11 @@ const SEOHead = ({ posts = [] }) => {
                 "url": SITE_URL,
                 "name": SITE_NAME,
                 "publisher": { "@id": `${SITE_URL}/#person` },
+                "potentialAction": {
+                    "@type": "SearchAction",
+                    "target": `${SITE_URL}/blog?q={search_term_string}`,
+                    "query-input": "required name=search_term_string",
+                },
             },
             {
                 "@type": "Blog",
@@ -487,7 +492,7 @@ const SEOHead = ({ posts = [] }) => {
                         ? (p.image.startsWith("http") ? p.image : `${SITE_URL}${p.image}`)
                         : OG_IMAGE,
                     "datePublished": toIsoDate(p.date),
-                    "dateModified": toIsoDate(p.modified || p.date),
+                    "dateModified": toIsoDate(p.lastModified || p.modified || p.date),
                     "keywords": (p.keywords || []).join(", "),
                     "url": `${SITE_URL}/blog/${p.slug}`,
                     "mainEntityOfPage": `${SITE_URL}/blog/${p.slug}`,
