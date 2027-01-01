@@ -2,35 +2,35 @@
   "posts": [
     {
       "slug": "blood-programming-language-ai-agents-guide-2026",
-      "title": "Blood Programming Language Explained (2026): What It Is, How It Works, Installation Guide, Benefits & Technical Differences",
-      "description": "A balanced 50/50 guide to Anomaly's Blood programming language: plain-English explanation of what it is and how it works, step-by-step installation guide, real benefits, and technical differences vs Rust, Go, and TypeScript.",
-      "excerpt": "Everything you need to know about Blood—the viral open-source language from the creators of OpenCode. Covers what it is, how it works under the hood, how to install it step by step, key benefits, and technical differences against Rust, Go, and TypeScript.",
+      "title": "BLOOD Programming Language Explained (2026–2027): Architecture, Benchmarks, Install Guide & vs Python, JavaScript, Rust, Go",
+      "description": "Fact-checked technical guide to Anomaly's BLOOD programming language (v0.0.30): memory ownership without lifetimes, ~0.2s incremental checks, WebAssembly, AI agent tooling, install steps, pre-alpha security limits, and comparison vs Python, JavaScript, Rust, and Go.",
+      "excerpt": "A technically verified guide to BLOOD—the open-source systems language from Anomaly (OpenCode). Covers memory ownership, compile-time checks, WebAssembly, verified installation (v0.0.30), project-reported benchmarks, pre-alpha security caveats, and BLOOD vs Python, JavaScript, Rust, and Go.",
       "author": "Veeresh Bashetti",
       "date": "2026-12-31",
-      "lastModified": "2026-12-31",
+      "lastModified": "2027-01-01",
       "category": "tech",
       "tag": "ai",
       "emoji": "🩸",
       "gradient": "from-[#2A0808] to-[#4D0D14]",
-      "readingTime": "16 min read",
-      "meta": "16 min read · 31 December 2026 · AI Engineering & Systems · Beginner-Friendly + Technical",
+      "readingTime": "17 min read",
+      "meta": "17 min read · Updated 1 January 2027 · AI Engineering & Systems · Fact-Checked against v0.0.30",
       "featured": true,
       "image": "https://www.veereshbashetti.com/images/blood-programming-language-ai-agents-guide-2026.webp",
-      "imageAlt": "Blood Programming Language Explained featuring Veeresh Bashetti",
+      "imageAlt": "BLOOD programming language guide thumbnail featuring Veeresh Bashetti alongside systems and AI coding concepts",
       "tags": [
         "Blood Language",
         "AI Coding Agents",
         "OpenCode",
         "Anomaly",
         "Systems Programming",
-        "Rust vs Blood",
+        "Blood vs Rust",
         "WebAssembly",
         "Installation Guide",
         "2026"
       ],
       "seo": {
-        "title": "Blood Programming Language Explained (2026): Guide, Install & Differences",
-        "description": "Balanced 50/50 guide to Blood by Anomaly (OpenCode): what it is, how it works, step-by-step installation guide, benefits, and technical differences vs Rust, Go & TypeScript."
+        "title": "BLOOD Programming Language Explained: Guide, Install, Benchmarks & Comparison",
+        "description": "Fact-checked guide to Anomaly's BLOOD programming language (v0.0.30): memory ownership, incremental checks, WebAssembly, install guide, pre-alpha limits, and BLOOD vs Python, JS, Rust & Go."
       }
     },
     {
