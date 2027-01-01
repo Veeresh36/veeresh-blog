@@ -1,0 +1,66 @@
+<svg width="1200" height="320" viewBox="0 0 1200 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="320" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#070B14"/>
+      <stop offset="50%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <radialGradient id="glow1" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(220 70) rotate(35) scale(420 220)">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(980 250) rotate(-25) scale(400 220)">
+      <stop offset="0%" stop-color="#818CF8" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#818CF8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="accent" x1="80" y1="120" x2="700" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="50%" stop-color="#818CF8"/>
+      <stop offset="100%" stop-color="#34D399"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#94A3B8" stroke-opacity="0.08" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="320" rx="20" fill="url(#bg)"/>
+  <rect width="1200" height="320" rx="20" fill="url(#grid)"/>
+  <rect width="1200" height="320" rx="20" fill="url(#glow1)"/>
+  <rect width="1200" height="320" rx="20" fill="url(#glow2)"/>
+  <rect x="1" y="1" width="1198" height="318" rx="19" stroke="#334155" stroke-opacity="0.7"/>
+
+  <!-- Left Status Pill -->
+  <rect x="64" y="48" width="248" height="30" rx="15" fill="#0F172A" stroke="#38BDF8" stroke-opacity="0.45"/>
+  <circle cx="84" cy="63" r="5" fill="#34D399"/>
+  <text x="98" y="68" fill="#E2E8F0" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="13" font-weight="600" letter-spacing="0.8">VEERESHBASHETTI.COM // LIVE</text>
+
+  <!-- Main Title -->
+  <text x="64" y="132" fill="#F8FAFC" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="46" font-weight="800" letter-spacing="-0.8">Veeresh Bashetti</text>
+  <text x="64" y="176" fill="url(#accent)" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="24" font-weight="700">Engineering Blog · Developer Guides · AI &amp; Web Architecture</text>
+  <text x="64" y="212" fill="#94A3B8" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="16">Practical Python, Django, React, SQL, HTML/CSS &amp; Production AI Engineering — built with Vite SSG.</text>
+
+  <!-- Bottom Feature Pills -->
+  <rect x="64" y="242" width="142" height="32" rx="8" fill="#1E293B" stroke="#334155"/>
+  <text x="80" y="263" fill="#38BDF8" font-family="Consolas, monospace" font-size="13" font-weight="600">React 19 + SSG</text>
+
+  <rect x="218" y="242" width="148" height="32" rx="8" fill="#1E293B" stroke="#334155"/>
+  <text x="234" y="263" fill="#818CF8" font-family="Consolas, monospace" font-size="13" font-weight="600">Auto Sitemap/RSS</text>
+
+  <rect x="378" y="242" width="128" height="32" rx="8" fill="#1E293B" stroke="#334155"/>
+  <text x="394" y="263" fill="#34D399" font-family="Consolas, monospace" font-size="13" font-weight="600">AMP + llms.txt</text>
+
+  <!-- Right Terminal Card -->
+  <rect x="816" y="48" width="320" height="224" rx="14" fill="#0B1120" stroke="#334155"/>
+  <circle cx="840" cy="70" r="5" fill="#F87171"/>
+  <circle cx="858" cy="70" r="5" fill="#FBBF24"/>
+  <circle cx="876" cy="70" r="5" fill="#34D399"/>
+  <text x="900" y="74" fill="#64748B" font-family="Consolas, monospace" font-size="12">pipeline.sh</text>
+  <line x1="816" y1="88" x2="1136" y2="88" stroke="#1E293B"/>
+
+  <text x="836" y="116" fill="#38BDF8" font-family="Consolas, monospace" font-size="13">$ npm run build</text>
+  <text x="836" y="144" fill="#94A3B8" font-family="Consolas, monospace" font-size="12">1. generate-sitemap.js</text>
+  <text x="836" y="166" fill="#34D399" font-family="Consolas, monospace" font-size="12">   ✓ sitemap.xml + rss.xml</text>
+  <text x="836" y="192" fill="#94A3B8" font-family="Consolas, monospace" font-size="12">2. vite-react-ssg build</text>
+  <text x="836" y="214" fill="#94A3B8" font-family="Consolas, monospace" font-size="12">3. generate-amp.mjs</text>
+  <text x="836" y="244" fill="#818CF8" font-family="Consolas, monospace" font-size="12">▲ Deployed on Vercel</text>
+</svg>

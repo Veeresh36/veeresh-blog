@@ -1,47 +1,70 @@
 <div align="center">
 
-# Veeresh Bashetti — Engineering Blog
+<img src=".github/banner.svg" alt="Veeresh Bashetti — Engineering Blog" width="100%" />
 
-**Practical Python, Django, React, SQL, HTML/CSS & AI Engineering Guides**
+<br />
 
-[![Live Website](https://img.shields.io/badge/Live-veereshbashetti.com-0A66C2?style=for-the-badge&logo=googlechrome&logoColor=white)](https://www.veereshbashetti.com)
+[![Live Site](https://img.shields.io/badge/Live-veereshbashetti.com-0A66C2?style=for-the-badge&logo=googlechrome&logoColor=white)](https://www.veereshbashetti.com)
+[![GitHub](https://img.shields.io/badge/Repo-Veeresh36%2Fveeresh--blog-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Veeresh36/veeresh-blog)
 [![React 19](https://img.shields.io/badge/React-19-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)](https://react.dev/)
 [![Vite SSG](https://img.shields.io/badge/Vite-SSG-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vite.dev/)
-[![Tailwind CSS v4](https://img.shields.io/badge/Tailwind_CSS-v4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
-[![Deployed on Vercel](https://img.shields.io/badge/Vercel-Deployed-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://vercel.com/)
+[![Tailwind CSS v4](https://img.shields.io/badge/Tailwind-v4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
 
-[Website](https://www.veereshbashetti.com) · [All Articles](https://www.veereshbashetti.com/blog) · [Series](https://www.veereshbashetti.com/series) · [RSS Feed](https://www.veereshbashetti.com/rss.xml) · [Sitemap](https://www.veereshbashetti.com/sitemap.xml)
+**[Explore the Blog](https://www.veereshbashetti.com/blog)** · **[Browse Series](https://www.veereshbashetti.com/series)** · **[RSS Feed](https://www.veereshbashetti.com/rss.xml)** · **[Sitemap](https://www.veereshbashetti.com/sitemap.xml)** · **[llms.txt](https://www.veereshbashetti.com/llms.txt)**
 
 </div>
 
 ---
 
-## Overview
+> [!NOTE]
+> **Mission:** Zero-fluff, project-tested tutorials for developers — covering **Python, Django, React, SQL, HTML/CSS, and AI Engineering**, statically pre-rendered for instant loads and clean technical SEO.
 
-Source repository for **[veereshbashetti.com](https://www.veereshbashetti.com)** — a statically generated developer blog focused on project-tested tutorials, beginner-to-pro series, and practical web engineering guides.
+## Publishing & Build Pipeline
 
-Every post is authored in Markdown, pre-rendered at build time with `vite-react-ssg`, and paired with automated sitemap, RSS, `llms.txt`, AMP, and newsletter workflows.
+Every merge to `main` automatically regenerates feeds, pre-renders static HTML + AMP pages, deploys to Vercel, and notifies subscribers:
+
+```mermaid
+flowchart LR
+    A["Markdown Posts + SERIES.md"] --> B["generate-sitemap.js"]
+    B --> C["sitemap.xml / rss.xml / llms.txt"]
+    B --> D["vite-react-ssg build"]
+    D --> E["generate-amp.mjs"]
+    E --> F["Vercel Production + 308 Redirects"]
+    A --> G["GitHub Actions Newsletter"]
+```
+
+---
+
+## Featured Series & Flagship Guides
+
+| Track | Status | Highlights | Link |
+| :--- | :--- | :--- | :--- |
+| **HTML Beginner to Pro (2026)** | Completed (7 Parts) | Document structure, semantic HTML5, forms, tables, SEO & native 2026 APIs | [Read Series](https://www.veereshbashetti.com/series/html-beginner-to-pro-2026) |
+| **CSS Beginner to Pro (2027)** | Active (10 Parts) | Box model, Flexbox, Grid, Container Queries, `@layer` & animations | [Roadmap](SERIES.md) |
+| **Developer Tools & AI** | Evergreen Guides | Prompt Engineering, 18 Free Websites, 15 SQL Queries, Chrome Extensions | [Browse Tech](https://www.veereshbashetti.com/category/tech) |
 
 ---
 
 ## Tech Stack
 
-| Layer | Technology |
+| Layer | Powered By |
 | :--- | :--- |
-| **Framework & SSG** | React 19, Vite 8, `vite-react-ssg`, React Router v6 |
+| **Frontend & SSG** | React 19, Vite 8, `vite-react-ssg`, React Router v6 |
 | **Styling** | Tailwind CSS v4 (`@tailwindcss/vite`) |
-| **Content & Markdown** | `gray-matter`, `react-markdown`, `marked`, `remark-gfm`, `rehype-highlight` |
-| **SEO & Feeds** | `react-helmet-async`, custom `generate-sitemap.js` (`sitemap.xml`, `rss.xml`, `llms.txt`), `generate-amp.mjs` |
-| **Backend & Analytics** | Vercel Serverless Functions (`api/`), Supabase, Vercel Analytics |
-| **Automation** | GitHub Actions (`.github/workflows/`) for CI & new-post newsletters |
+| **Markdown Pipeline** | `gray-matter`, `react-markdown`, `marked`, `remark-gfm`, `rehype-highlight` |
+| **SEO & Discovery** | `react-helmet-async`, `generate-sitemap.js`, `generate-amp.mjs`, `llms.txt` |
+| **Infra & Automation** | Vercel (`vercel.json`), Supabase, Vercel Analytics, GitHub Actions |
 
 ---
 
-## Repository Structure
+<details>
+<summary><strong>Repository Structure</strong> — click to expand</summary>
 
 ```text
 veeresh-blog/
-├── .github/workflows/       # CI checks & automated newsletter workflows
+├── .github/
+│   ├── banner.svg           # Custom SVG hero banner
+│   └── workflows/           # CI checks & automated new-post newsletter
 ├── api/                     # Vercel serverless API endpoints
 ├── public/
 │   ├── blogs/               # Markdown articles & manifest.json
@@ -58,51 +81,27 @@ veeresh-blog/
 ├── generate-sitemap.js      # Builds sitemap.xml, rss.xml, and llms.txt
 ├── generate-amp.mjs         # Generates AMP pages for indexable posts
 ├── SERIES.md                # Editorial roadmap & active series tracker
+├── CHANGES-ADSENSE-FIX.md   # Niche & AdSense SEO documentation
 └── vercel.json              # Permanent 301/308 redirects & security headers
 ```
 
----
+</details>
 
-## Editorial & Series Workflow
-
-Multi-part series and upcoming posts are tracked in **[SERIES.md](SERIES.md)** alongside `public/blogs/manifest.json`:
-
-- **Completed:** *HTML Beginner to Pro (2026)* (7 parts)
-- **Active:** *CSS Beginner to Pro (2027)* (10 parts)
-- **Planned:** *Next.js Beginner to Pro*, *AI Engineering for Web Developers*, *Browser Internals*, *System Design*
-
-When new posts are merged to `main`, GitHub Actions (`.github/workflows/newsletter-on-new-post.yml`) and Vercel handle feed updates and deployment automatically.
-
----
-
-## Local Development
+<details>
+<summary><strong>Local Development & Build Commands</strong> — click to expand</summary>
 
 ```bash
-# 1. Install dependencies
-npm install
-
-# 2. Start local dev server
-npm run dev
-
-# 3. Regenerate sitemap, RSS, and llms.txt
-npm run generate:sitemap
-
-# 4. Full production SSG + AMP build
-npm run build
-
-# 5. Lint codebase
-npm run lint
+npm install                  # Install dependencies
+npm run dev                  # Start Vite dev server
+npm run generate:sitemap     # Rebuild sitemap.xml, rss.xml, and llms.txt
+npm run build                # Full production SSG + AMP build
+npm run lint                 # Run ESLint
 ```
 
----
-
-## SEO & Maintenance
-
-- **Redirects & Headers:** Managed in [vercel.json](vercel.json) (`non-www` → `www`, legacy category/review redirects, security headers).
-- **Niche & AdSense Configuration:** Documented in [CHANGES-ADSENSE-FIX.md](CHANGES-ADSENSE-FIX.md) (`noindex` rules for off-niche posts, indexable `tech` and `career` categories).
+</details>
 
 ---
 
 <div align="center">
-  Built and maintained by <a href="https://www.veereshbashetti.com/about">Veeresh Bashetti</a>
+  Crafted by <a href="https://www.veereshbashetti.com/about">Veeresh Bashetti</a> · Built for speed, clarity, and searchability.
 </div>
