@@ -7,6 +7,31 @@ Each daily scheduled run reads this file + `public/blogs/manifest.json` to publi
 
 ## Active Series
 
+### Series 2: CSS Beginner to Pro (2027) — Practical Real-World CSS
+- **seriesSlug:** `css-beginner-to-pro-2027`
+- **seriesTitle:** `CSS Beginner to Pro (2027)`
+- **seriesTotal:** `10`
+- **category:** `tech`
+- **targetAudience:** Complete CSS beginners to intermediate developers—100% practical, zero-fluff, focused strictly on what developers actually use when building modern websites and web apps (no obsolete floats or academic trivia).
+- **status:** `active` (Starting Jan 2, 2027 — Part 1 next)
+
+| Part | Status | Slug / Planned Topic |
+| :--- | :--- | :--- |
+| 1 | `pending` | `css-beginner-to-pro-part-1-2027` — What Is CSS & How Browsers Style Pages: Selectors, Specificity, Cascade & Inheritance |
+| 2 | `pending` | `css-beginner-to-pro-part-2-2027` — CSS Box Model, Sizing Units & Typography: `box-sizing`, `rem`/`em`, `clamp()`, Fonts & Colors |
+| 3 | `pending` | `css-beginner-to-pro-part-3-2027` — Modern CSS Flexbox: Alignment, Wrapping, `gap` & Real UI Components |
+| 4 | `pending` | `css-beginner-to-pro-part-4-2027` — CSS Grid Mastery: Page Layouts, `fr`, `minmax()`, `auto-fit` & Subgrid |
+| 5 | `pending` | `css-beginner-to-pro-part-5-2027` — Responsive Design & Modern Breakpoints: Mobile-First, Container Queries & Fluid Layouts |
+| 6 | `pending` | `css-beginner-to-pro-part-6-2027` — CSS Positioning, Layering & Stacking Contexts: `sticky`, `z-index`, `isolation` & Anchor Positioning |
+| 7 | `pending` | `css-beginner-to-pro-part-7-2027` — Styling Forms, Interactive States & Accessibility: `:focus-visible`, `:has()`, `:user-invalid` & Custom Controls |
+| 8 | `pending` | `css-beginner-to-pro-part-8-2027` — CSS Variables, Dark Mode & Design Systems: Custom Properties, `light-dark()`, `@layer` & Nesting |
+| 9 | `pending` | `css-beginner-to-pro-part-9-2027` — Smooth CSS Transitions, Animations & Micro-Interactions: `transform`, `@keyframes`, `@starting-style` & `prefers-reduced-motion` |
+| 10 | `pending` | `css-beginner-to-pro-part-10-2027` — Production CSS Architecture, Performance & Tailwind CSS Bridge: Reset, `content-visibility`, Logical Properties & CLS |
+
+---
+
+## Completed Series
+
 ### Series 1: HTML Beginner to Pro (2026)
 - **seriesSlug:** `html-beginner-to-pro-2026`
 - **seriesTitle:** `HTML Beginner to Pro (2026)`
