@@ -159,7 +159,7 @@ BLOOD separates fast incremental checking (`blood check`) from full native binar
 
 ## 4. Understanding BLOOD Syntax with Verified Examples
 
-The following examples come directly from the [official BLOOD README](https://github.com/anomalyco/blood) and [blood-lang.org](https://blood-lang.org/) (verified against `v0.0.30` syntax rules in `skills/blood/SKILL.md`).
+The following **illustrative examples** are reproduced from the [official BLOOD README](https://github.com/anomalyco/blood) and [blood-lang.org](https://blood-lang.org/) (`v0.0.30` syntax rules in [`skills/blood/SKILL.md`](https://github.com/anomalyco/blood/blob/dev/skills/blood/SKILL.md)). They were **not** compiled or executed locally during this audit.
 
 ### Example 1: Explicit Effects (`needs`) and Test Swapping (`provide`)
 
@@ -347,45 +347,50 @@ blood rewrite --to X.Y.Z --apply  # apply syntax updates
 
 ## 10. Performance Benchmarks and Methodology
 
-Anomaly maintains a dedicated benchmark repository at [github.com/anomalyco/blood-benchmarks](https://github.com/anomalyco/blood-benchmarks) and highlights headline numbers on [blood-lang.org](https://blood-lang.org/). Full transparency requires examining **how those numbers were measured**:
+Anomaly maintains a benchmark repository at [github.com/anomalyco/blood-benchmarks](https://github.com/anomalyco/blood-benchmarks) and highlights headline numbers on [blood-lang.org](https://blood-lang.org/). Reviewing the underlying receipts (`results/v0.0.17/`, `compiler: blood 0.0.17 #e0a1eb2f`) shows an important gap between marketing headlines and qualified suites:
 
-| Workload (from `blood-lang.org`) | Project-Reported Result | Comparison Baseline | Source & Status |
+| Workload | Reported Result | Baseline | Status & Primary Source |
 | :--- | :--- | :--- | :--- |
-| Regex search (50 MB log) | `2.37×` faster (`36.3 ms` vs `86.2 ms`) | `ripgrep 14` | Project-reported (`blood-lang.org`); **not independently verified as universal** |
-| JSON filtering (15 MB JSON) | `15×` faster | `jq` | Project-reported (`blood-lang.org`) |
-| JSON stream parsing (`gsoc` stream) | `1.42×` faster | `simdjson` | Project-reported (`blood-lang.org`) |
-| Deflate compression (level 6) | `1.38×` faster (`1.1%` smaller) | `libdeflate` | Project-reported (`blood-lang.org`) |
-| Float parsing (map coordinates) | `1.40×` faster | `fast_float` | Project-reported (`blood-lang.org`) |
-| JPEG decoding (4K JPEG) | `1.23×` faster | `libjpeg-turbo` | Project-reported (`blood-lang.org`) |
-| WebAssembly module size (6 workloads) | `25%–27%` (`1.36×`) smaller after gzip | Rust | Project-reported (`blood-lang.org` / `README.md`; 1 workload noted asymmetric) |
+| Regex search (`50 MB` log) | `2.37×` faster (`36.3 ms` vs `86.2 ms`) | `ripgrep 14` | **`PROJECT-REPORTED`** on `blood-lang.org`; `grep` suite in `blood-benchmarks` is **`Pending (no receipt yet)`** |
+| JSON filtering (`15 MB` JSON) | `15×` faster | `jq` | **`PROJECT-REPORTED`** on `blood-lang.org`; `cli-suite` receipt awaiting unified `bbeench.v1` ingestion |
+| JSON stream (`gsoc-2018.json`) | `1.43×` faster (`17.57 ms` vs `25.14 ms`) | `simdjson OD` (AVX-512 disabled) | **`PROJECT-REPORTED`** (`qualified faster` in `results/v0.0.17/json.json`; exploratory cloud VM) |
+| Deflate compress (`Silesia-12`, L6) | `1.38×` faster (`1826 ms` vs `2517 ms`) | `libdeflate` (`x86-64-v3`, no AVX-512) | **`PROJECT-REPORTED`** (`dir. faster (expl.)` in `results/v0.0.17/zlib.json`; noisy A/A `[0.860, 1.093]`) |
+| 4K PNG photo decode | `3.24×` faster (`272.1 ms` vs `882.2 ms`) | `libpng 1.6.43` | **`PROJECT-REPORTED`** (`qualified faster` on synthetic 4K fixture in `image.json`) |
+| WebAssembly module size (6 workloads) | `25%–27%` (`1.36×`) smaller after gzip | Rust | **`PROJECT-REPORTED`** (`blood-lang.org` / `README.md`; 1 workload noted as asymmetric) |
 
-### Benchmark Conditions, Hardware & Independent Findings
-- **Hardware & OS (in `results/v0.0.17/`):** Receipts in `blood-benchmarks` list `blood 0.0.17 (#e0a1eb2f)` on an **`AMD EPYC 9554P 64-Core Processor (1/8 vCPU, Linux x86_64)`** using `bbeench 0.1.0` (`ABBA/random`, `>=10 runs`, `max_load <= 0.5`, hardware PMU `instructions:u`).
-- **Exploratory Tier Tag:** Anomaly itself tags the `v0.0.17` receipts as **`exploratory (not bare-metal publishable)`** because they ran on a shared 8-vCPU cloud VM (with `v0.0.26` reruns in progress and 42 total suites defined: 6 measured, 1 A/A-qualified).
-- **Independent Community Check (Bitdoze, Dec 24, 2026 on Ubuntu 24.04 8-core AMD EPYC VM, `blood 0.0.22` vs `ripgrep 15.1.0`):** Measured `bgrep` startup overhead at ~`37 ms` vs `ripgrep`'s ~`1 ms`. On a 50 MB log, `ripgrep` won by `1.9×` (`28 ms` vs `53 ms`); on a 472 MB log where scanning outweighed startup, `bgrep` won by `2.0×` (`106 ms` vs `209 ms`).
+### Honest Losses & Compile-Scale Trade-Offs (From `blood-benchmarks`)
+Anomaly's own `blood-benchmarks` repository explicitly discloses where BLOOD trails:
+- **Dev & release build times (`compile-scale.json`, 1.045M LOC synthetic 50-package linear chain, `n=1–3` sequential trials):** While `body_edit_leaf_check` (`blood check`) took `77.84 ms` vs `cargo check --workspace` (`541.2 ms`), **`body_edit_leaf_build_dev` took `9480 ms` vs Cargo's `742.9 ms` (`12.8×` slower; Go `1458 ms`)**, and **`cold_build_release` took `62462 ms` vs Cargo's `41805 ms` (`1.5×` slower)**.
+- **Typed JSON (`twitter.json`):** `0.72×` vs `yyjson extract (pool)` (`48.35 ms` vs `34.84 ms`).
+- **LZ4 block decompression (`Silesia-12`):** `0.94×` vs `liblz4 1.10.0` (`1116 ms` vs `1046 ms`, `inconclusive`).
+- **Math kernels (`spectral-norm` / `nbody`):** `0.83×` and `0.93×` vs `clang-23 -O3`.
 
-**Bottom line:** Project-reported benchmarks show promising throughput on specific workloads, **not universal performance guarantees** across every machine, input size, or compiler build.
+### Hardware, Method & Independent Checks
+- **Project Hardware & Driver:** `results/v0.0.17/` receipts were captured on an **`AMD EPYC 9554P 64-Core Processor (1/8 vCPU, Linux x86_64)`** using `bbeench 0.1.0` (`ABBA/random`, `>=10` runs, `max_load <= 0.5`, hardware PMU `instructions:u`) and are tagged **`exploratory (not bare-metal publishable)`** ([blood-benchmarks](https://github.com/anomalyco/blood-benchmarks)). Out of 42 suites, 6 are measured and 1 is A/A-qualified.
+- **Independent Community Check (Bitdoze, Dec 24, 2026 on Ubuntu 24.04 8-core AMD EPYC VM, `blood 0.0.22` vs `ripgrep 15.1.0`):** Measured `bgrep` startup overhead at ~`37 ms` vs `ripgrep`'s ~`1 ms`. On a `50 MB` log, `ripgrep` won by `1.9×` (`28 ms` vs `53 ms`); on a `472 MB` log, `bgrep` won by `2.0×` (`106 ms` vs `209 ms`) ([Bitdoze](https://www.bitdoze.com/blood-programming-language/)).
+
+**Bottom line:** Project-reported benchmarks are not universal guarantees. Startup latency, workload size, CPU flags, and full-build vs incremental-check trade-offs all matter.
 
 ---
 
-## 11. Advantages, Disadvantages, Limitations & Security Considerations
+## Security Limitations and Current Maturity
 
-### Key Advantages
-- Sub-second incremental checking (`blood check`) and dependency-scoped `blood test` shorten iteration loops.
-- Explicit `needs`/`provide` effects and built-in property shrinking reduce mocking boilerplate.
-- First-party batteries (`pkg/`) and compact WebAssembly output (`wasm-ld`) minimize external dependency sprawl.
-- Built-in CLI introspection (`blood map`, `blood show`, `blood guide`) helps both humans and AI agents inspect local APIs offline.
+Based on Anomaly's official [`SECURITY.md`](https://github.com/anomalyco/blood/blob/dev/.github/SECURITY.md), [`README.md`](https://github.com/anomalyco/blood), and [`v0.0.30` release notes](https://github.com/anomalyco/blood/releases):
 
-### Disadvantages, Current Limitations & Security Warnings
-1. **Early Pre-Alpha (`v0.0.30`) & Breaking Changes:** No backward compatibility before `1.0`; `0.0.x` releases ship frequent breaking updates.
-2. **Ownership Checker Gaps:** Anomaly's security policy states the ownership checker still permits some unsafe programs.
-3. **Cryptography & TLS Audit Status:**
-   - For real applications, Anomaly provides `crypto.awslc` and `tls.awslc` (FFI wrappers around AWS-LC and Argon2 via `allow_ffi: true` in `package.blood`), noting that the thin BLOOD wrapper itself has not been audited separately.
-   - Pure-BLOOD crypto and TLS packages (`crypto.Unaudited`, `tls.Unaudited`, `std.crypto`, `pkg/crypto`, `pkg/bls`, `pkg/jwt`, `pkg/kzg`, `pkg/merkle`, `pkg/secp256k1`, `pkg/tls`) are **unaudited**—**do not use them in production**.
-4. **Closed External PRs & Small Ecosystem:** Anomaly accepts bug reports in GitHub Issues but is not taking outside pull requests, and third-party library support is minimal.
+1. **Early Pre-Alpha & Breaking Changes:** BLOOD `0.0.x` (`v0.0.30`) has **no backward compatibility before `1.0`**. Outside pull requests are currently closed.
+2. **Ownership Checker Gaps (`compiler/own/`):** Anomaly's security policy explicitly states that **the ownership checker still accepts some unsafe programs**. Do not treat BLOOD as providing Rust-equivalent compile-time memory-safety guarantees yet.
+3. **Cryptography & TLS Are Not Independently Audited:**
+   - Pure-BLOOD packages (`std.crypto`, `BLAKE3` in `std.hash`, `pkg/bls`, `pkg/jwt`, `pkg/kzg`, `pkg/merkle`, `pkg/secp256k1`, `pkg/tls`, `pkg/tls/io`, `pkg/http/tls`) are **early pre-alpha and unaudited**.
+   - While CI runs `BINSEC/Rel`, `33` Valgrind `ctgrind` suites, `52` Wycheproof files, and `9,762` `x509-limbo` tests, Anomaly notes that **ARM64 has no dynamic constant-time test**, `--dev` builds have no constant-time tests, and `Argon2` is outside those checks.
+   - For real apps, Anomaly provides `crypto.awslc` / `tls.awslc` (FFI wrappers around AWS-LC; the thin BLOOD wrapper itself is unaudited) and recommends terminating TLS in front of BLOOD with Caddy, nginx, HAProxy, or Cloudflare.
+4. **Trust Boundaries & Runtime Pitfalls:**
+   - **`std.Unsafe` confinement:** Downloaded packages cannot use `std.Unsafe` even with `allow_ffi: true`, preventing third-party BLOOD code from forging raw pointers. However, `allow_ffi: true` lets native C/assembly code run with **all of the program's privileges** (not a sandbox).
+   - **Hash maps:** `std.Map` uses a predictable hash; use `std.SecureMap` for untrusted keys.
+   - **Build cache:** Never reuse a `.blood/` cache folder from an untrusted repository—delete it and rebuild.
+   - **Contracts:** `requires` and `ensures` are **runtime traps**, not formal static proofs.
+   - **Windows `0.x`:** Windows `x86-64` remains experimental throughout `0.x`.
 
-### Is BLOOD Ready for Production? & Future Potential
-**No—BLOOD is not ready for production today.** Use it for learning, compiler/agent research, and weekend prototypes. Long-term, if Anomaly stabilizes `v1.0`, closes its ownership checker gaps, and completes independent security audits, BLOOD's design—especially **incremental verification + explicit effects + agent-readable CLI tooling**—could significantly influence next-generation systems languages.
+**Workloads that must avoid BLOOD today:** Production web services, payment/financial systems, authentication/key-management servers, and any security-sensitive environment.
 
 ---
 
@@ -423,26 +428,33 @@ Yes. BLOOD is completely free and open source under the MIT License, with pre-bu
 
 ---
 
-## 13. Final Verdict & Editorial Methodology
+## Research Methodology and Verification
 
-BLOOD is one of the most technically interesting language experiments of late 2026–2027 because it asks a sharp architectural question: *what happens when a systems compiler optimizes for sub-second incremental checks, explicit effects, and agent-friendly CLI introspection from day one?*
+**Last Verified:** January 1, 2027 (against `anomalyco/blood` **`v0.0.30`**).
 
-At the same time, **accuracy comes before hype**: as of `v0.0.30`, BLOOD is an **early pre-alpha language** with evolving syntax, known ownership checker gaps, unaudited native crypto/TLS, and exploratory cloud-VM benchmarks. Explore it in a sandbox to learn its ideas—while relying on **Python, JavaScript/TypeScript, Go, and Rust** for production systems.
+This audit prioritizes primary technical evidence in strict order: (1) official documentation and repository source files (`README.md`, `skills/blood/SKILL.md`, `docs/guide/language.md`), (2) official release notes (`v0.0.30`), (3) the project's security policy (`.github/SECURITY.md`), and (4) reproducible benchmark receipts (`anomalyco/blood-benchmarks/results/v0.0.17/`).
 
-**Editorial & Research Methodology (Last Verified: January 1, 2027):**  
-Every technical specification, system requirement, syntax snippet, and pre-alpha caveat in this guide was verified directly against Anomaly's official GitHub repository, `v0.0.30` release notes, `skills/blood/SKILL.md`, `blood-lang.org`, and `anomalyco/blood-benchmarks`. No local compiler execution was fabricated, and project-reported benchmarks are explicitly separated from independent community measurements and editorial opinion.
+To maintain strict research credibility, every section distinguishes between:
+1. **Official project statements** (e.g., platform requirements, pre-alpha warnings, `0.2s` compiler-check note).
+2. **Source-code & security-policy observations** (e.g., `std.Unsafe` confinement, `std.Map` vs `std.SecureMap`, `requires`/`ensures` runtime traps).
+3. **Independently reproduced results** (e.g., Bitdoze's Dec 24, 2026 `bgrep` vs `ripgrep` Ubuntu 24.04 measurements).
+4. **Editorial interpretation** (e.g., where Python, JavaScript, Go, and Rust remain stronger production choices).
+
+No personal compiler execution, local benchmark runs, or production deployment experience were fabricated.
 
 ---
 
-## 14. Official References and Further Reading
+## Official References and Further Reading
 
-- **Officially Documented Facts & Release Notes:**
-  - [BLOOD Official GitHub Repository (`anomalyco/blood`)](https://github.com/anomalyco/blood) — README, platform requirements, `needs`/`provide` examples, cryptography/TLS guidance, and pre-alpha warnings.
-  - [BLOOD Official Releases (`v0.0.30`)](https://github.com/anomalyco/blood/releases) — AArch64 Clang 18+ floor, ownership checker fixes, and release archives.
-  - [BLOOD Agent Skill Specification (`skills/blood/SKILL.md`)](https://github.com/anomalyco/blood/blob/dev/skills/blood/SKILL.md) — `blood map`, `blood show`, `blood guide`, ownership/buffer rules, and Windows `install.ps1` instructions.
-- **Project-Reported Benchmarks & Methodology:**
+- **Official Documentation, Source & Security Policy:**
+  - [BLOOD Official GitHub Repository (`anomalyco/blood`)](https://github.com/anomalyco/blood) — README, platform matrix, `needs`/`provide` examples, and license.
+  - [BLOOD Security Policy (`.github/SECURITY.md`)](https://github.com/anomalyco/blood/blob/dev/.github/SECURITY.md) — Ownership gaps, `std.Unsafe` confinement, `allow_ffi` trust model, and crypto/TLS caveats.
+  - [BLOOD Official Releases (`v0.0.30`)](https://github.com/anomalyco/blood/releases) — AArch64 Clang 18+ floor, ownership fixes, and release archives.
+  - [BLOOD Agent Skill Specification (`skills/blood/SKILL.md`)](https://github.com/anomalyco/blood/blob/dev/skills/blood/SKILL.md) — CLI introspection (`blood map`, `blood show`, `blood guide`), 24B buffers, and Windows `install.ps1`.
+- **Benchmarks & Independent Testing:**
   - [BLOOD Official Website (`blood-lang.org`)](https://blood-lang.org/) — Interactive demos and project-reported benchmark highlights.
-  - [BLOOD Benchmarks Repository (`anomalyco/blood-benchmarks`)](https://github.com/anomalyco/blood-benchmarks) — `results/v0.0.17/` receipts, `bbeench 0.1.0` methodology, and exploratory cloud-VM host details.
+  - [BLOOD Benchmarks Repository (`anomalyco/blood-benchmarks`)](https://github.com/anomalyco/blood-benchmarks) — `results/v0.0.17/`, `compile-scale.json`, and `METHODOLOGY.md`.
+  - [Bitdoze Hands-On Benchmark Analysis (Dec 24, 2026)](https://www.bitdoze.com/blood-programming-language/) — Independent Ubuntu 24.04 `bgrep` vs `ripgrep 15.1.0` timing comparison.
 - **Related Guides on Veeresh Bashetti (Editorial Analysis):**
   - [AI Coding Agents in 2026: The Complete Developer Workflow](/blog/ai-coding-agents-2026-developer-workflow)
   - [Model Context Protocol (MCP) in 2026: Build Your First TypeScript Server](/blog/mcp-model-context-protocol-typescript-server-guide)
