@@ -25,18 +25,18 @@ Each daily scheduled run reads this file + `public/blogs/manifest.json` to publi
 | 6 | `published` | `html-beginner-to-pro-part-6-2026` — HTML Head, Meta Tags & Technical SEO Explained: Open Graph, Canonical URLs, Favicons & Structured Data |
 | 7 | `published` | `html-beginner-to-pro-part-7-2026` — Modern Native HTML in 2026: `<dialog>`, `popover`, `<details>`, `inert`, ARIA & Accessibility Best Practices |
 
-### Priority Post for Dec 31, 2026 (User Requested)
+### Published Priority Guides
 - **Slug:** `blood-programming-language-ai-agents-guide-2026`
-- **Title:** `Blood Programming Language Explained (2026): Why Anomaly & OpenCode's New Language for AI Coding Agents Is Going Viral`
-- **Status:** `published` (Dec 31, 2026 — Comprehensive guide published covering Blood architecture, 0.2s check loops, symbol discovery for AI agents, no GC, and WebAssembly compilation)
+  - **Title:** `BLOOD Programming Language Explained (2027): What It Is, Why It Exists & How to Try It`
+  - **Status:** `published` (Dec 31, 2026 — Comprehensive guide published covering Blood architecture, 0.2s check loops, symbol discovery for AI agents, no GC, and WebAssembly compilation)
+- **Slug:** `prompt-engineering-for-developers-guide-2026`
+  - **Title:** `Prompt Engineering for Developers (2027): Structured Outputs, Reasoning Budgets & Production Patterns`
+  - **Status:** `published` (Jan 1, 2027 — Published comprehensive guide covering strict JSON Schemas, constrained decoding, prompt caching prefixes, reasoning budgets, delimiter fencing, few-shot exemplars, and CI evals)
 
-### Queued Posts (Publish After Dec 31 Priority Post)
+### Queued Posts
 1. **Slug:** `build-full-html-series-capstone-website-2026`
    - **Title:** `Building a Complete Website Using All 7 Parts of HTML Beginner to Pro (Zero CSS, Pure HTML5): Full Code & How It Works`
-   - **Status:** `queued` (Moved from Dec 31 to next available slot after Dec 31 AI coding post: build a real-world **Veeresh Studio** website using **100% pure HTML5 and ZERO CSS** combining all 7 parts of the HTML Beginner to Pro series. Remember: NO line inside any fenced code block may start with `## `.)
-2. **Slug:** `prompt-engineering-for-developers-guide-2026`
-   - **Title:** `Prompt Engineering for Developers in 2026: Structured Outputs, Reasoning Budgets & Production Patterns`
-   - **Status:** `queued` (Removed from live site on Dec 28, 2026; saved in `.github/queued-posts/` — move `.md` back to `public/blogs/` and `.webp` to `public/images/`, update its `date`/`lastModified` to publish date, prepend to `public/blogs/manifest.json`, and regenerate sitemap/RSS.)
+   - **Status:** `queued` (Next available slot: build a real-world **Veeresh Studio** website using **100% pure HTML5 and ZERO CSS** combining all 7 parts of the HTML Beginner to Pro series. Remember: NO line inside any fenced code block may start with `## `.)
 
 ---
 
