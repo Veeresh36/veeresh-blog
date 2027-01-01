@@ -9,6 +9,14 @@
   <atom:link href="https://www.veereshbashetti.com/rss.xml" rel="self" type="application/rss+xml"/>
 
   <item>
+    <title>Prompt Engineering for Developers (2027): Structured Outputs, Reasoning Budgets &amp; Production Patterns</title>
+    <link>https://www.veereshbashetti.com/blog/prompt-engineering-for-developers-guide-2026</link>
+    <guid>https://www.veereshbashetti.com/blog/prompt-engineering-for-developers-guide-2026</guid>
+    <pubDate>Fri, 01 Jan 2027 00:00:00 GMT</pubDate>
+    <description>A software engineer&apos;s guide to prompt engineering in 2027: strict JSON schemas, constrained decoding, prompt caching, reasoning budgets over &apos;think step by step&apos;, prompt injection defense, and automated evals.</description>
+  </item>
+
+  <item>
     <title>BLOOD Programming Language Explained (2027): What It Is, Why It Exists &amp; How to Try It</title>
     <link>https://www.veereshbashetti.com/blog/blood-programming-language-ai-agents-guide-2026</link>
     <guid>https://www.veereshbashetti.com/blog/blood-programming-language-ai-agents-guide-2026</guid>
@@ -238,14 +246,6 @@
     <guid>https://www.veereshbashetti.com/blog/best-programming-languages-to-learn-for-different-careers</guid>
     <pubDate>Sun, 11 Oct 2026 00:00:00 GMT</pubDate>
     <description>Which programming language should you learn for your career? Python, JavaScript, Java, C++, C#, Swift and more, matched to real jobs with 2026 data.</description>
-  </item>
-
-  <item>
-    <title>Types of APIs and Their Use Cases (2026 Guide)</title>
-    <link>https://www.veereshbashetti.com/blog/types-of-apis-and-their-use-cases-explained</link>
-    <guid>https://www.veereshbashetti.com/blog/types-of-apis-and-their-use-cases-explained</guid>
-    <pubDate>Fri, 09 Oct 2026 00:00:00 GMT</pubDate>
-    <description>Types of APIs explained: Open, Internal and Partner APIs, plus REST, SOAP and GraphQL, with 9 real use cases, JavaScript code and a free video.</description>
   </item>
 </channel>
 </rss>

@@ -1,6 +1,41 @@
 {
   "posts": [
     {
+      "slug": "prompt-engineering-for-developers-guide-2026",
+      "title": "Prompt Engineering for Developers (2027): Structured Outputs, Reasoning Budgets & Production Patterns",
+      "description": "A software engineer's guide to prompt engineering in 2027: strict JSON schemas, constrained decoding, prompt caching, reasoning budgets over 'think step by step', prompt injection defense, and automated evals.",
+      "excerpt": "Vague instructions and 'pretend you are an expert' are dead. In 2027, prompt engineering is software engineering: defining rigid JSON schemas, managing reasoning budgets, sandboxing untrusted input with delimiter boundaries, leveraging prompt caching, and writing automated evals before shipping to production. Here is how modern full-stack developers build deterministic LLM workflows without the fluff.",
+      "author": "Veeresh Bashetti",
+      "date": "2027-01-01",
+      "lastModified": "2027-01-01",
+      "category": "tech",
+      "tag": "ai",
+      "emoji": "🧠",
+      "gradient": "from-[#0a1128] to-[#1c1954]",
+      "readingTime": "24 min read",
+      "meta": "24 min read · Updated 1 January 2027 · Production AI Engineering · Zero Fluff",
+      "featured": true,
+      "image": "https://www.veereshbashetti.com/images/prompt-engineering-for-developers-guide-2026.webp",
+      "imageAlt": "Prompt Engineering for Developers in 2027 thumbnail featuring Veeresh Bashetti",
+      "tags": [
+        "Prompt Engineering",
+        "LLM",
+        "Artificial Intelligence",
+        "Structured Outputs",
+        "JSON Schema",
+        "Prompt Caching",
+        "AI Development",
+        "Web Development",
+        "Node.js",
+        "Python",
+        "2027"
+      ],
+      "seo": {
+        "title": "Prompt Engineering for Developers (2027): Schemas & Evals",
+        "description": "Master production prompt engineering in 2027: guaranteed structured JSON outputs, reasoning token budgets, prompt caching, injection defense, and CI evals."
+      }
+    },
+    {
       "slug": "blood-programming-language-ai-agents-guide-2026",
       "title": "BLOOD Programming Language Explained (2027): What It Is, Why It Exists & How to Try It",
       "description": "A clear, beginner-friendly informational guide to Anomaly's BLOOD programming language (v0.0.30): what it is, why the OpenCode team built it, how it works in plain English, how to install it, and whether you should use it.",
