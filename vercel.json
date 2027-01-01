@@ -72,6 +72,31 @@
       "source": "/blog/dailyobjects-gadget-organizer-review",
       "destination": "/blog",
       "permanent": true
+    },
+    {
+      "source": "/blog/wrogn-expandable-backpack-review",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/category/ai-tools",
+      "destination": "/category/tech",
+      "permanent": true
+    },
+    {
+      "source": "/blog/how-md-files-build-websites-save-ai-tokens-2026",
+      "destination": "/blog/4-files-help-you-build-websites-using-ai-2026",
+      "permanent": true
+    },
+    {
+      "source": "/blog/markdown-files-needed-to-build-websites-apps-with-ai-2026",
+      "destination": "/blog/4-files-help-you-build-websites-using-ai-2026",
+      "permanent": true
+    },
+    {
+      "source": "/blog/nextjs-beginner-to-pro-part-1-2026",
+      "destination": "/series",
+      "permanent": true
     }
   ],
   "headers": [
