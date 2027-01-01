@@ -9,11 +9,11 @@
   <atom:link href="https://www.veereshbashetti.com/rss.xml" rel="self" type="application/rss+xml"/>
 
   <item>
-    <title>Prompt Engineering for Developers (2027): Structured Outputs, Reasoning Budgets &amp; Production Patterns</title>
+    <title>Prompt Engineering Explained (2027): Beginner to Pro Guide, Examples &amp; Frameworks</title>
     <link>https://www.veereshbashetti.com/blog/prompt-engineering-for-developers-guide-2026</link>
     <guid>https://www.veereshbashetti.com/blog/prompt-engineering-for-developers-guide-2026</guid>
     <pubDate>Fri, 01 Jan 2027 00:00:00 GMT</pubDate>
-    <description>A software engineer&apos;s guide to prompt engineering in 2027: strict JSON schemas, constrained decoding, prompt caching, reasoning budgets over &apos;think step by step&apos;, prompt injection defense, and automated evals.</description>
+    <description>A complete beginner-to-pro guide to Prompt Engineering in 2027: what it is, whether it is more than just writing prompts, the universal 5-part formula across every context, real examples, free learning path without paid courses, and production developer patterns.</description>
   </item>
 
   <item>
