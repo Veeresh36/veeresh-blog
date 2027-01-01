@@ -2,9 +2,9 @@
   "posts": [
     {
       "slug": "blood-programming-language-ai-agents-guide-2026",
-      "title": "BLOOD Programming Language Explained (2026–2027): Architecture, AI Coding Workflows, Benchmarks & vs Python, JS, Rust, Go",
-      "description": "Authoritative, fact-checked guide to Anomaly's BLOOD programming language (v0.0.30): compiler architecture, memory ownership, AI coding-agent workflows, install guide, benchmark methodology, and comparison vs Python, JavaScript, Rust, and Go.",
-      "excerpt": "A deep, fact-checked developer guide to BLOOD (v0.0.30) from Anomaly and OpenCode: compiler architecture, verified syntax examples, memory ownership, AI-agent tooling, benchmark transparency, pre-alpha security limits, and how it compares to Python, JavaScript, Rust, and Go.",
+      "title": "BLOOD Programming Language Explained (2027): What It Is, Why It Exists & How to Try It",
+      "description": "A clear, beginner-friendly informational guide to Anomaly's BLOOD programming language (v0.0.30): what it is, why the OpenCode team built it, how it works in plain English, how to install it, and whether you should use it.",
+      "excerpt": "Everything you need to know about BLOOD—the open-source programming language from Anomaly (creators of OpenCode)—explained in simple, everyday language with accurate install steps and an honest pre-alpha reality check.",
       "author": "Veeresh Bashetti",
       "date": "2026-12-31",
       "lastModified": "2027-01-01",
@@ -12,25 +12,24 @@
       "tag": "ai",
       "emoji": "🩸",
       "gradient": "from-[#2A0808] to-[#4D0D14]",
-      "readingTime": "19 min read",
-      "meta": "19 min read · Verified 1 January 2027 · Systems & AI Engineering · Official Source Audit (v0.0.30)",
+      "readingTime": "8 min read",
+      "meta": "8 min read · Updated 1 January 2027 · AI & Developer Tools · Informational Guide",
       "featured": true,
       "image": "https://www.veereshbashetti.com/images/blood-programming-language-ai-agents-guide-2026.webp",
-      "imageAlt": "BLOOD programming language technical guide cover featuring Veeresh Bashetti",
+      "imageAlt": "BLOOD programming language informational guide cover featuring Veeresh Bashetti",
       "tags": [
         "Blood Language",
         "AI Coding Agents",
         "OpenCode",
         "Anomaly",
-        "Systems Programming",
-        "Blood vs Rust",
+        "Programming Languages",
         "WebAssembly",
-        "Compiler Architecture",
+        "Beginner Guide",
         "2027"
       ],
       "seo": {
-        "title": "BLOOD Programming Language (2027): Architecture, AI Agents, Benchmarks & Install",
-        "description": "Fact-checked technical guide to Anomaly's BLOOD programming language (v0.0.30): compiler architecture, memory ownership, AI-agent workflow, benchmark methodology, and BLOOD vs Python, JS, Rust & Go."
+        "title": "BLOOD Programming Language Explained (2027): Simple Guide & Install",
+        "description": "Plain-English informational guide to Anomaly's BLOOD programming language (v0.0.30): what it is, why it was built for AI coding workflows, how to install it, and pre-alpha limitations."
       }
     },
     {
