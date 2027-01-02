@@ -86,6 +86,13 @@
     </url>
 
     <url>
+        <loc>https://www.veereshbashetti.com/series/css-beginner-to-pro-2027</loc>
+        <lastmod>2027-01-02</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <url>
         <loc>https://www.veereshbashetti.com/series/html-beginner-to-pro-2026</loc>
         <lastmod>2027-01-02</lastmod>
         <changefreq>weekly</changefreq>
@@ -193,6 +200,13 @@
     <url>
         <loc>https://www.veereshbashetti.com/blog/core-web-vitals-guide-2026-inp-lcp-cls</loc>
         <lastmod>2026-12-19</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <url>
+        <loc>https://www.veereshbashetti.com/blog/css-beginner-to-pro-part-1-2027</loc>
+        <lastmod>2027-01-02</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>

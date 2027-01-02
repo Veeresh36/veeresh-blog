@@ -5,8 +5,16 @@
   <link>https://www.veereshbashetti.com</link>
   <description>Practical Python, Django, React and SQL guides for beginner developers.</description>
   <language>en-in</language>
-  <lastBuildDate>Fri, 01 Jan 2027 00:00:00 GMT</lastBuildDate>
+  <lastBuildDate>Sat, 02 Jan 2027 00:00:00 GMT</lastBuildDate>
   <atom:link href="https://www.veereshbashetti.com/rss.xml" rel="self" type="application/rss+xml"/>
+
+  <item>
+    <title>Types of CSS Explained: External vs Internal vs Inline CSS, Selectors &amp; Specificity (Beginner to Pro · Part 1)</title>
+    <link>https://www.veereshbashetti.com/blog/css-beginner-to-pro-part-1-2027</link>
+    <guid>https://www.veereshbashetti.com/blog/css-beginner-to-pro-part-1-2027</guid>
+    <pubDate>Sat, 02 Jan 2027 00:00:00 GMT</pubDate>
+    <description>Learn the 3 types of CSS (External, Internal, Inline) in 2027: how to write and connect each one, key differences, problems and benefits, plus CSS selectors and specificity basics.</description>
+  </item>
 
   <item>
     <title>Prompt Engineering Explained (2027): Beginner to Pro Guide, Examples &amp; Frameworks</title>
@@ -238,14 +246,6 @@
     <guid>https://www.veereshbashetti.com/blog/15-sql-queries-every-developer-should-know</guid>
     <pubDate>Thu, 15 Oct 2026 00:00:00 GMT</pubDate>
     <description>The 15 SQL queries you will use again and again: SELECT, JOINs, GROUP BY, CTEs, window functions and more, with tested examples, output and common traps.</description>
-  </item>
-
-  <item>
-    <title>Best Programming Languages to Learn by Career (2026 Guide)</title>
-    <link>https://www.veereshbashetti.com/blog/best-programming-languages-to-learn-for-different-careers</link>
-    <guid>https://www.veereshbashetti.com/blog/best-programming-languages-to-learn-for-different-careers</guid>
-    <pubDate>Sun, 11 Oct 2026 00:00:00 GMT</pubDate>
-    <description>Which programming language should you learn for your career? Python, JavaScript, Java, C++, C#, Swift and more, matched to real jobs with 2026 data.</description>
   </item>
 </channel>
 </rss>

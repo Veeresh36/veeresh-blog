@@ -24,6 +24,7 @@ const STATIC_SECTIONS = [
             { label: "Blog", path: "/blog", description: "All articles, sorted by date" },
             { label: "Series Playlists", path: "/series", description: "Multi-part learning tracks organized like playlists" },
             { label: "HTML Beginner to Pro (2026)", path: "/series/html-beginner-to-pro-2026", description: "Complete HTML5 series playlist" },
+            { label: "CSS Beginner to Pro (2027)", path: "/series/css-beginner-to-pro-2027", description: "Practical real-world CSS series playlist" },
             { label: "Categories", path: "/categories", description: "Browse all blog categories" },
             { label: "About", path: "/about", description: "About Veeresh Bashetti" },
             { label: "Contact", path: "/contact", description: "Get in touch for corrections, topics, or projects" },

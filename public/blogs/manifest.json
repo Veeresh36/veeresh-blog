@@ -1,6 +1,45 @@
 {
   "posts": [
     {
+      "slug": "css-beginner-to-pro-part-1-2027",
+      "title": "Types of CSS Explained: External vs Internal vs Inline CSS, Selectors & Specificity (Beginner to Pro · Part 1)",
+      "description": "Learn the 3 types of CSS (External, Internal, Inline) in 2027: how to write and connect each one, key differences, problems and benefits, plus CSS selectors and specificity basics.",
+      "excerpt": "HTML gives a webpage its structure, and CSS gives it style, layout, and polish. In Part 1 of CSS Beginner to Pro (2027), master External, Internal, and Inline CSS, learn how browsers decide which rule wins, and style your first real component.",
+      "author": "Veeresh Bashetti",
+      "date": "2027-01-02",
+      "lastModified": "2027-01-02",
+      "category": "tech",
+      "tag": "web-development",
+      "emoji": "🎨",
+      "gradient": "from-[#061326] to-[#0D213F]",
+      "readingTime": "16 min read",
+      "meta": "16 min read · 2 January 2027 · CSS Beginner to Pro (Part 1 of 10) · Zero Prerequisites",
+      "featured": true,
+      "image": "https://www.veereshbashetti.com/images/css-beginner-to-pro-part-1-2027.webp",
+      "imageAlt": "CSS Beginner to Pro Part 1: Types of CSS (External vs Internal vs Inline), Selectors and Specificity featuring Veeresh Bashetti",
+      "series": {
+        "slug": "css-beginner-to-pro-2027",
+        "title": "CSS Beginner to Pro (2027)",
+        "part": 1,
+        "total": 10
+      },
+      "tags": [
+        "CSS",
+        "CSS3",
+        "Web Development",
+        "Frontend",
+        "Beginner Guide",
+        "Selectors",
+        "Specificity",
+        "Web Standards",
+        "2027"
+      ],
+      "seo": {
+        "title": "Types of CSS Explained: External vs Internal vs Inline CSS (2027 Guide)",
+        "description": "Master External, Internal, and Inline CSS with real code examples, when to use each, CSS selectors, and how specificity works in modern web development."
+      }
+    },
+    {
       "slug": "prompt-engineering-for-developers-guide-2026",
       "title": "Prompt Engineering Explained (2027): Beginner to Pro Guide, Examples & Frameworks",
       "description": "A complete beginner-to-pro guide to Prompt Engineering in 2027: what it is, whether it is more than just writing prompts, the universal 5-part formula across every context, real examples, free learning path without paid courses, and production developer patterns.",

@@ -13,11 +13,11 @@ Each daily scheduled run reads this file + `public/blogs/manifest.json` to publi
 - **seriesTotal:** `10`
 - **category:** `tech`
 - **targetAudience:** Complete CSS beginners to intermediate developers—100% practical, zero-fluff, focused strictly on what developers actually use when building modern websites and web apps (no obsolete floats or academic trivia).
-- **status:** `active` (Starting Jan 2, 2027 — Part 1 next)
+- **status:** `active` (Jan 2, 2027 — Part 1 published, Part 2 next)
 
 | Part | Status | Slug / Planned Topic |
 | :--- | :--- | :--- |
-| 1 | `pending` | `css-beginner-to-pro-part-1-2027` — Types of CSS Explained: External vs Internal vs Inline CSS (How to Write, Connect, Differences, Problems & Benefits) + Selectors & Specificity Basics |
+| 1 | `published` | `css-beginner-to-pro-part-1-2027` — Types of CSS Explained: External vs Internal vs Inline CSS (How to Write, Connect, Differences, Problems & Benefits) + Selectors & Specificity Basics |
 | 2 | `pending` | `css-beginner-to-pro-part-2-2027` — CSS Box Model, Sizing Units & Typography: `box-sizing`, `rem`/`em`, `clamp()`, Fonts & Colors |
 | 3 | `pending` | `css-beginner-to-pro-part-3-2027` — Modern CSS Flexbox: Alignment, Wrapping, `gap` & Real UI Components |
 | 4 | `pending` | `css-beginner-to-pro-part-4-2027` — CSS Grid Mastery: Page Layouts, `fr`, `minmax()`, `auto-fit` & Subgrid |
