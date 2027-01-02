@@ -23,8 +23,9 @@
 - [Privacy Policy](https://www.veereshbashetti.com/privacy-policy)
 - [Terms](https://www.veereshbashetti.com/terms)
 
-## Guides (47)
+## Guides (48)
 
+- [WebAssembly (Wasm) in 2027: How It Works, When to Use It & When JavaScript Is Better](https://www.veereshbashetti.com/blog/webassembly-wasm-guide-web-developers-2027): A practical 2027 guide to WebAssembly (Wasm) for web developers: how Wasm works under the hood, WebAssembly 3.0 and WasmGC, instantiateStreaming and Linear Memory in JavaScript, real performance traps, and when to stick with plain JS.
 - [Types of CSS Explained: External vs Internal vs Inline CSS, Selectors & Specificity (Beginner to Pro · Part 1)](https://www.veereshbashetti.com/blog/css-beginner-to-pro-part-1-2027): Learn the 3 types of CSS (External, Internal, Inline) in 2027: how to write and connect each one, key differences, problems and benefits, plus CSS selectors and specificity basics.
 - [Prompt Engineering Explained (2027): Beginner to Pro Guide, Examples & Frameworks](https://www.veereshbashetti.com/blog/prompt-engineering-for-developers-guide-2026): A complete beginner-to-pro guide to Prompt Engineering in 2027: what it is, whether it is more than just writing prompts, the universal 5-part formula across every context, real examples, free learning path without paid courses, and production developer patterns.
 - [BLOOD Programming Language Explained (2027): What It Is, Why It Exists & How to Try It](https://www.veereshbashetti.com/blog/blood-programming-language-ai-agents-guide-2026): A clear, beginner-friendly informational guide to Anomaly's BLOOD programming language (v0.0.30): what it is, why the OpenCode team built it, how it works in plain English, how to install it, and whether you should use it.

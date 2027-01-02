@@ -73,7 +73,7 @@
 
     <url>
         <loc>https://www.veereshbashetti.com/category/tech</loc>
-        <lastmod>2027-01-01</lastmod>
+        <lastmod>2027-01-02</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.6</priority>
     </url>
@@ -410,6 +410,13 @@
     <url>
         <loc>https://www.veereshbashetti.com/blog/web-security-jwt-sessions-xss-csrf-passkeys-2026</loc>
         <lastmod>2026-12-16</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <url>
+        <loc>https://www.veereshbashetti.com/blog/webassembly-wasm-guide-web-developers-2027</loc>
+        <lastmod>2027-01-02</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
