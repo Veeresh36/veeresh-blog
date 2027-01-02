@@ -1,39 +1,6 @@
 {
   "posts": [
     {
-      "slug": "webassembly-wasm-guide-web-developers-2027",
-      "title": "WebAssembly (Wasm) in 2027: How It Works, When to Use It & When JavaScript Is Better",
-      "description": "A practical 2027 guide to WebAssembly (Wasm) for web developers: how Wasm works under the hood, WebAssembly 3.0 and WasmGC, instantiateStreaming and Linear Memory in JavaScript, real performance traps, and when to stick with plain JS.",
-      "excerpt": "WebAssembly is not here to replace JavaScript—it is here to handle the heavy compute jobs JavaScript was never built for. Learn how Wasm actually works, what WebAssembly 3.0 changed, the hidden JS-to-Wasm boundary cost, and a clear framework for deciding when to use it.",
-      "author": "Veeresh Bashetti",
-      "date": "2027-01-02",
-      "lastModified": "2027-01-02",
-      "category": "tech",
-      "tag": "web",
-      "emoji": "⚡",
-      "gradient": "from-[#0b132b] to-[#1c2541]",
-      "readingTime": "15 min read",
-      "meta": "15 min read · Updated 2 January 2027 · Web Performance & Architecture · Official Sources",
-      "featured": true,
-      "image": "https://www.veereshbashetti.com/images/webassembly-wasm-guide-web-developers-2027.webp",
-      "imageAlt": "WebAssembly in 2027 When to Use It and When Not To featuring Veeresh Bashetti",
-      "tags": [
-        "WebAssembly",
-        "Wasm",
-        "JavaScript",
-        "Web Performance",
-        "WebAssembly 3.0",
-        "WasmGC",
-        "Web Workers",
-        "Web Development",
-        "2027"
-      ],
-      "seo": {
-        "title": "WebAssembly (Wasm) in 2027: When to Use It & When JavaScript Wins",
-        "description": "Understand how WebAssembly works with JavaScript, WebAssembly 3.0 and WasmGC, linear memory, real performance traps, and when to use Wasm vs JS."
-      }
-    },
-    {
       "slug": "css-beginner-to-pro-part-1-2027",
       "title": "Types of CSS Explained: External vs Internal vs Inline CSS, Selectors & Specificity (Beginner to Pro · Part 1)",
       "description": "Learn the 3 types of CSS (External, Internal, Inline) in 2027: how to write and connect each one, key differences, problems and benefits, plus CSS selectors and specificity basics.",

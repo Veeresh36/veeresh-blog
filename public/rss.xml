@@ -9,14 +9,6 @@
   <atom:link href="https://www.veereshbashetti.com/rss.xml" rel="self" type="application/rss+xml"/>
 
   <item>
-    <title>WebAssembly (Wasm) in 2027: How It Works, When to Use It &amp; When JavaScript Is Better</title>
-    <link>https://www.veereshbashetti.com/blog/webassembly-wasm-guide-web-developers-2027</link>
-    <guid>https://www.veereshbashetti.com/blog/webassembly-wasm-guide-web-developers-2027</guid>
-    <pubDate>Sat, 02 Jan 2027 00:00:00 GMT</pubDate>
-    <description>A practical 2027 guide to WebAssembly (Wasm) for web developers: how Wasm works under the hood, WebAssembly 3.0 and WasmGC, instantiateStreaming and Linear Memory in JavaScript, real performance traps, and when to stick with plain JS.</description>
-  </item>
-
-  <item>
     <title>Types of CSS Explained: External vs Internal vs Inline CSS, Selectors &amp; Specificity (Beginner to Pro · Part 1)</title>
     <link>https://www.veereshbashetti.com/blog/css-beginner-to-pro-part-1-2027</link>
     <guid>https://www.veereshbashetti.com/blog/css-beginner-to-pro-part-1-2027</guid>
@@ -246,6 +238,14 @@
     <guid>https://www.veereshbashetti.com/blog/12-ways-to-build-faster-react-apps</guid>
     <pubDate>Tue, 20 Oct 2026 00:00:00 GMT</pubDate>
     <description>12 practical React performance tips: profile first, keep state local, memo, code splitting, list virtualization, Server Components &amp; React Compiler.</description>
+  </item>
+
+  <item>
+    <title>15 SQL Queries Every Developer Should Know (2026 Guide)</title>
+    <link>https://www.veereshbashetti.com/blog/15-sql-queries-every-developer-should-know</link>
+    <guid>https://www.veereshbashetti.com/blog/15-sql-queries-every-developer-should-know</guid>
+    <pubDate>Thu, 15 Oct 2026 00:00:00 GMT</pubDate>
+    <description>The 15 SQL queries you will use again and again: SELECT, JOINs, GROUP BY, CTEs, window functions and more, with tested examples, output and common traps.</description>
   </item>
 </channel>
 </rss>
