@@ -13,7 +13,7 @@ gradient: "from-[#070D14] to-[#0B2E2B]"
 readingTime: "15 min read"
 meta: "15 min read · 13 December 2026 · Verified on MCP TypeScript SDK v2, sources linked"
 featured: true
-image: "https://www.veereshbashetti.com/images/mcp-model-context-protocol-typescript-server-guide.gif"
+image: "https://www.veereshbashetti.com/images/mcp-model-context-protocol-typescript-server-guide.webp"
 imageAlt: "Build an MCP Server with TypeScript SDK v2 in 2026, thumbnail with AI node, protocol plug, and TypeScript badge"
 authorUrl: "https://www.veereshbashetti.com/about"
 canonicalUrl: "https://www.veereshbashetti.com/blog/mcp-model-context-protocol-typescript-server-guide"

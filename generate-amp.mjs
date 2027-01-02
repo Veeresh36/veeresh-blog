@@ -85,11 +85,12 @@ function sanitizeAmpHtml(html) {
         .join("");
 }
 
-function ampPageTemplate({ slug, frontmatter, htmlBody }) {
+function ampPageTemplate({ slug, frontmatter, manifestSeo, htmlBody }) {
     const hasYoutube = /<amp-youtube\b/i.test(htmlBody);
     const title = escapeHtml(frontmatter.title || slug);
+    const seoTitle = escapeHtml(frontmatter.seo?.title || manifestSeo?.title || `${frontmatter.title || slug} | ${author}`);
     const description = escapeHtml(
-        frontmatter.excerpt || frontmatter.description || frontmatter.subtitle || ""
+        frontmatter.seo?.description || manifestSeo?.description || frontmatter.description || frontmatter.excerpt || ""
     );
     const author = frontmatter.author || AUTHOR_DEFAULT;
     const category = frontmatter.category || "Blog";
@@ -101,7 +102,7 @@ function ampPageTemplate({ slug, frontmatter, htmlBody }) {
 <html amp lang="en-IN">
 <head>
   <meta charset="utf-8" />
-  <title>${title} | ${escapeHtml(author)}</title>
+  <title>${seoTitle}</title>
   <link rel="canonical" href="${canonical}" />
   <meta name="viewport" content="width=device-width,minimum-scale=1,initial-scale=1" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
@@ -114,6 +115,10 @@ function ampPageTemplate({ slug, frontmatter, htmlBody }) {
 
   <script async custom-element="amp-auto-ads"
     src="https://cdn.ampproject.org/v0/amp-auto-ads-0.1.js">
+  </script>
+
+  <script async custom-element="amp-analytics"
+    src="https://cdn.ampproject.org/v0/amp-analytics-0.1.js">
   </script>
 
   ${hasYoutube ? `<script async custom-element="amp-youtube"
@@ -191,22 +196,39 @@ function ampPageTemplate({ slug, frontmatter, htmlBody }) {
   <amp-auto-ads type="adsense"
     data-ad-client="${AD_CLIENT}">
   </amp-auto-ads>
+
+  <amp-analytics type="gtag" data-credentials="include">
+    <script type="application/json">
+    {
+      "vars": {
+        "gtag_id": "G-GBBV1ZJ66W",
+        "config": {
+          "G-GBBV1ZJ66W": { "groups": "default" }
+        }
+      }
+    }
+    </script>
+  </amp-analytics>
 </body>
 </html>
 `;
 }
 
-async function loadNoindexSlugs() {
+async function loadManifestMeta() {
     try {
         const raw = await readFile(path.join(POSTS_DIR, "manifest.json"), "utf-8");
-        return new Set((JSON.parse(raw).posts || []).filter((p) => p.noindex).map((p) => p.slug));
+        const posts = JSON.parse(raw).posts || [];
+        return {
+            noindexSlugs: new Set(posts.filter((p) => p.noindex).map((p) => p.slug)),
+            seoBySlug: new Map(posts.filter((p) => p.seo).map((p) => [p.slug, p.seo])),
+        };
     } catch {
-        return new Set();
+        return { noindexSlugs: new Set(), seoBySlug: new Map() };
     }
 }
 
 async function main() {
-    const noindexSlugs = await loadNoindexSlugs();
+    const { noindexSlugs, seoBySlug } = await loadManifestMeta();
     let files;
     try {
         files = (await readdir(POSTS_DIR)).filter((f) => f.toLowerCase().endsWith(".md"));
@@ -236,7 +258,7 @@ async function main() {
             convertImgTagsToAmp(convertYoutubeShortcodesInHtml(rawHtml))
         );
 
-        const html = ampPageTemplate({ slug, frontmatter, htmlBody });
+        const html = ampPageTemplate({ slug, frontmatter, manifestSeo: seoBySlug.get(slug), htmlBody });
         const outPath = path.join(OUTPUT_DIR, `${slug}.html`);
         await writeFile(outPath, html, "utf-8");
         count++;

@@ -323,7 +323,9 @@ function useFadeIn(delay = 0) {
 // SEO HEAD
 // ═══════════════════════════════════════════════
 
-function SEOHead({ frontmatter: fm, slug, content = "", morePosts = [] }) {
+const INDEXABLE_CATEGORIES = new Set(["tech", "career", "series"]);
+
+function SEOHead({ frontmatter: fm, slug, content = "" }) {
   if (!fm.title) return null;
 
   const title = fm.seo?.title || `${fm.title} — ${SITE.name}`;
@@ -334,10 +336,14 @@ function SEOHead({ frontmatter: fm, slug, content = "", morePosts = [] }) {
   const readMinutes = Math.max(1, Math.round(words / 238));
   const tags = normalizeTags(fm.tags);
   const modified = fm.lastModified || fm.updated || fm.date || "";
-
-  const currentIdx = morePosts.findIndex(p => p.slug === slug);
-  const prevPost = morePosts[currentIdx - 1];
-  const nextPost = morePosts[currentIdx + 1];
+  const isNoindex = Boolean(fm.seo?.robots?.includes("noindex"));
+  const categorySlug = fm.category ? normalizeCatSlug(fm.category) : "";
+  const includeCategoryCrumb = Boolean(categorySlug && !isNoindex && INDEXABLE_CATEGORIES.has(categorySlug));
+  const faqsList = Array.isArray(fm.faqs) && fm.faqs.length
+    ? fm.faqs
+    : Array.isArray(fm.faqSchema) && fm.faqSchema.length
+      ? fm.faqSchema
+      : [];
 
   const graph = [
     {
@@ -369,13 +375,13 @@ function SEOHead({ frontmatter: fm, slug, content = "", morePosts = [] }) {
       itemListElement: [
         { "@type": "ListItem", position: 1, name: "Home", item: BASE_URL },
         { "@type": "ListItem", position: 2, name: "Blog", item: `${BASE_URL}/blog` },
-        ...(fm.category ? [{ "@type": "ListItem", position: 3, name: normalizeCatSlug(fm.category), item: `${BASE_URL}/category/${normalizeCatSlug(fm.category)}` }] : []),
-        { "@type": "ListItem", position: fm.category ? 4 : 3, name: fm.title, item: url },
+        ...(includeCategoryCrumb ? [{ "@type": "ListItem", position: 3, name: categorySlug, item: `${BASE_URL}/category/${categorySlug}` }] : []),
+        { "@type": "ListItem", position: includeCategoryCrumb ? 4 : 3, name: fm.title, item: url },
       ],
     },
-    ...(Array.isArray(fm.faqs) && fm.faqs.length ? [{
+    ...(faqsList.length ? [{
       "@type": "FAQPage",
-      mainEntity: fm.faqs.map(({ q, a }) => ({
+      mainEntity: faqsList.map(({ q, a }) => ({
         "@type": "Question", name: q,
         acceptedAnswer: { "@type": "Answer", text: a },
       })),
@@ -420,9 +426,6 @@ function SEOHead({ frontmatter: fm, slug, content = "", morePosts = [] }) {
       {img ? <meta name="twitter:image" content={img} /> : null}
       {fm.seo?.twitterHandle ? <meta name="twitter:site" content={fm.seo.twitterHandle} /> : null}
       {fm.seo?.twitterHandle ? <meta name="twitter:creator" content={fm.seo.twitterHandle} /> : null}
-
-      {prevPost ? <link rel="prev" href={`${BASE_URL}/blog/${prevPost.slug}`} /> : null}
-      {nextPost ? <link rel="next" href={`${BASE_URL}/blog/${nextPost.slug}`} /> : null}
 
       <script type="application/ld+json">
         {JSON.stringify({ "@context": "https://schema.org", "@graph": graph })}
@@ -2387,7 +2390,7 @@ export default function ReadBlog() {
 
   return (
     <>
-      <SEOHead frontmatter={fm} slug={slug} content={content} morePosts={morePosts} />
+      <SEOHead frontmatter={fm} slug={slug} content={content} />
       <style>{`
         @keyframes fadeUp {
           from { opacity: 0; transform: translateY(18px); }
@@ -2609,7 +2612,7 @@ export default function ReadBlog() {
 
                 <ArticleTags tags={fm.tags} dark={dark} />
 
-                <FAQSection faqs={fm.faqs} dark={dark} border={border} />
+                <FAQSection faqs={fm.faqs || fm.faqSchema} dark={dark} border={border} />
 
                 <AuthorBioBlock author={fm.author} dark={dark} border={border} articleCount={allPosts.length || 44} sinceYear={2024} />
 

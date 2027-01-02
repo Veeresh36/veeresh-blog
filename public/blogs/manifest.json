@@ -178,8 +178,8 @@
         "2026"
       ],
       "seo": {
-        "title": "HTML Tables, Video, Audio & Responsive Images (<picture>) Guide (2026)",
-        "description": "Complete 2026 guide to HTML tables (<thead>, scope, colspan), responsive images (<picture>, srcset, sizes), native <video>/<audio> with WebVTT captions, and lazy <iframe> embeds."
+        "title": "HTML Tables, Video, Audio & Picture Guide (2026)",
+        "description": "2026 guide to HTML tables, responsive <picture> images, native <video>/<audio> with WebVTT captions, and lazy <iframe> embeds."
       }
     },
     {
@@ -258,7 +258,7 @@
         "2026"
       ],
       "seo": {
-        "title": "Semantic HTML5 Explained: Header, Nav, Main, Article & SEO (2026)",
+        "title": "Semantic HTML5: Header, Nav, Main & SEO (2026)",
         "description": "Master semantic HTML5 elements—header, nav, main, article, section, aside, and footer—to replace div soup and improve accessibility."
       }
     },
@@ -277,7 +277,7 @@
       "readingTime": "16 min read",
       "meta": "16 min read · 25 December 2026 · HTML Beginner to Pro (Part 2 of 7) · Zero Prerequisites",
       "featured": true,
-      "image": "https://www.veereshbashetti.com/images/html-beginner-to-pro-part-2-2026.gif",
+      "image": "https://www.veereshbashetti.com/images/html-beginner-to-pro-part-2-2026.webp",
       "imageAlt": "Essential HTML Tags — Headings, Paragraphs, Links, Lists, Images and File Paths thumbnail featuring Veeresh Bashetti",
       "series": {
         "slug": "html-beginner-to-pro-2026",
@@ -298,7 +298,7 @@
         "2026"
       ],
       "seo": {
-        "title": "Essential HTML Tags: Headings, Links, Images & Paths (2026 Guide)",
+        "title": "Essential HTML Tags: Headings, Links & Images (2026)",
         "description": "Learn essential HTML tags: H1-H6 heading hierarchy, text semantics, secure links, lists, img Core Web Vitals rules, and file paths."
       }
     },
@@ -372,7 +372,7 @@
       ],
       "seo": {
         "title": "WebSockets vs SSE vs WebTransport: 2026 Real-Time Guide",
-        "description": "Compare WebSockets, Server-Sent Events (SSE), and WebTransport over HTTP/3 QUIC in 2026. Real benchmarks, head-of-line blocking, AI streaming, and code examples."
+        "description": "Compare WebSockets, SSE, and WebTransport over HTTP/3 in 2026: benchmarks, head-of-line blocking, AI streaming, and code examples."
       }
     },
     {
@@ -404,7 +404,7 @@
         "2026"
       ],
       "seo": {
-        "title": "4 .md Files That Help You Build Websites Using AI (2026 Guide)",
+        "title": "4 .md Files to Build Websites Using AI (2026 Guide)",
         "description": "Learn the 4 .md files—AGENTS.md, DESIGN.md, ARCHITECTURE.md, and TASKS.md—that help AI build better websites while cutting AI token consumption by up to 70%."
       }
     },
@@ -423,7 +423,7 @@
       "readingTime": "22 min read",
       "meta": "22 min read · 22 December 2026 · Tested on PostgreSQL 17+, pgvector 0.8+ & Node.js 22",
       "featured": true,
-      "image": "https://www.veereshbashetti.com/images/rag-architecture-web-developers-guide-2026.gif",
+      "image": "https://www.veereshbashetti.com/images/rag-architecture-web-developers-guide-2026.webp",
       "imageAlt": "RAG Architecture for Web Developers in 2026 thumbnail featuring Veeresh Bashetti, pgvector, hybrid search, and semantic retrieval",
       "tags": [
         "RAG Architecture",
@@ -472,8 +472,8 @@
         "2026"
       ],
       "seo": {
-        "title": "WebGPU & On-Device AI in 2026: Browser LLMs & Transformers Guide",
-        "description": "Run LLMs and AI models directly in the browser with WebGPU in 2026: zero server costs, sub-10ms token generation, WebLLM, Transformers.js, and privacy-first web apps."
+        "title": "WebGPU & On-Device AI: Browser LLMs Guide (2026)",
+        "description": "Run LLMs directly in the browser with WebGPU in 2026: zero server costs, sub-10ms tokens, WebLLM, and Transformers.js."
       }
     },
     {
@@ -491,7 +491,7 @@
       "readingTime": "19 min read",
       "meta": "19 min read · 20 December 2026 · Benchmarked across Chrome 132+, Safari 18.2+ & Firefox 135+",
       "featured": true,
-      "image": "https://www.veereshbashetti.com/images/local-first-web-development-sqlite-wasm-opfs-2026.gif",
+      "image": "https://www.veereshbashetti.com/images/local-first-web-development-sqlite-wasm-opfs-2026.webp",
       "imageAlt": "Local-First Web Development in 2026 thumbnail featuring Veeresh Bashetti, SQLite in browser, OPFS disk storage, and real-time sync",
       "tags": [
         "Local-First",
@@ -506,7 +506,7 @@
         "2026"
       ],
       "seo": {
-        "title": "Local-First Web Development in 2026: SQLite WASM & OPFS Guide",
+        "title": "Local-First Web Dev: SQLite WASM & OPFS (2026)",
         "description": "Master local-first web architecture in 2026: run SQLite in the browser via WebAssembly, persist raw disk pages with OPFS, and sync with Zero & PowerSync."
       }
     },
@@ -625,7 +625,7 @@
       "readingTime": "17 min read",
       "meta": "17 min read · 17 December 2026 · Tested on React 19 & AI SDK 5, sources linked",
       "featured": true,
-      "image": "https://www.veereshbashetti.com/images/building-streaming-ai-chat-ui-react-2026.gif",
+      "image": "https://www.veereshbashetti.com/images/building-streaming-ai-chat-ui-react-2026.webp",
       "imageAlt": "Building a Streaming AI Chat UI in React 2026 thumbnail with Veeresh Bashetti and glowing token stream cards",
       "tags": [
         "React",
@@ -727,7 +727,7 @@
       "readingTime": "16 min read",
       "meta": "16 min read · 15 December 2026 · Tested workflow & sources linked",
       "featured": true,
-      "image": "https://www.veereshbashetti.com/images/ai-coding-agents-2026-developer-workflow.gif",
+      "image": "https://www.veereshbashetti.com/images/ai-coding-agents-2026-developer-workflow.webp",
       "imageAlt": "AI coding agents 2026 developer workflow thumbnail with workflow diagram",
       "tags": [
         "AI Coding Agents",
@@ -759,7 +759,7 @@
       "readingTime": "15 min read",
       "meta": "15 min read · 14 December 2026 · Checked against MDN & Baseline 2026, sources linked",
       "featured": true,
-      "image": "https://www.veereshbashetti.com/images/modern-css-features-that-replace-javascript-2026.gif",
+      "image": "https://www.veereshbashetti.com/images/modern-css-features-that-replace-javascript-2026.webp",
       "imageAlt": "8 CSS Tricks No JS Needed: Modern CSS Guide 2026 thumbnail with CSS badge, responsive grid, and magic wand",
       "tags": [
         "CSS",
@@ -791,7 +791,7 @@
       "readingTime": "15 min read",
       "meta": "15 min read · 13 December 2026 · Verified on MCP TypeScript SDK v2, sources linked",
       "featured": true,
-      "image": "https://www.veereshbashetti.com/images/mcp-model-context-protocol-typescript-server-guide.gif",
+      "image": "https://www.veereshbashetti.com/images/mcp-model-context-protocol-typescript-server-guide.webp",
       "imageAlt": "Build an MCP Server with TypeScript SDK v2 in 2026, thumbnail with AI node, protocol plug, and TypeScript badge",
       "tags": [
         "MCP",
@@ -886,7 +886,7 @@
       "readingTime": "13 min read",
       "meta": "13 min read · 10 December 2026 · Tested on Git 2.47+, sources linked",
       "featured": true,
-      "image": "https://www.veereshbashetti.com/images/15-git-commands-every-developer-should-know.gif",
+      "image": "https://www.veereshbashetti.com/images/15-git-commands-every-developer-should-know.webp",
       "imageAlt": "15 Git commands every developer should know: branching, merging, terminal workflow, and version control commit graph",
       "tags": [
         "Git",
@@ -989,7 +989,10 @@
         "Learn to Code",
         "Students",
         "2026"
-      ]
+      ],
+      "seo": {
+        "title": "15 SQL Queries Every Developer Should Know (2026)"
+      }
     },
     {
       "slug": "best-programming-languages-to-learn-for-different-careers",
@@ -1017,7 +1020,10 @@
         "Learn to code",
         "Students",
         "2026"
-      ]
+      ],
+      "seo": {
+        "title": "Best Programming Languages by Career (2026 Guide)"
+      }
     },
     {
       "slug": "types-of-apis-and-their-use-cases-explained",
@@ -1049,7 +1055,10 @@
         "JavaScript",
         "Students",
         "2026"
-      ]
+      ],
+      "seo": {
+        "title": "Types of APIs & Real Use Cases Explained (2026)"
+      }
     },
     {
       "slug": "do-frontend-developers-need-dsa-12-concepts-worth-learning",
@@ -1081,7 +1090,10 @@
         "Recursion",
         "Students",
         "2026"
-      ]
+      ],
+      "seo": {
+        "title": "Do Frontend Developers Need DSA? 12 Concepts (2026)"
+      }
     },
     {
       "slug": "react-state-12-things-every-developer-should-know",
@@ -1137,7 +1149,10 @@
       ],
       "date": "2026-09-30",
       "lastModified": "2026-09-30",
-      "featured": false
+      "featured": false,
+      "seo": {
+        "title": "Frontend Developer Roadmap 2026: 12 Steps in Order"
+      }
     },
     {
       "slug": "indian-govt-websites-no-structure",
@@ -1217,7 +1232,10 @@
       ],
       "date": "2026-08-22",
       "lastModified": "2026-08-22",
-      "featured": false
+      "featured": false,
+      "seo": {
+        "title": "Gemini AI Script Writer Guide 2026: Pros & Cons"
+      }
     },
     {
       "slug": "waiting-on-a-sinking-ship-delayed-salary",
@@ -1325,7 +1343,8 @@
       "lastModified": "2026-08-11",
       "featured": false,
       "seo": {
-        "description": "Eight tested AI prompts for marketers covering SEO, product launches, email, social media, customer research, and brand storytelling."
+        "description": "Eight tested AI prompts for marketers covering SEO, product launches, email, social media, customer research, and brand storytelling.",
+        "title": "8 AI Prompts for Marketers in 2026 (Templates)"
       },
       "noindex": true
     },
@@ -1355,7 +1374,8 @@
       "lastModified": "2026-08-09",
       "featured": false,
       "seo": {
-        "description": "GenAI Developer in 2026: real India salary data, hype vs reality, pros and cons for students, and a step-by-step roadmap with free resources."
+        "description": "GenAI Developer in 2026: real India salary data, hype vs reality, pros and cons for students, and a step-by-step roadmap with free resources.",
+        "title": "GenAI Developer Career 2026: Hype vs Reality"
       }
     },
     {
@@ -1381,6 +1401,9 @@
       "date": "2026-08-02",
       "lastModified": "2026-08-02",
       "featured": false,
+      "seo": {
+        "title": "18 Free Legal Websites That Feel Illegal (2026)"
+      },
       "noindex": true
     },
     {
@@ -1438,7 +1461,8 @@
       "lastModified": "2026-07-28",
       "featured": false,
       "seo": {
-        "description": "1xx–5xx HTTP status codes explained simply with real Django and API examples, plus when servers return each code and a cheat sheet."
+        "description": "1xx–5xx HTTP status codes explained simply with real Django and API examples, plus when servers return each code and a cheat sheet.",
+        "title": "HTTP Status Codes Explained with Examples (2026)"
       }
     },
     {
@@ -1573,7 +1597,8 @@
       "lastModified": "2026-07-20",
       "featured": false,
       "seo": {
-        "description": "AI job demand in 2026 with real numbers: global postings growth, India's AI hiring boom, top AI roles, key skills, and how to break in."
+        "description": "AI job demand in 2026 with real numbers: global postings growth, India's AI hiring boom, top AI roles, key skills, and how to break in.",
+        "title": "Are AI Jobs in Demand in 2026? Hiring Data"
       }
     },
     {
@@ -1943,7 +1968,8 @@
       "lastModified": "2026-07-08",
       "featured": false,
       "seo": {
-        "description": "Why spending Rs 13,000 on a setup upgrade won't fix stalled projects—and what budget gear is actually worth it for developers in India."
+        "description": "Why spending Rs 13,000 on a setup upgrade won't fix stalled projects—and what budget gear is actually worth it for developers in India.",
+        "title": "The Developer Setup Trap: Gear vs Real Skill"
       }
     },
     {

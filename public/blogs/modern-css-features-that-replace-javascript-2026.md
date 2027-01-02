@@ -13,7 +13,7 @@ gradient: "from-[#09090B] to-[#1E132A]"
 readingTime: "15 min read"
 meta: "15 min read · 14 December 2026 · Checked against MDN & Baseline 2026, sources linked"
 featured: true
-image: "https://www.veereshbashetti.com/images/modern-css-features-that-replace-javascript-2026.gif"
+image: "https://www.veereshbashetti.com/images/modern-css-features-that-replace-javascript-2026.webp"
 imageAlt: "8 CSS Tricks No JS Needed: Modern CSS Guide 2026 thumbnail with CSS badge, responsive grid, and magic wand"
 authorUrl: "https://www.veereshbashetti.com/about"
 canonicalUrl: "https://www.veereshbashetti.com/blog/modern-css-features-that-replace-javascript-2026"

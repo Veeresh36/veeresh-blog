@@ -13,7 +13,7 @@ gradient: "from-[#070D18] to-[#0A2633]"
 readingTime: "17 min read"
 meta: "17 min read · 17 December 2026 · Tested on React 19 & AI SDK 5, sources linked"
 featured: true
-image: "https://www.veereshbashetti.com/images/building-streaming-ai-chat-ui-react-2026.gif"
+image: "https://www.veereshbashetti.com/images/building-streaming-ai-chat-ui-react-2026.webp"
 imageAlt: "Building a Streaming AI Chat UI in React 2026 thumbnail with Veeresh Bashetti and glowing token stream cards"
 authorUrl: "https://www.veereshbashetti.com/about"
 canonicalUrl: "https://www.veereshbashetti.com/blog/building-streaming-ai-chat-ui-react-2026"

@@ -185,10 +185,19 @@ for (const route of staticRoutes) {
 }
 
 // Generate category URLs
+const categoryLastMod = {};
 let categorySlugs = [...CATEGORY_SLUGS];
 
 if (fs.existsSync(MANIFEST_PATH)) {
     const manifest = JSON.parse(fs.readFileSync(MANIFEST_PATH, "utf8"));
+    for (const post of (manifest.posts || [])) {
+        if (post.noindex || !post.category) continue;
+        const cSlug = post.category.toLowerCase().replace(/\s+/g, "-");
+        const postDate = normalizeDate(post.updated || post.lastModified || post.date);
+        if (postDate && (!categoryLastMod[cSlug] || postDate > categoryLastMod[cSlug])) {
+            categoryLastMod[cSlug] = postDate;
+        }
+    }
     const postCategorySlugs = (manifest.posts || [])
         .filter((post) => !post.noindex)
         .map((post) => post.category)
@@ -202,7 +211,7 @@ for (const slug of categorySlugs) {
     urls.push(`
     <url>
         <loc>${DOMAIN}/category/${escapeXml(slug)}</loc>
-        <lastmod>2026-10-19</lastmod>
+        <lastmod>${categoryLastMod[slug] || TODAY}</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.6</priority>
     </url>`);
@@ -329,7 +338,7 @@ ${items}
 - URL: ${DOMAIN}
 - Author: Veeresh Bashetti
 - Topics: Python, Django, React, JavaScript, SQL, APIs, developer tools, career advice for beginner developers
-- Free Browser Tools: https://scanyourtool.com (75+ client-side PDF, image, and developer tools)
+- Free Browser Tools: https://www.scanyourtool.com/ (75+ client-side PDF, image, and developer tools)
 
 ## Pages
 

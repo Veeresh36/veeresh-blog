@@ -971,7 +971,7 @@ export default function About() {
                             style={{ color: "rgba(250,248,244,0.65)" }}>
                             <Link to="/blog" className="hover:text-white transition-colors">Blog</Link>
                             <span style={{ color: "rgba(250,248,244,0.15)" }}>·</span>
-                            <a href="https://scanyourtool.com" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">ScanYourTool ↗</a>
+                            <a href="https://www.scanyourtool.com/" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">ScanYourTool ↗</a>
                             <span style={{ color: "rgba(250,248,244,0.15)" }}>·</span>
                             <Link to="/newsletter" className="hover:text-white transition-colors">Newsletter</Link>
                             <span style={{ color: "rgba(250,248,244,0.15)" }}>·</span>

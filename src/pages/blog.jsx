@@ -438,7 +438,7 @@ const toIsoDate = (d) => {
 const SEOHead = ({ posts = [] }) => {
     const SITE_NAME = "Veeresh Bashetti";
     const DESCRIPTION = "Veeresh Bashetti is a Python full-stack developer from Hubballi, India. Practical Python, Django, React and SQL guides for beginners.";
-    const OG_IMAGE = `${SITE_URL}/og-image.jpg`;
+    const OG_IMAGE = `${SITE_URL}/images/veeresh-about.webp`;
     const TITLE = "Veeresh Bashetti | Python Full Stack Developer";
 
     const jsonLd = {
@@ -781,9 +781,9 @@ const Navbar = ({ onSearchOpen }) => {
 //  TYPEWRITER COMPONENT
 // ════════════════════════════════════════════════════════════
 const Typewriter = ({ texts, speed = 70, pause = 2200 }) => {
-    const [displayed, setDisplayed] = useState("");
+    const [displayed, setDisplayed] = useState(texts[0] || "");
     const [textIdx, setTextIdx] = useState(0);
-    const [phase, setPhase] = useState("typing"); // typing | waiting | deleting
+    const [phase, setPhase] = useState("waiting"); // typing | waiting | deleting
 
     useEffect(() => {
         const current = texts[textIdx];
@@ -906,7 +906,7 @@ const Hero = ({
 
                     {/* Headline with typewriter */}
                     <h1 className="font-display text-[clamp(2.25rem,4.2vw,3.55rem)] leading-[1.06] tracking-tight mb-6 text-[#1A1612] animate-fadeUp delay-200">
-                        Practical dev guides<br />
+                        Practical dev guides{" "}<br />
                         for beginners who want to{" "}
                         <Typewriter texts={TYPEWRITER_TEXTS} />
                     </h1>

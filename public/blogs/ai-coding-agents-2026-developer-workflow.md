@@ -13,7 +13,7 @@ gradient: "from-[#1A0B0E] to-[#991B1B]"
 readingTime: "16 min read"
 meta: "16 min read · 15 December 2026 · Tested workflow & sources linked"
 featured: true
-image: "https://www.veereshbashetti.com/images/ai-coding-agents-2026-developer-workflow.gif"
+image: "https://www.veereshbashetti.com/images/ai-coding-agents-2026-developer-workflow.webp"
 imageAlt: "AI coding agents 2026 developer workflow thumbnail with workflow diagram"
 authorUrl: "https://www.veereshbashetti.com/about"
 canonicalUrl: "https://www.veereshbashetti.com/blog/ai-coding-agents-2026-developer-workflow"

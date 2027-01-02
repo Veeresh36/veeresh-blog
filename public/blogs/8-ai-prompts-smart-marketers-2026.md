@@ -48,6 +48,16 @@ takeaways:
   - "Most bad AI marketing output traces back to one of five repeatable mistakes: vague audience, no voice reference, asking for too much at once, skipping constraints, and accepting the first draft as final."
   - "AI prompts save you a blank page, not the strategy itself — you still need to fact-check numbers, verify claims, and edit the output in your own voice before it goes out."
   - "Save these as a personal 'prompt library' with version history, not just in one chat thread, so you're not rewriting the same structure every time you open a new AI session."
+
+faqs:
+  - q: "Do these prompts work with any AI tool, or just one specific one?"
+    a: "They're written to be tool-agnostic — the seven-part structure (goal, audience, focus, format, tone, extras, output) works the same whether you're using Claude, ChatGPT, Gemini, or another assistant."
+  - q: "Should I trust AI-generated numbers or stats in the output?"
+    a: "No — treat any statistic, percentage, or claim the AI includes as unverified until you've checked it against a real source. These prompts structure your strategy and save drafting time, not serve as a source of facts."
+  - q: "How do I stop AI content from sounding the same as everyone else's?"
+    a: "Specificity in your inputs: name the brand, real audience segment, channel, and voice reference, and cut repeat AI crutch phrases before publishing."
+  - q: "Can AI create a useful buyer persona without any customer data?"
+    a: "Not a reliable one. Without real input like support tickets, reviews, or call notes, AI generates generic archetypes. Use it as a hypothesis to test, or feed it real research to summarize."
 ---
 
 # 8 AI Prompts Every Smart Marketer Should Have Saved in 2026

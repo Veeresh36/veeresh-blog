@@ -7,7 +7,7 @@
 - URL: https://www.veereshbashetti.com
 - Author: Veeresh Bashetti
 - Topics: Python, Django, React, JavaScript, SQL, APIs, developer tools, career advice for beginner developers
-- Free Browser Tools: https://scanyourtool.com (75+ client-side PDF, image, and developer tools)
+- Free Browser Tools: https://www.scanyourtool.com/ (75+ client-side PDF, image, and developer tools)
 
 ## Pages
 
@@ -51,7 +51,7 @@
 - [20 Linux Commands Every Developer Should Know (2026 Guide)](https://www.veereshbashetti.com/blog/20-linux-commands-every-developer-should-know): Master 20 essential Linux terminal commands for developers: navigation, files, grep, find, permissions, processes, curl, ssh and pipes with examples.
 - [Docker for Beginners: 10 Commands & Concepts Every Developer Needs (2026)](https://www.veereshbashetti.com/blog/docker-for-beginners-10-commands-and-concepts): Learn Docker from scratch in 10 steps: images vs containers, Dockerfile best practices, volumes, port mapping, Docker Compose & debugging commands.
 - [15 Git Commands Every Developer Should Know (2026 Guide)](https://www.veereshbashetti.com/blog/15-git-commands-every-developer-should-know): Master 15 daily Git commands and workflows: status, switch, restore, rebase, stash, cherry-pick, bisect, reflog and safe force-pushing with examples.
-- [15 Best Chrome Extensions for Developers in 2026](https://www.veereshbashetti.com/blog/best-chrome-extensions-for-developers-2026): The 15 best Chrome extensions for developers in 2026, all verified for Manifest V3 and used daily for Django and React work. Abandoned tools cut.
+- [15 Best Chrome Extensions for Developers in 2027](https://www.veereshbashetti.com/blog/best-chrome-extensions-for-developers-2026): The 15 best Chrome extensions for developers in 2027, all verified for Manifest V3 and used daily for Django and React work. Abandoned tools cut.
 - [12 Practical Ways to Build Faster React Apps (2026 Guide)](https://www.veereshbashetti.com/blog/12-ways-to-build-faster-react-apps): 12 practical React performance tips: profile first, keep state local, memo, code splitting, list virtualization, Server Components & React Compiler.
 - [15 SQL Queries Every Developer Should Know (2026 Guide)](https://www.veereshbashetti.com/blog/15-sql-queries-every-developer-should-know): The 15 SQL queries you will use again and again: SELECT, JOINs, GROUP BY, CTEs, window functions and more, with tested examples, output and common traps.
 - [Best Programming Languages to Learn by Career (2026 Guide)](https://www.veereshbashetti.com/blog/best-programming-languages-to-learn-for-different-careers): Which programming language should you learn for your career? Python, JavaScript, Java, C++, C#, Swift and more, matched to real jobs with 2026 data.

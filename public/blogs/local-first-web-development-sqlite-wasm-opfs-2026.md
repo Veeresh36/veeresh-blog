@@ -13,7 +13,7 @@ gradient: "from-[#08151E] to-[#0A2E33]"
 readingTime: "19 min read"
 meta: "19 min read · 20 December 2026 · Benchmarked across Chrome 132+, Safari 18.2+ & Firefox 135+"
 featured: true
-image: "https://www.veereshbashetti.com/images/local-first-web-development-sqlite-wasm-opfs-2026.gif"
+image: "https://www.veereshbashetti.com/images/local-first-web-development-sqlite-wasm-opfs-2026.webp"
 imageAlt: "Local-First Web Development in 2026 thumbnail featuring Veeresh Bashetti, SQLite in browser, OPFS disk storage, and real-time sync"
 authorUrl: "https://www.veereshbashetti.com/about"
 canonicalUrl: "https://www.veereshbashetti.com/blog/local-first-web-development-sqlite-wasm-opfs-2026"

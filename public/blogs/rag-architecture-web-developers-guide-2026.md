@@ -13,7 +13,7 @@ gradient: "from-[#0B1120] to-[#1E1B4B]"
 readingTime: "22 min read"
 meta: "22 min read · 22 December 2026 · Tested on PostgreSQL 17+, pgvector 0.8+ & Node.js 22"
 featured: true
-image: "https://www.veereshbashetti.com/images/rag-architecture-web-developers-guide-2026.gif"
+image: "https://www.veereshbashetti.com/images/rag-architecture-web-developers-guide-2026.webp"
 imageAlt: "RAG Architecture for Web Developers in 2026 thumbnail featuring Veeresh Bashetti, pgvector, hybrid search, and semantic retrieval"
 authorUrl: "https://www.veereshbashetti.com/about"
 canonicalUrl: "https://www.veereshbashetti.com/blog/rag-architecture-web-developers-guide-2026"

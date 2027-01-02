@@ -13,7 +13,7 @@ gradient: "from-[#061826] to-[#0B2545]"
 readingTime: "16 min read"
 meta: "16 min read · 25 December 2026 · HTML Beginner to Pro (Part 2 of 7) · Zero Prerequisites"
 featured: true
-image: "https://www.veereshbashetti.com/images/html-beginner-to-pro-part-2-2026.gif"
+image: "https://www.veereshbashetti.com/images/html-beginner-to-pro-part-2-2026.webp"
 imageAlt: "Essential HTML Tags — Headings, Paragraphs, Links, Lists, Images and File Paths thumbnail featuring Veeresh Bashetti"
 authorUrl: "https://www.veereshbashetti.com/about"
 canonicalUrl: "https://www.veereshbashetti.com/blog/html-beginner-to-pro-part-2-2026"
